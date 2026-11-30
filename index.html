@@ -3929,7 +3929,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="upi_qr.webp" alt="UPI QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="upi_qr.webp" alt="UPI QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./upi_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -3987,7 +3987,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="tron_qr.webp" alt="TRON Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="tron_qr.webp" alt="TRON Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./tron_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4045,7 +4045,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="btc_qr.webp" alt="Bitcoin Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="btc_qr.webp" alt="Bitcoin Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./btc_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4103,7 +4103,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="bnb_qr.webp" alt="BNB Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="bnb_qr.webp" alt="BNB Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./bnb_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4161,7 +4161,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="usdt_qr.webp" alt="USDT Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="usdt_qr.webp" alt="USDT Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./usdt_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4219,7 +4219,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="eth_qr.webp" alt="ETH Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="eth_qr.webp" alt="ETH Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./eth_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4277,7 +4277,7 @@
 
                     <div class="crypto-qr-wrap">
 
-                        <img src="xrp_qr.webp" alt="XRP Wallet QR Code" class="crypto-qr-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" loading="lazy">
+                        <img src="xrp_qr.webp" alt="XRP Wallet QR Code" class="crypto-qr-img" width="160" height="160" loading="eager" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src='./xrp_qr.webp';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}">
 
                         <div class="crypto-qr-fallback" style="display:none">
 
@@ -4328,6 +4328,60 @@
         </div>
 
     </div>
+
+    
+    <!-- Crypto Modal & Copy Script -->
+    <script>
+    function copyAddress(elementId, btn) {
+        var el = document.getElementById(elementId);
+        if (!el) return;
+        var text = (el.innerText || el.textContent || '').trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+                showCopiedFeedback(btn);
+            }).catch(function() {
+                fallbackCopyExec(el, btn);
+            });
+        } else {
+            fallbackCopyExec(el, btn);
+        }
+    }
+    function showCopiedFeedback(btn) {
+        if (!btn) return;
+        var orig = btn.innerHTML;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>';
+        btn.classList.add('copied');
+        setTimeout(function() {
+            btn.innerHTML = orig;
+            btn.classList.remove('copied');
+        }, 2000);
+    }
+    function fallbackCopyExec(el, btn) {
+        try {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            document.execCommand('copy');
+            sel.removeAllRanges();
+            showCopiedFeedback(btn);
+        } catch(e) {}
+    }
+    window.copyAddress = copyAddress;
+
+    (function() {
+        var m = document.getElementById('crypto-donate-modal');
+        if (m) {
+            m.addEventListener('click', function(e) {
+                if (e.target === m) m.classList.add('hidden');
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !m.classList.contains('hidden')) m.classList.add('hidden');
+            });
+        }
+    })();
+    </script>
 
     <!-- ========== TYPING GEARS MODAL ========== -->
 

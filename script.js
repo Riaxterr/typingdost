@@ -13895,3 +13895,69 @@ document.addEventListener('click', function(e) {
         setupGearsListeners();
     }
 })();
+
+
+// ============================================================
+//  💙 CRYPTO & UPI DONATE MODAL LOGIC
+// ============================================================
+function copyAddress(elementId, btn) {
+    var el = document.getElementById(elementId);
+    if (!el) return;
+    var text = (el.innerText || el.textContent || '').trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showCopiedFeedback(btn);
+        }).catch(function() {
+            fallbackCopyExec(el, btn);
+        });
+    } else {
+        fallbackCopyExec(el, btn);
+    }
+}
+
+function showCopiedFeedback(btn) {
+    if (!btn) return;
+    var orig = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>';
+    btn.classList.add('copied');
+    setTimeout(function() {
+        btn.innerHTML = orig;
+        btn.classList.remove('copied');
+    }, 2000);
+}
+
+function fallbackCopyExec(el, btn) {
+    try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+        sel.removeAllRanges();
+        showCopiedFeedback(btn);
+    } catch(e) {}
+}
+
+window.copyAddress = copyAddress;
+
+document.addEventListener('DOMContentLoaded', function() {
+    var cryptoModal = document.getElementById('crypto-donate-modal');
+    if (cryptoModal) {
+        cryptoModal.addEventListener('click', function(e) {
+            if (e.target === cryptoModal) cryptoModal.classList.add('hidden');
+        });
+        var closeBtn = cryptoModal.querySelector('.crypto-modal-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                cryptoModal.classList.add('hidden');
+            });
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !cryptoModal.classList.contains('hidden')) {
+                cryptoModal.classList.add('hidden');
+            }
+        });
+    }
+});
