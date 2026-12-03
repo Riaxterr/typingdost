@@ -15,6 +15,11 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg-primary);
@@ -528,7 +533,12 @@ header.main-header,
   font-size: 2rem;
 }
 
-.card-body {
+.card-html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
   padding: 0.4rem 1.4rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -1470,6 +1480,77 @@ body, .header, .blog-card, .btn-test, .card-tag, .theme-trigger, .theme-menu {
   .cyber-footer .footer-grid-seo {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header,
+  header.main-header,
+  .main-header {
+    position: relative !important;
+    z-index: auto !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(8, 12, 20, 0.96) !important;
+  }
+
+  .header-right,
+  .theme-dropdown {
+    position: static !important;
+    z-index: auto !important;
+  }
+
+  body.td-mobile-menu-open,
+  body:has(.theme-menu:not(.hidden)) {
+    overflow: hidden !important;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(2, 6, 16, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9999990 !important;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  body.td-mobile-menu-open::before,
+  body:has(.theme-menu:not(.hidden))::before {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .theme-menu:not(.hidden),
+  #theme-menu:not(.hidden) {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    transition: none !important;
+    margin: 0 !important;
+    width: min(90vw, 310px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    z-index: 10000000 !important;
+    background: var(--bg-card, #0d1527) !important;
+    border: 1px solid var(--primary, #00f0ff) !important;
+    border-radius: 16px !important;
+    padding: 0.65rem !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 28px var(--primary-glow, rgba(0, 240, 255, 0.25)) !important;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 

@@ -307,6 +307,7 @@ function initFontSelector(lang, layoutOverride) {
             layoutMenu.classList.add('hidden');
             layoutTrigger.classList.remove('open');
             layoutTrigger.setAttribute('aria-expanded', 'false');
+            if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
         });
         layoutMenu.appendChild(btn);
     });
@@ -321,9 +322,13 @@ function initFontSelector(lang, layoutOverride) {
         e.preventDefault();
         e.stopPropagation();
         const isHidden = layoutMenu.classList.contains('hidden');
-        document.querySelectorAll('.theme-menu, .practice-menu').forEach(m => {
-            if (m !== layoutMenu) m.classList.add('hidden');
-        });
+        if (typeof window.tdCloseAllDropdowns === 'function') {
+            window.tdCloseAllDropdowns(isHidden ? layoutMenu : null);
+        } else {
+            document.querySelectorAll('.theme-menu, .practice-menu').forEach(m => {
+                if (m !== layoutMenu) m.classList.add('hidden');
+            });
+        }
         if (isHidden) {
             layoutMenu.classList.remove('hidden');
             layoutTrigger.classList.add('open');
@@ -333,6 +338,7 @@ function initFontSelector(lang, layoutOverride) {
             layoutTrigger.classList.remove('open');
             layoutTrigger.setAttribute('aria-expanded', 'false');
         }
+        if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
     };
 
     if (!window.__tdLayoutMenuOutsideBound) {
@@ -342,10 +348,15 @@ function initFontSelector(lang, layoutOverride) {
             const lm = document.getElementById('layout-menu');
             const lt = document.getElementById('layout-trigger');
             if (lc && lm && !lc.contains(e.target)) {
+                const wasOpen = !lm.classList.contains('hidden');
                 lm.classList.add('hidden');
                 if (lt) {
                     lt.classList.remove('open');
                     lt.setAttribute('aria-expanded', 'false');
+                }
+                if (wasOpen) {
+                    window.__tdJustClosedDropdownAt = Date.now();
+                    if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
                 }
             }
         });

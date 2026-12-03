@@ -438,17 +438,17 @@
 
     <!-- DNS Preconnect and Preload for Performance -->
 
-    <link rel="preload" href="style.min.css?v=13.5" as="style">
+    <link rel="preload" href="style.min.css?v=13.6" as="style">
 
-    <link rel="preload" href="languageConfig.min.js?v=13.5" as="script">
+    <link rel="preload" href="languageConfig.min.js?v=13.6" as="script">
 
-    <link rel="preload" href="script.min.js?v=13.5" as="script">
+    <link rel="preload" href="script.min.js?v=13.6" as="script">
 
-    <link rel="preload" href="fontSystem.min.js?v=13.5" as="script">
+    <link rel="preload" href="fontSystem.min.js?v=13.6" as="script">
 
     <link rel="manifest" href="manifest.json">
 
-        <link rel="stylesheet" href="style.min.css?v=13.5">
+        <link rel="stylesheet" href="style.min.css?v=13.6">
 
     <!-- Inline Guaranteed Header Button Full Names & Textbox FX Overrides (bypasses browser cache) -->
     <style id="header-button-fullnames">
@@ -615,328 +615,23 @@
         }
     </style>
 
-    <!-- Inline Mobile UI/UX Overrides to bypass Aggressive Mobile Browser Caching -->
-
-        <style id="mobile-viewport-overrides">
-
+    <!-- Inline Mobile UI/UX Overrides (delegates mobile dropdowns & focus overlay to style.min.css?v=13.6) -->
+    <style id="mobile-viewport-overrides">
         @media (max-width: 768px) {
-
-            /* 1. Stacking Context & Stacking fix for Header */
-
-            header {
-
-                position: relative !important;
-
-                z-index: 9999 !important;
-
-            }
-
-            .container {
-
-                position: relative !important;
-
-                z-index: 10 !important;
-
-            }
-
-            /* 2. Remove Scroll Containers to prevent absolute menu clipping */
-
-            .header-controls {
-
-                display: flex !important;
-
-                flex-direction: row !important;
-
-                flex-wrap: wrap !important;
-
-                justify-content: center !important;
-
-                overflow-x: visible !important;
-
-                overflow-y: visible !important;
-
-                width: 100% !important;
-
-                padding: 0.4rem 0.2rem !important;
-
-                gap: 0.5rem !important;
-
-            }
-
-            .header-controls .control-group {
-
-                position: static !important;
-
-                margin: 0 !important;
-
-                gap: 0 !important;
-
-            }
-
-            .control-label {
-
-                display: none !important;
-
-            }
-
-            .lesson-tabs {
-
-                display: flex !important;
-
-                flex-direction: row !important;
-
-                flex-wrap: wrap !important;
-
-                justify-content: center !important;
-
-                overflow-x: visible !important;
-
-                overflow-y: visible !important;
-
-                width: 100% !important;
-
-                margin: 0 auto !important;
-
-                gap: 0.4rem !important;
-
-                padding-bottom: 4px !important;
-
-            }
-
-            .lesson-tabs::-webkit-scrollbar {
-
-                display: none !important;
-
-            }
-
-            /* 3. Center Select Options as Premium Overlays */
-
-            .theme-menu,
-
-            .sound-menu,
-
-            #lang-menu,
-
-            .practice-menu,
-
-            #test-menu,
-
-            #govt-menu,
-
-            #game-menu {
-
-                position: fixed !important;
-
-                top: 50% !important;
-
-                left: 50% !important;
-
-                right: auto !important;
-
-                bottom: auto !important;
-
-                transform: translate(-50%, -50%) !important;
-
-                margin: 0 !important;
-
-                width: 88vw !important;
-
-                max-width: 310px !important;
-
-                max-height: 65vh !important;
-
-                overflow-y: auto !important;
-
-                -webkit-overflow-scrolling: touch !important;
-
-                z-index: 10000000 !important;
-
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.95), 0 0 30px rgba(0, 240, 255, 0.3) !important;
-
-                background: rgba(10, 16, 30, 0.98) !important;
-
-                backdrop-filter: blur(25px) !important;
-
-                -webkit-backdrop-filter: blur(25px) !important;
-
-                border: 1px solid rgba(0, 240, 255, 0.3) !important;
-
-                border-radius: 16px !important;
-
-                padding: 0.8rem !important;
-
-                box-sizing: border-box !important;
-
-            }
-
-            /* Strict Override for Open State: Enforce translate(-50%, -50%) */
-
-            .theme-menu:not(.hidden),
-
-            .sound-menu:not(.hidden),
-
-            #lang-menu:not(.hidden),
-
-            .practice-menu:not(.hidden),
-
-            #test-menu:not(.hidden),
-
-            #govt-menu:not(.hidden),
-
-            #game-menu:not(.hidden) {
-
-                position: fixed !important;
-
-                top: 50% !important;
-
-                left: 50% !important;
-
-                right: auto !important;
-
-                bottom: auto !important;
-
-                transform: translate(-50%, -50%) !important;
-
-                opacity: 1 !important;
-
-                pointer-events: auto !important;
-
-                display: flex !important;
-
-                flex-direction: column !important;
-
-            }
-
-            /* Keep hidden state functional */
-
-            .theme-menu.hidden,
-
-            .sound-menu.hidden,
-
-            #lang-menu.hidden,
-
-            .practice-menu.hidden,
-
-            #test-menu.hidden,
-
-            #govt-menu.hidden,
-
-            #game-menu.hidden {
-
-                display: none !important;
-
-                opacity: 0 !important;
-
-                pointer-events: none !important;
-
-                visibility: hidden !important;
-
-            }
-
-            /* Backdrop overlay for mobile dropdowns */
-
-            body::before {
-
-                content: '';
-
-                position: fixed;
-
-                top: 0;
-
-                left: 0;
-
-                width: 100vw;
-
-                height: 100vh;
-
-                background: rgba(0, 0, 0, 0.45);
-
-                z-index: 99999;
-
-                pointer-events: none;
-
-                opacity: 0;
-
-                transition: opacity 0.3s ease;
-
-            }
-
-            body:has(.theme-menu:not(.hidden))::before,
-
-            body:has(.sound-menu:not(.hidden))::before,
-
-            body:has(#lang-menu:not(.hidden))::before,
-
-            body:has(.practice-menu:not(.hidden))::before,
-
-            body:has(#test-menu:not(.hidden))::before,
-
-            body:has(#govt-menu:not(.hidden))::before,
-
-            body:has(#game-menu:not(.hidden))::before {
-
-                pointer-events: auto;
-
-                opacity: 1;
-
-            }
-
-            /* Raise parent containers' z-index to lift active dropdowns above backdrop overlay */
-
-            body:has(.theme-menu:not(.hidden)) header,
-
-            body:has(.sound-menu:not(.hidden)) header,
-
-            body:has(#lang-menu:not(.hidden)) header {
-
-                z-index: 999999 !important;
-
-            }
-
-            body:has(.practice-menu:not(.hidden)) .container,
-
-            body:has(#test-menu:not(.hidden)) .container,
-
-            body:has(#govt-menu:not(.hidden)) .container,
-
-            body:has(#game-menu:not(.hidden)) .container {
-
-                z-index: 999999 !important;
-
-            }
-
-            /* Modal content adjustments for small mobile screens */
-
             .modal-content {
-
                 padding: 1.5rem 1.2rem !important;
-
                 width: 95% !important;
-
                 border-radius: 16px !important;
-
             }
-
             .modal-content h2 {
-
                 font-size: 1.65rem !important;
-
                 margin-bottom: 0.8rem !important;
-
                 line-height: 1.2 !important;
-
             }
-
         }
-
-        /* 4. Global Modals always on top */
-
         .modal {
-
             z-index: 99999999 !important;
-
         }
-
     </style>
 
     <!-- Inline Mobile UI/UX Overrides to bypass Aggressive Mobile Browser Caching -->
@@ -5210,13 +4905,13 @@
 
     <!-- Core Application & Multilingual Engine Scripts (Strict Load Order) -->
 
-    <script defer src="languageConfig.min.js?v=13.5"></script>
+    <script defer src="languageConfig.min.js?v=13.6"></script>
 
     <script defer src="indicTransliteration.js"></script>
 
-    <script defer src="fontSystem.min.js?v=13.5"></script>
+    <script defer src="fontSystem.min.js?v=13.6"></script>
 
-    <script defer src="script.min.js?v=13.5"></script>
+    <script defer src="script.min.js?v=13.6"></script>
 
 </body>
 

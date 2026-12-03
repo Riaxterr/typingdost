@@ -2889,10 +2889,14 @@ function loadNewText() {
     clearTimeout(window.inactivityTimeout);
     
     // Explicitly hide focus overlay and unblur text display on restart
-    const focusOverlayElement = document.getElementById('focus-overlay');
-    const textDisplayElement = document.getElementById('text-display');
-    if (focusOverlayElement) focusOverlayElement.classList.add('hidden');
-    if (textDisplayElement) textDisplayElement.classList.remove('blurred');
+    if (typeof window.tdSetOutOfFocusState === 'function') {
+        window.tdSetOutOfFocusState(false);
+    } else {
+        const focusOverlayElement = document.getElementById('focus-overlay');
+        const textDisplayElement = document.getElementById('text-display');
+        if (focusOverlayElement) focusOverlayElement.classList.add('hidden');
+        if (textDisplayElement) textDisplayElement.classList.remove('blurred');
+    }
     if (!typingSectionWrapper) {
         typingSectionWrapper = document.getElementById('typing-section-wrapper');
     }
@@ -3118,18 +3122,11 @@ function initTyping(e) {
                 if (isTyping) {
                     typingInput.blur();
                     
-                    const focusOverlay = document.getElementById('focus-overlay');
-                    const textDisplayEl = document.getElementById('text-display');
                     const activeModals = document.querySelectorAll('.modal:not(.hidden)');
-                    
                     if (activeModals.length === 0) {
-                        if (focusOverlay) focusOverlay.classList.remove('hidden');
-                        if (textDisplayEl) textDisplayEl.classList.add('blurred');
-                        document.body.classList.remove('focused-typing');
-                        const textboxHeader = document.getElementById('textbox-header');
-                        if (textboxHeader) textboxHeader.classList.remove('hidden');
-                        const mascotPanel = document.getElementById('live-mascot-panel');
-                        if (mascotPanel) mascotPanel.classList.add('hidden');
+                        if (typeof window.tdSetOutOfFocusState === 'function') {
+                            window.tdSetOutOfFocusState(true);
+                        }
                     }
                 }
             }, 10000); // 10 seconds
@@ -3611,6 +3608,9 @@ function initTimer() {
 
 function endGame(finalWpm, finalAccuracy) {
     document.body.classList.remove('focused-typing');
+    if (typeof window.tdSetOutOfFocusState === 'function') {
+        window.tdSetOutOfFocusState(false);
+    }
     activeSpansCoords = []; // Clear coordinates cache!
     clearTimeout(window.inactivityTimeout);
     lastWpm = finalWpm;
@@ -4709,10 +4709,43 @@ if (typingInput) {
 
 const focusOverlay = document.getElementById('focus-overlay');
 
+function tdSetOutOfFocusState(active) {
+    const fo = document.getElementById('focus-overlay');
+    const td = document.getElementById('text-display');
+    const ts = document.getElementById('typing-section-wrapper');
+    const th = document.getElementById('textbox-header');
+    const mp = document.getElementById('live-mascot-panel');
+
+    if (active) {
+        if (typeof window.tdCloseAllDropdowns === 'function') {
+            window.tdCloseAllDropdowns();
+        }
+        if (fo) fo.classList.remove('hidden');
+        if (td) td.classList.add('blurred');
+        if (ts) ts.classList.add('is-out-of-focus');
+        document.body.classList.remove('focused-typing');
+        if (th) th.classList.remove('hidden');
+        if (mp) mp.classList.add('hidden');
+        clearTimeout(window.inactivityTimeout);
+        activeSpansCoords = [];
+    } else {
+        if (fo) fo.classList.add('hidden');
+        if (td) td.classList.remove('blurred');
+        if (ts) ts.classList.remove('is-out-of-focus');
+    }
+}
+if (typeof window !== 'undefined') window.tdSetOutOfFocusState = tdSetOutOfFocusState;
+
+if (focusOverlay) {
+    focusOverlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof focusInput === 'function') focusInput();
+    });
+}
+
 if (typingInput) typingInput.addEventListener('focus', () => {
     if (currentLesson !== 'game' && currentLesson !== 'bubble-shooter') {
-        if (focusOverlay) focusOverlay.classList.add('hidden');
-        if (textDisplay) textDisplay.classList.remove('blurred');
+        tdSetOutOfFocusState(false);
         
         // Hide mascot panel and controls only if we are resuming an active typing session
         if (isTyping) {
@@ -4730,6 +4763,7 @@ if (typingInput) typingInput.addEventListener('blur', () => {
         const textboxHeader = document.getElementById('textbox-header');
         const mascotPanel = document.getElementById('live-mascot-panel');
         if (!isTyping) {
+            tdSetOutOfFocusState(false);
             document.body.classList.remove('focused-typing');
             if (textboxHeader) textboxHeader.classList.remove('hidden');
             if (mascotPanel) mascotPanel.classList.remove('hidden');
@@ -4740,24 +4774,13 @@ if (typingInput) typingInput.addEventListener('blur', () => {
         // Also don't blur if any modal is open
         const activeModals = document.querySelectorAll('.modal:not(.hidden)');
         if (activeModals.length === 0) {
-            if (focusOverlay) focusOverlay.classList.remove('hidden');
-            if (textDisplay) textDisplay.classList.add('blurred');
-            
-            // Remove background blur immediately when user stops typing / loses focus
-            document.body.classList.remove('focused-typing');
-            if (textboxHeader) textboxHeader.classList.remove('hidden');
-            if (mascotPanel) mascotPanel.classList.add('hidden');
-            clearTimeout(window.inactivityTimeout);
-            activeSpansCoords = []; // Clear coordinate cache since focused-typing was removed
+            tdSetOutOfFocusState(true);
         }
     }
 });
 
 // Initialize focus overlay state on startup - hidden and clear until typing starts
-if (focusOverlay) {
-    focusOverlay.classList.add('hidden');
-}
-if (textDisplay) textDisplay.classList.remove('blurred');
+tdSetOutOfFocusState(false);
 
 // Caps Lock Warning
 document.addEventListener('keydown', function(event) {
@@ -5514,18 +5537,77 @@ const dropdowns = [
     }
 ];
 
+function tdSyncMobileMenuBackdrop() {
+    const anyOpen = Boolean(document.querySelector(
+        '.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), ' +
+        '.practice-menu:not(.hidden), #layout-menu:not(.hidden), #font-menu:not(.hidden), ' +
+        '.textbox-style-dropdown:not(.hidden), .textbox-fx-dropdown:not(.hidden), ' +
+        '#header-settings-menu:not(.hidden)'
+    ));
+    document.body.classList.toggle('td-mobile-menu-open', anyOpen);
+}
+
+function tdCloseAllDropdowns(exceptMenu) {
+    let closedAny = false;
+    const menus = document.querySelectorAll(
+        '.theme-menu, .sound-menu, #lang-menu, .practice-menu, #layout-menu, #font-menu, ' +
+        '.textbox-style-dropdown, .textbox-fx-dropdown, #header-settings-menu'
+    );
+    menus.forEach(m => {
+        if (m !== exceptMenu && !m.classList.contains('hidden')) {
+            m.classList.add('hidden');
+            closedAny = true;
+        }
+    });
+    const triggers = document.querySelectorAll(
+        '#sound-trigger, #theme-trigger, #lang-trigger, #test-trigger, #govt-trigger, ' +
+        '#practice-trigger, #game-trigger, #header-menu-trigger, #layout-trigger, #font-trigger'
+    );
+    triggers.forEach(t => {
+        if (!exceptMenu || !t.parentElement || !t.parentElement.contains(exceptMenu)) {
+            t.classList.remove('open');
+            if (t.hasAttribute('aria-expanded')) t.setAttribute('aria-expanded', 'false');
+        }
+    });
+    if (!exceptMenu || exceptMenu.id !== 'textbox-style-dropdown') {
+        const sb = document.getElementById('textbox-style-btn');
+        if (sb) sb.classList.remove('active');
+    }
+    if (!exceptMenu || exceptMenu.id !== 'textbox-fx-dropdown') {
+        const fb = document.getElementById('textbox-fx-btn');
+        if (fb) fb.classList.remove('active');
+    }
+    tdSyncMobileMenuBackdrop();
+    return closedAny;
+}
+if (typeof window !== 'undefined') {
+    window.tdSyncMobileMenuBackdrop = tdSyncMobileMenuBackdrop;
+    window.tdCloseAllDropdowns = tdCloseAllDropdowns;
+}
+
 document.addEventListener('click', (e) => {
     // Close custom time input
     if (customTimeContainer && !customTimeContainer.contains(e.target) && e.target !== customTimeBtn && e.target.id !== 'typing-input') {
         customTimeContainer.classList.add('hidden');
     }
     // Close dropdowns if clicked outside
+    let closedAny = false;
     dropdowns.forEach(({ dropdown, trigger, menu }) => {
         if (dropdown && !dropdown.contains(e.target)) {
-            if (menu) menu.classList.add('hidden');
-            if (trigger) trigger.classList.remove('open');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                closedAny = true;
+            }
+            if (trigger) {
+                trigger.classList.remove('open');
+                if (trigger.hasAttribute('aria-expanded')) trigger.setAttribute('aria-expanded', 'false');
+            }
         }
     });
+    if (closedAny) {
+        window.__tdJustClosedDropdownAt = Date.now();
+    }
+    tdSyncMobileMenuBackdrop();
 });
 
 dropdowns.forEach(({ trigger, menu }) => {
@@ -5533,11 +5615,7 @@ dropdowns.forEach(({ trigger, menu }) => {
         trigger.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = !menu.classList.contains('hidden');
-            // Close all dropdowns first
-            dropdowns.forEach(d => {
-                if (d.menu) d.menu.classList.add('hidden');
-                if (d.trigger) d.trigger.classList.remove('open');
-            });
+            tdCloseAllDropdowns();
             // Open current one if it was closed
             if (!isOpen) {
                 if (menu.id === 'sound-menu' && typeof ensureSoundMenuPopulated === 'function') {
@@ -5545,7 +5623,9 @@ dropdowns.forEach(({ trigger, menu }) => {
                 }
                 menu.classList.remove('hidden');
                 trigger.classList.add('open');
+                if (trigger.hasAttribute('aria-expanded')) trigger.setAttribute('aria-expanded', 'true');
             }
+            tdSyncMobileMenuBackdrop();
         });
     }
 });
@@ -5574,10 +5654,7 @@ practiceItems.forEach(item => {
         }
         
         // Close all dropdown menus
-        dropdowns.forEach(d => {
-            if (d.menu) d.menu.classList.add('hidden');
-            if (d.trigger) d.trigger.classList.remove('open');
-        });
+        tdCloseAllDropdowns();
         
         if (lesson === 'game') {
             currentLesson = 'game';
@@ -5776,6 +5853,7 @@ if (themeMenu) {
         const themeTrigger = document.getElementById('theme-trigger');
         themeMenu.classList.add('hidden');
         if (themeTrigger) themeTrigger.classList.remove('open');
+        if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
     });
 }
 
@@ -6098,6 +6176,7 @@ if (soundMenu) {
             
             soundMenu.classList.add('hidden');
             if (soundTrigger) soundTrigger.classList.remove('open');
+            if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
         }
     });
 }
@@ -8420,8 +8499,10 @@ if (mascotDetailsBtn) {
 
 // Init
 document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('td-mobile-menu-open')) return;
+    if (Date.now() - (window.__tdJustClosedDropdownAt || 0) < 150) return;
     // Prevent auto focusing when user clicks on menus, inputs, buttons, headers, footers or virtual keyboard
-    const isControl = e.target.closest('button, a, select, input, textarea, details, summary, .theme-dropdown, .practice-dropdown, .modal-content, footer, header, #mobile-virtual-keyboard, .mascot-greeting-widget, #cyber-drawer, #seo-about-section');
+    const isControl = e.target.closest('button, a, select, input, textarea, details, summary, .theme-dropdown, .sound-dropdown, .practice-dropdown, .lang-control-group, .textbox-style-container, .textbox-fx-container, .modal-content, footer, header, #mobile-virtual-keyboard, .mascot-greeting-widget, #cyber-drawer, #seo-about-section');
     if (isControl) return;
 
     focusInput();
@@ -8804,13 +8885,18 @@ if (cursorCanvas && cursorCtx) {
     // Toggle dropdown
     textboxStyleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const fxDropdown = document.getElementById('textbox-fx-dropdown');
-        if (fxDropdown) fxDropdown.classList.add('hidden');
-        const fxBtn = document.getElementById('textbox-fx-btn');
-        if (fxBtn) fxBtn.classList.remove('active');
-
-        textboxStyleDropdown.classList.toggle('hidden');
-        textboxStyleBtn.classList.toggle('active');
+        const willOpen = textboxStyleDropdown.classList.contains('hidden');
+        if (typeof window.tdCloseAllDropdowns === 'function') {
+            window.tdCloseAllDropdowns(willOpen ? textboxStyleDropdown : null);
+        }
+        if (willOpen) {
+            textboxStyleDropdown.classList.remove('hidden');
+            textboxStyleBtn.classList.add('active');
+        } else {
+            textboxStyleDropdown.classList.add('hidden');
+            textboxStyleBtn.classList.remove('active');
+        }
+        if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
     });
 
     // Close dropdown on outside click
@@ -8819,6 +8905,8 @@ if (cursorCanvas && cursorCtx) {
             if (!textboxStyleDropdown.contains(e.target) && !textboxStyleBtn.contains(e.target)) {
                 textboxStyleDropdown.classList.add('hidden');
                 textboxStyleBtn.classList.remove('active');
+                window.__tdJustClosedDropdownAt = Date.now();
+                if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
             }
         }
     });
@@ -8867,6 +8955,7 @@ if (cursorCanvas && cursorCtx) {
             applyStyle(selectedStyle);
             textboxStyleDropdown.classList.add('hidden');
             textboxStyleBtn.classList.remove('active');
+            if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
         });
     });
 
@@ -8951,14 +9040,18 @@ if (cursorCanvas && cursorCtx) {
     if (fxBtn && fxDropdown) {
         fxBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            // Close other dropdowns if open
-            const styleDropdown = document.getElementById('textbox-style-dropdown');
-            if (styleDropdown) styleDropdown.classList.add('hidden');
-            const styleBtn = document.getElementById('textbox-style-btn');
-            if (styleBtn) styleBtn.classList.remove('active');
-
-            fxDropdown.classList.toggle('hidden');
-            fxBtn.classList.toggle('active');
+            const willOpen = fxDropdown.classList.contains('hidden');
+            if (typeof window.tdCloseAllDropdowns === 'function') {
+                window.tdCloseAllDropdowns(willOpen ? fxDropdown : null);
+            }
+            if (willOpen) {
+                fxDropdown.classList.remove('hidden');
+                fxBtn.classList.add('active');
+            } else {
+                fxDropdown.classList.add('hidden');
+                fxBtn.classList.remove('active');
+            }
+            if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
         });
 
         document.addEventListener('click', (e) => {
@@ -8966,6 +9059,8 @@ if (cursorCanvas && cursorCtx) {
                 if (!fxDropdown.contains(e.target) && !fxBtn.contains(e.target)) {
                     fxDropdown.classList.add('hidden');
                     fxBtn.classList.remove('active');
+                    window.__tdJustClosedDropdownAt = Date.now();
+                    if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
                 }
             }
         });
@@ -11689,6 +11784,10 @@ if (cursorCanvas && cursorCtx) {
                     window.location.href = targetPage;
                     return;
                 }
+                if (langMenu) langMenu.classList.add('hidden');
+                if (langTrigger) langTrigger.classList.remove('open');
+                if (typeof window.tdSyncMobileMenuBackdrop === 'function') window.tdSyncMobileMenuBackdrop();
+                return;
             }
             const isFileProto = window.location.protocol === 'file:';
             const baseDest = tdGetSitePrefix() + (isFileProto ? 'index.html' : '');
@@ -12116,8 +12215,12 @@ if (cursorCanvas && cursorCtx) {
             
             if (isOverlayVisible && !isClickInsideTyping) {
                 // Clicked outside -> Unblur the entire site immediately
-                focusOverlay.classList.add('hidden');
-                textDisplay.classList.remove('blurred');
+                if (typeof window.tdSetOutOfFocusState === 'function') {
+                    window.tdSetOutOfFocusState(false);
+                } else {
+                    focusOverlay.classList.add('hidden');
+                    textDisplay.classList.remove('blurred');
+                }
                 document.body.classList.remove('focused-typing');
             }
         }

@@ -14027,6 +14027,16 @@ header:hover {
     top: calc(100% + 5px) !important;
 }
 
+.header-controls .sound-menu.hidden,
+.header-control-item .sound-menu.hidden,
+.sound-dropdown .sound-menu.hidden,
+#sound-menu.hidden {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
 .sound-item-row {
     display: flex !important;
     align-items: center !important;
@@ -14730,5 +14740,398 @@ header.main-header {
     }
     .mascot-greeting-bubble {
         padding: 0.5rem 0.75rem !important;
+    }
+}
+
+/* ==========================================================================
+   DEFINITIVE DROPDOWN STACKING, FOCUS OVERLAY & MOBILE ALIGNMENT FIX (v13.6)
+   ========================================================================== */
+
+/* Desktop & Global: Ensure open textbox dropdowns sit above sibling buttons and .controls */
+@media (min-width: 769px) {
+    .typing-section:has(.textbox-style-dropdown:not(.hidden), .textbox-fx-dropdown:not(.hidden), #layout-menu:not(.hidden), #font-menu:not(.hidden)) {
+        z-index: 600 !important;
+    }
+
+    .textbox-style-container:has(.textbox-style-dropdown:not(.hidden)),
+    .textbox-fx-container:has(.textbox-fx-dropdown:not(.hidden)),
+    .lang-control-group:has(#layout-menu:not(.hidden)),
+    #layout-control-group:has(#layout-menu:not(.hidden)),
+    #font-dropdown:has(#font-menu:not(.hidden)) {
+        position: relative !important;
+        z-index: 10060 !important;
+    }
+}
+
+.controls {
+    position: relative;
+    z-index: 10;
+}
+
+/* Options drawer: allow full height on mobile without clipping daily quest cards */
+.cyber-drawer:not(.hidden) {
+    max-height: 1600px !important;
+}
+
+/* Focus Overlay: sit cleanly above #textbox-header, .textbox-controls-container & exam bars */
+.focus-overlay {
+    z-index: 80 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    background: rgba(5, 10, 20, 0.84) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    padding: 1rem !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.focus-overlay.hidden {
+    opacity: 0 !important;
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+#typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+#typing-section-wrapper.is-out-of-focus {
+    min-height: 250px !important;
+}
+
+#typing-section-wrapper:has(#focus-overlay:not(.hidden)) .textbox-header,
+#typing-section-wrapper.is-out-of-focus .textbox-header {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+/* Hide mascot corner greeting whenever a modal or dropdown menu is open */
+body.td-mobile-menu-open .mascot-greeting-widget,
+body:has(.modal:not(.hidden)) .mascot-greeting-widget {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+    /* 1. Eliminate ancestor backdrop-filter / transform / z-index traps so position:fixed menus
+          center strictly against the mobile viewport and never clip at corners or edges */
+    html body header,
+    html body header.main-header,
+    html body header nav,
+    html body header nav[aria-label="Site Controls"],
+    html body .header-controls,
+    html body .header-controls .control-group,
+    html body .header-controls .control-group:hover,
+    html body .header-control-item,
+    html body .sound-dropdown,
+    html body .theme-dropdown,
+    html body #lang-dropdown,
+    html body main.container,
+    html body .lesson-selector,
+    html body .lesson-tabs,
+    html body .practice-dropdown,
+    html body #typing-section-wrapper,
+    html body .typing-section,
+    html body .textbox-controls-container,
+    html body .textbox-style-container,
+    html body .textbox-fx-container,
+    html body .lang-control-group,
+    html body #layout-control-group,
+    html body #font-dropdown {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none !important;
+        filter: none !important;
+        will-change: auto !important;
+        z-index: auto !important;
+    }
+
+    /* Keep .textbox-header above .typing-input (z-index:2) while closed so its buttons are 100% clickable */
+    html body .textbox-header {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none !important;
+        filter: none !important;
+        will-change: auto !important;
+        z-index: 25 !important;
+    }
+
+    /* Release .textbox-header & old header/container z-index overrides when ANY dropdown menu is open */
+    html body.td-mobile-menu-open header,
+    html body:has(.theme-menu:not(.hidden)) header,
+    html body:has(.sound-menu:not(.hidden)) header,
+    html body:has(#lang-menu:not(.hidden)) header,
+    html body.td-mobile-menu-open main.container,
+    html body.td-mobile-menu-open .container,
+    html body:has(.practice-menu:not(.hidden)) .container,
+    html body:has(#test-menu:not(.hidden)) .container,
+    html body:has(#govt-menu:not(.hidden)) .container,
+    html body:has(#game-menu:not(.hidden)) .container,
+    html body.td-mobile-menu-open .textbox-header,
+    html body .textbox-header:has(#layout-menu:not(.hidden)),
+    html body .textbox-header:has(#font-menu:not(.hidden)),
+    html body .textbox-header:has(.textbox-style-dropdown:not(.hidden)),
+    html body .textbox-header:has(.textbox-fx-dropdown:not(.hidden)) {
+        z-index: auto !important;
+    }
+
+    html body.td-mobile-menu-open .typing-input {
+        pointer-events: none !important;
+    }
+
+    /* Keep rich solid-glass background on cards without backdrop-filter containing block */
+    html body header,
+    html body header.main-header {
+        background: rgba(8, 14, 26, 0.92) !important;
+    }
+
+    html body .lesson-selector {
+        background: rgba(8, 14, 26, 0.88) !important;
+    }
+
+    html body #typing-section-wrapper,
+    html body .typing-section {
+        background: rgba(8, 14, 26, 0.9) !important;
+    }
+
+    /* Keep container horizontally clipped without creating vertical scroll container */
+    html body main.container {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+
+    html body .lesson-tabs {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        overflow: visible !important;
+        gap: 0.42rem !important;
+        padding: 0.25rem 0 !important;
+        margin: 0 auto !important;
+    }
+
+    /* Center textbox toolbar buttons cleanly */
+    html body .textbox-controls-container {
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 0.35rem auto 0.65rem auto !important;
+        gap: 0.4rem !important;
+    }
+
+    /* Don't shift typing box down 8vh on small mobile viewports during active typing */
+    html body.focused-typing #typing-section-wrapper {
+        transform: none !important;
+    }
+
+    /* Dim header softly on focused typing without blur filter trap */
+    html body.focused-typing:not(.td-mobile-menu-open) header {
+        opacity: 0.15 !important;
+        filter: none !important;
+    }
+
+    /* 2. Full-screen Backdrop when ANY dropdown menu is open on mobile */
+    html body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(2, 6, 16, 0.78);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 9999990 !important;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    html body.td-mobile-menu-open,
+    html body:has(
+        .theme-menu:not(.hidden),
+        .sound-menu:not(.hidden),
+        #lang-menu:not(.hidden),
+        .practice-menu:not(.hidden),
+        #layout-menu:not(.hidden),
+        #font-menu:not(.hidden),
+        .textbox-style-dropdown:not(.hidden),
+        .textbox-fx-dropdown:not(.hidden),
+        #header-settings-menu:not(.hidden)
+    ) {
+        overflow: hidden !important;
+    }
+
+    html body.td-mobile-menu-open::before,
+    html body:has(
+        .theme-menu:not(.hidden),
+        .sound-menu:not(.hidden),
+        #lang-menu:not(.hidden),
+        .practice-menu:not(.hidden),
+        #layout-menu:not(.hidden),
+        #font-menu:not(.hidden),
+        .textbox-style-dropdown:not(.hidden),
+        .textbox-fx-dropdown:not(.hidden),
+        #header-settings-menu:not(.hidden)
+    )::before {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    /* 3. Unified Viewport-Centered Modal Sheet for ALL Mobile Dropdowns */
+    html body .theme-menu:not(.hidden),
+    html body .sound-menu:not(.hidden),
+    html body #sound-dropdown #sound-menu:not(.hidden),
+    html body #theme-dropdown #theme-menu:not(.hidden),
+    html body #lang-dropdown #lang-menu:not(.hidden),
+    html body #test-dropdown #test-menu:not(.hidden),
+    html body #govt-dropdown #govt-menu:not(.hidden),
+    html body #practice-dropdown #practice-menu:not(.hidden),
+    html body #game-dropdown #game-menu:not(.hidden),
+    html body .practice-dropdown .practice-menu:not(.hidden),
+    html body #layout-control-group #layout-menu:not(.hidden),
+    html body #font-dropdown #font-menu:not(.hidden),
+    html body .textbox-style-container .textbox-style-dropdown:not(.hidden),
+    html body .textbox-fx-container .textbox-fx-dropdown:not(.hidden),
+    html body .header-settings-drawer:not(.hidden) {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        transform-origin: center center !important;
+        transition: none !important;
+        margin: 0 !important;
+        width: min(92vw, 340px) !important;
+        min-width: 0 !important;
+        max-width: calc(100vw - 24px) !important;
+        max-height: 74vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        z-index: 10000000 !important;
+        background: var(--dropdown-bg, #0c1427) !important;
+        background-color: var(--dropdown-bg, #0c1427) !important;
+        border: 1px solid var(--primary, rgba(0, 240, 255, 0.45)) !important;
+        border-radius: 16px !important;
+        padding: 0.75rem !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 28px var(--primary-glow, rgba(0, 240, 255, 0.25)) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.28rem !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    html body .practice-menu::before {
+        display: none !important;
+    }
+
+    /* Guarantee hidden state always wins */
+    html body .theme-menu.hidden,
+    html body .sound-menu.hidden,
+    html body #sound-menu.hidden,
+    html body #theme-menu.hidden,
+    html body #lang-menu.hidden,
+    html body #test-menu.hidden,
+    html body #govt-menu.hidden,
+    html body #practice-menu.hidden,
+    html body #game-menu.hidden,
+    html body .practice-menu.hidden,
+    html body #layout-menu.hidden,
+    html body #font-menu.hidden,
+    html body .textbox-style-dropdown.hidden,
+    html body .textbox-fx-dropdown.hidden,
+    html body .header-settings-drawer.hidden {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Clean text readability inside mobile dropdowns */
+    html body .practice-menu .practice-item-title,
+    html body .practice-menu .practice-item-sub,
+    html body .theme-menu .theme-item,
+    html body #lang-menu .lang-item,
+    html body .sound-item-row .sound-item {
+        white-space: normal !important;
+        max-width: none !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.3 !important;
+    }
+
+    html body .sound-item-row .sound-item {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    /* 4. Focus Overlay ("Out of Focus") Mobile Sizing — Fits cleanly without clipping or overlap */
+    html body #typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+    html body #typing-section-wrapper.is-out-of-focus {
+        min-height: 225px !important;
+    }
+
+    html body .focus-overlay {
+        padding: 0.75rem !important;
+        border-radius: inherit !important;
+    }
+
+    html body .focus-message {
+        gap: 0.32rem !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    html body .focus-mascot-img {
+        width: 72px !important;
+        height: 72px !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    html body .focus-mascot-bubble {
+        font-size: 0.78rem !important;
+        line-height: 1.35 !important;
+        padding: 0.42rem 0.75rem !important;
+        margin-bottom: 0.35rem !important;
+        max-width: min(260px, 92%) !important;
+    }
+
+    html body .focus-title {
+        font-size: 1.15rem !important;
+        letter-spacing: 1.5px !important;
+    }
+
+    html body .focus-sub {
+        font-size: 0.76rem !important;
+        line-height: 1.35 !important;
+        max-width: 92% !important;
+    }
+
+    /* 5. Exam & Layout Bars on Silo Pages: Clean wrapping without overlap */
+    html body .exam-rule-bar,
+    html body .layout-switch-bar {
+        padding: 0.45rem 0.65rem !important;
+        gap: 0.4rem !important;
+        font-size: 0.74rem !important;
+    }
+
+    html body .exam-live-metrics {
+        flex-wrap: wrap !important;
+        gap: 0.45rem 0.8rem !important;
+    }
+
+    /* 6. Custom Time Input Wrap cleanly on narrow screens */
+    html body .custom-time-wrapper {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
     }
 }

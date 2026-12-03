@@ -94,6 +94,7 @@
                 applyTheme(themeId);
                 menu.classList.add('hidden');
                 if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('td-mobile-menu-open');
             });
         }
 
@@ -102,12 +103,14 @@
                 e.stopPropagation();
                 const isHidden = menu.classList.toggle('hidden');
                 trigger.setAttribute('aria-expanded', String(!isHidden));
+                document.body.classList.toggle('td-mobile-menu-open', !isHidden);
             });
 
             document.addEventListener('click', function(e) {
                 if (!menu.contains(e.target) && !trigger.contains(e.target)) {
                     menu.classList.add('hidden');
                     trigger.setAttribute('aria-expanded', 'false');
+                    document.body.classList.remove('td-mobile-menu-open');
                 }
             });
         }
