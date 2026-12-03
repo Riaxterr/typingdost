@@ -3947,7 +3947,7 @@ body.gray-mode,
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .logo { font-size: 2.5rem; }
     .stats-board { flex-wrap: wrap; gap: 1rem; }
     .text-display { font-size: 1.2rem; }
@@ -6237,7 +6237,7 @@ body.zen-mode::after {
 }
 
 /* Mobile responsive adjustments */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .cyber-footer {
         margin: 2.5rem 1rem 1.5rem 1rem;
         padding: 1.5rem;
@@ -6389,7 +6389,7 @@ body.focused-typing .textbox-header {
     box-shadow: 0 0 12px rgba(0, 240, 255, 0.25) !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .textbox-controls-container {
         position: relative !important;
         top: 0 !important;
@@ -9249,7 +9249,7 @@ body.zen-mode [id*="ad-"] {
     display: none !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .keyboard-hint {
         display: none !important;
     }
@@ -9817,7 +9817,7 @@ body.focused-typing .mascot-greeting-widget {
    ⚡ MOBILE-FRIENDLY & RESPONSIVE LAYOUT SYSTEM OVERRIDES
    ========================================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     /* 1. Header Layout & Controls Responsive Stack */
     header {
         flex-direction: column !important;
@@ -10118,7 +10118,7 @@ body.focused-typing .mascot-greeting-widget {
     position: relative;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .textbox-header {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -10481,7 +10481,7 @@ body.focused-typing .mascot-greeting-widget {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     /* Stacking Context fix for overlapping dropdowns */
     header {
         position: relative !important;
@@ -11170,7 +11170,7 @@ body.focused-typing .mascot-greeting-widget {
     filter: brightness(1.1);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .gears-grid {
         grid-template-columns: 1fr;
         max-height: 50vh;
@@ -11289,7 +11289,7 @@ body.focused-typing .mascot-greeting-widget {
 }
 
 /* Mobile adjustments */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     .stats-board {
         gap: 0.8rem !important;
     }
@@ -12523,7 +12523,7 @@ body.td-zen-active .faq-section {
 }
 
 /* Responsive HUD */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .td-arcade-hud {
     flex-direction: column;
     align-items: stretch;
@@ -12634,7 +12634,7 @@ body.td-zen-active .faq-section {
 }
 
 /* Mobile Responsive Optimization */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .td-ad-wrapper {
     max-width: 100%;
     min-height: 60px;
@@ -12675,7 +12675,7 @@ body.is-typing .td-ad-wrapper {
   width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .ad-unit-desktop {
     display: none !important;
   }
@@ -13552,7 +13552,7 @@ header:hover {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     header,
     header.main-header {
         flex-direction: column !important;
@@ -13802,7 +13802,7 @@ header:hover {
 }
 
 /* Mobile Center-Anchored Overlay for Dropdowns */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     #test-menu,
     #govt-menu,
     #game-menu,
@@ -14585,7 +14585,7 @@ header.main-header {
 }
 
 /* Compact header & guaranteed zero horizontal overflow on mobile (390px and under) */
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     header,
     header.main-header {
         flex-direction: column !important;
@@ -14747,8 +14747,48 @@ header.main-header {
    DEFINITIVE DROPDOWN STACKING, FOCUS OVERLAY & MOBILE ALIGNMENT FIX (v13.6)
    ========================================================================== */
 
-/* Desktop & Global: Ensure open textbox dropdowns sit above sibling buttons and .controls */
-@media (min-width: 769px) {
+/* Prevent mascot panel squishing & FX button clipping on landscape phones, tablets, and narrow desktops */
+html body .textbox-header {
+    flex-wrap: wrap !important;
+    gap: 0.65rem 1rem !important;
+}
+
+html body .live-mascot-panel {
+    flex: 1 1 260px !important;
+    min-width: min(100%, 240px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+html body .textbox-controls-container {
+    flex: 1 1 auto !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 1180px) {
+    html body .textbox-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.65rem !important;
+    }
+
+    html body .live-mascot-panel {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+
+    html body .textbox-controls-container {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+}
+
+/* Desktop & Tall-Tablet: Ensure open textbox dropdowns sit above sibling buttons and .controls */
+@media (min-width: 961px), (min-width: 769px) and (min-height: 541px) {
     .typing-section:has(.textbox-style-dropdown:not(.hidden), .textbox-fx-dropdown:not(.hidden), #layout-menu:not(.hidden), #font-menu:not(.hidden)) {
         z-index: 600 !important;
     }
@@ -14812,7 +14852,7 @@ body:has(.modal:not(.hidden)) .mascot-greeting-widget {
     pointer-events: none !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
     /* 1. Eliminate ancestor backdrop-filter / transform / z-index traps so position:fixed menus
           center strictly against the mobile viewport and never clip at corners or edges */
     html body header,
@@ -15133,5 +15173,52 @@ body:has(.modal:not(.hidden)) .mascot-greeting-widget {
     html body .custom-time-wrapper {
         flex-wrap: wrap !important;
         justify-content: center !important;
+    }
+}
+
+/* Mobile Landscape specific height compaction (e.g. 844x390, 915x412, 740x360) */
+@media (max-width: 960px) and (max-height: 540px) {
+    html body .theme-menu:not(.hidden),
+    html body .sound-menu:not(.hidden),
+    html body #sound-dropdown #sound-menu:not(.hidden),
+    html body #theme-dropdown #theme-menu:not(.hidden),
+    html body #lang-dropdown #lang-menu:not(.hidden),
+    html body #test-dropdown #test-menu:not(.hidden),
+    html body #govt-dropdown #govt-menu:not(.hidden),
+    html body #practice-dropdown #practice-menu:not(.hidden),
+    html body #game-dropdown #game-menu:not(.hidden),
+    html body .practice-dropdown .practice-menu:not(.hidden),
+    html body #layout-control-group #layout-menu:not(.hidden),
+    html body #font-dropdown #font-menu:not(.hidden),
+    html body .textbox-style-container .textbox-style-dropdown:not(.hidden),
+    html body .textbox-fx-container .textbox-fx-dropdown:not(.hidden),
+    html body .header-settings-drawer:not(.hidden) {
+        width: min(90vw, 380px) !important;
+        max-height: 82vh !important;
+    }
+
+    html body #typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+    html body #typing-section-wrapper.is-out-of-focus {
+        min-height: 190px !important;
+    }
+
+    html body .focus-mascot-img {
+        width: 56px !important;
+        height: 56px !important;
+        margin-bottom: 0.1rem !important;
+    }
+
+    html body .focus-mascot-bubble {
+        font-size: 0.74rem !important;
+        padding: 0.32rem 0.65rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    html body .focus-title {
+        font-size: 1rem !important;
+    }
+
+    html body .focus-sub {
+        font-size: 0.72rem !important;
     }
 }

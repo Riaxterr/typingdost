@@ -1,4 +1,4 @@
-const CACHE_NAME = "typingdost-v63";
+const CACHE_NAME = "typingdost-v64";
 const ASSETS_TO_CACHE = [
   "/",
   "/1-minute-typing-test/",
@@ -21,10 +21,10 @@ const ASSETS_TO_CACHE = [
   "/contact.html",
   "/privacy-policy.html",
   "/terms.html",
-  "/style.min.css?v=13.6",
-  "/script.min.js?v=13.6",
-  "/languageConfig.min.js?v=13.6",
-  "/fontSystem.min.js?v=13.6",
+  "/style.min.css?v=13.7",
+  "/script.min.js?v=13.7",
+  "/languageConfig.min.js?v=13.7",
+  "/fontSystem.min.js?v=13.7",
   "/certVerify.min.js?v=13.1",
   "/manifest.json",
   "/favicon.ico",

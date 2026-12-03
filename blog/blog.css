@@ -137,7 +137,7 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .header {
     padding: 0.7rem 1rem;
     flex-direction: column;
@@ -313,7 +313,7 @@ header.main-header,
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   header.main-header,
   .main-header {
     flex-direction: column !important;
@@ -1153,7 +1153,7 @@ body, .header, .blog-card, .btn-test, .card-tag, .theme-trigger, .theme-menu {
 .ad-unit-desktop { display: block; }
 .ad-unit-mobile { display: none; }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .ad-unit-desktop { display: none; }
   .ad-unit-mobile { display: block; }
 }
@@ -1459,7 +1459,7 @@ body, .header, .blog-card, .btn-test, .card-tag, .theme-trigger, .theme-menu {
   margin: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .cyber-footer {
     margin: 2.5rem 1rem 1.5rem 1rem;
     padding: 1.5rem;
@@ -1483,7 +1483,7 @@ body, .header, .blog-card, .btn-test, .card-tag, .theme-trigger, .theme-menu {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .header,
   header.main-header,
   .main-header {
@@ -1548,7 +1548,9 @@ body, .header, .blog-card, .btn-test, .card-tag, .theme-trigger, .theme-menu {
     padding: 0.65rem !important;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 28px var(--primary-glow, rgba(0, 240, 255, 0.25)) !important;
   }
+}
 
+@media (max-width: 600px) {
   .blog-grid {
     grid-template-columns: 1fr !important;
   }
