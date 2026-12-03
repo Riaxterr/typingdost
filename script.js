@@ -23,9 +23,18 @@ function tdResolveRootAsset(relPath) {
     }
     return '/' + clean;
 }
+function tdGetActiveLayoutSafe(langOverride) {
+    const lang = (langOverride || (typeof currentLearningLang !== 'undefined' && currentLearningLang) || (typeof localStorage !== 'undefined' ? localStorage.getItem('typingDostLang') : null) || 'english').toLowerCase();
+    const cfg = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
+    const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[lang] : null;
+    const stored = (typeof localStorage !== 'undefined') ? localStorage.getItem('typingDostLayout_' + lang) : null;
+    const defaultLay = (lang === 'urdu' ? 'urdu-phonetic' : lang === 'arabic' ? 'arabic-101' : lang === 'tamil' ? 'tamil-99' : lang === 'japanese' ? 'romaji' : 'phonetic');
+    return manualChoice || (cfg && cfg.lang && String(cfg.lang).toLowerCase() === lang && cfg.layout) || stored || defaultLay;
+}
 if (typeof window !== 'undefined') {
     window.tdResolveRootAsset = tdResolveRootAsset;
     window.tdGetSitePrefix = tdGetSitePrefix;
+    window.tdGetActiveLayoutSafe = tdGetActiveLayoutSafe;
 }
 
 // Immediate early URL & Page-Config Language Detection (Synchronous before any render)
@@ -1912,6 +1921,8 @@ let metronomeInterval = null;
 // Feature State Variables
 let isBlindMode = false;
 let isStopOnError = false;
+let isNoBackspaceMode = Boolean(__TD_CFG__ && __TD_CFG__.noBackspace);
+let lastNoBackspaceToastAt = 0;
 let isZenMode = false;
 let testMode = (__TD_CFG__ && __TD_CFG__.testMode) ? __TD_CFG__.testMode : 'time'; // 'time' or 'words'
 let wordLimit = (__TD_CFG__ && Number(__TD_CFG__.wordLimit)) ? Number(__TD_CFG__.wordLimit) : 50;    // used when testMode === 'words'
@@ -2015,7 +2026,7 @@ let currentWpm = 0;
 let gameStartTime = 0;
 let totalGameCharsTyped = 0;
 
-bestWpmEl.innerText = bestWpm;
+if (bestWpmEl) bestWpmEl.innerText = bestWpm;
 
 function formatTime(seconds) {
     let m = Math.floor(seconds / 60);
@@ -2547,8 +2558,10 @@ function playExplosion() {
 }
 
 // Prevent Copy Paste
-typingInput.addEventListener('paste', e => e.preventDefault());
-typingInput.addEventListener('copy', e => e.preventDefault());
+if (typingInput) {
+    typingInput.addEventListener('paste', e => e.preventDefault());
+    typingInput.addEventListener('copy', e => e.preventDefault());
+}
 
 // Caches for highly-optimized, lag-free typing performance (Google Flow Model style)
 let activeSpansList = [];
@@ -2565,8 +2578,21 @@ function tdGetActiveLangSafe() {
         : (typeof localStorage !== 'undefined' ? (localStorage.getItem('typingDostLang') || 'english') : 'english').toLowerCase();
 }
 
+let tdIndicGraphemeSegmenter = null;
 function tdSegmentUnits(str, langOverride, lessonOverride) {
     if (!str) return [];
+    if (/[\u0900-\u0DFF]/.test(str)) {
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+            if (!tdIndicGraphemeSegmenter) {
+                tdIndicGraphemeSegmenter = new Intl.Segmenter('hi', { granularity: 'grapheme' });
+            }
+            const units = [];
+            for (const s of tdIndicGraphemeSegmenter.segment(str)) {
+                if (s.segment) units.push(s.segment);
+            }
+            return units;
+        }
+    }
     return [...str];
 }
 
@@ -2620,25 +2646,33 @@ function buildWordQueue() {
     }
 
     const activeLang = tdGetActiveLangSafe();
-    const cfg = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
-    const defaultLayout = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-    const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[activeLang] : null;
-    const activeLayout = manualChoice || (typeof localStorage !== 'undefined' ? localStorage.getItem('typingDostLayout_' + activeLang) : null) || (cfg && cfg.lang === activeLang && cfg.layout) || defaultLayout;
+    const activeLayout = tdGetActiveLayoutSafe(activeLang);
     const isLatinLang = ['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(activeLang);
     const hasIndicPassages = (typeof INDIC_PASSAGES !== 'undefined' && INDIC_PASSAGES[activeLang] && INDIC_PASSAGES[activeLang].length > 0);
+    const useHardwareDeva = Boolean(
+        activeLang === 'hindi' &&
+        typeof isHardwareIndicLayout === 'function' &&
+        isHardwareIndicLayout(activeLang, activeLayout) &&
+        typeof DEVANAGARI_PASSAGES !== 'undefined' &&
+        DEVANAGARI_PASSAGES[activeLang] &&
+        DEVANAGARI_PASSAGES[activeLang].length > 0 &&
+        !['coder', 'dataentry', 'weakspot', 'custom'].includes(currentLesson)
+    );
     const useNativeIndicScript = Boolean(
         !isLatinLang &&
         hasIndicPassages &&
         !['coder', 'dataentry', 'weakspot', 'custom'].includes(currentLesson)
     );
     if (typeof window !== 'undefined') {
-        window.__TD_NATIVE_INDIC_SCRIPT__ = useNativeIndicScript && activeLayout !== 'direct';
+        window.__TD_NATIVE_INDIC_SCRIPT__ = (useHardwareDeva || useNativeIndicScript) && activeLayout !== 'direct';
     }
 
     let currentBank = lessons[currentLesson];
     const langLessons = multilingualLessons[activeLang] || multilingualLessons.english;
     
-    if (useNativeIndicScript) {
+    if (useHardwareDeva) {
+        currentBank = DEVANAGARI_PASSAGES[activeLang];
+    } else if (useNativeIndicScript) {
         currentBank = INDIC_PASSAGES[activeLang];
     } else if (['coder', 'dataentry', 'govtexam', 'homerow', 'toprow', 'bottomrow', 'numbers', 'homerow_toprow', 'homerow_bottomrow', 'toprow_bottomrow', 'allrows'].includes(currentLesson) && lessons[currentLesson]) {
         currentBank = lessons[currentLesson];
@@ -2762,7 +2796,7 @@ function appendNextChunk() {
 }
 
 function renderNewText() {
-    if (currentLesson === 'game' || currentLesson === 'bubble-shooter') return;
+    if (currentLesson === 'game' || currentLesson === 'bubble-shooter' || !textDisplay) return;
 
     // --- CHUNKED RENDERING: Build full word queue, then only render first chunk ---
     // This keeps DOM size constant (~150 words) regardless of test duration.
@@ -2780,6 +2814,9 @@ function renderNewText() {
 
     const htmlContent = wordsToHtml(firstChunkWords);
     
+    // Apply Devanagari/Indic shaping class so letters connect cleanly without dotted circles
+    textDisplay.classList.toggle('td-indic-text', /[\u0900-\u0DFF]/.test(currentText));
+
     // Automatically set text direction based on actual text script (RTL for Arabic/Urdu Nastaliq, LTR for Roman/Latin/Indic)
     const hasRTL = /[\u0591-\u07FF\uFB1D-\uFDFD\uFE70-\uFEFC]/.test(currentText);
     if (hasRTL) {
@@ -2815,7 +2852,7 @@ function renderNewText() {
     if(firstSpan) firstSpan.classList.add('active');
     
     // Smooth reset of inputs & multi-codepoint tracking
-    typingInput.value = "";
+    if (typingInput) typingInput.value = "";
     charIndex = 0;
     mistakes = 0;
     tdPrevInputCodeLen = 0;
@@ -2824,6 +2861,7 @@ function renderNewText() {
     tdCurrentTypedCodeCount = 0;
     pendingPreBaseMatra = null;
     pendingRomajiBuffer = '';
+    tdHardwareHandledKey = null;
     if (typeof CSS !== 'undefined' && CSS.highlights) {
         CSS.highlights.delete('td-correct');
         CSS.highlights.delete('td-wrong');
@@ -2888,14 +2926,16 @@ function loadNewText() {
     if (ghostCaret) ghostCaret.classList.add('hidden');
     ghostCharIndex = 0;
     
-    if (testMode === 'words') {
-        timeEl.innerText = `${wordLimit}w`;
-    } else {
-        timeEl.innerText = formatTime(timeLeft);
+    if (timeEl) {
+        if (testMode === 'words') {
+            timeEl.innerText = `${wordLimit}w`;
+        } else {
+            timeEl.innerText = formatTime(timeLeft);
+        }
     }
-    wpmEl.innerText = 0;
-    mistakesEl.innerText = 0;
-    accuracyEl.innerText = "100%";
+    if (wpmEl) wpmEl.innerText = 0;
+    if (mistakesEl) mistakesEl.innerText = 0;
+    if (accuracyEl) accuracyEl.innerText = "100%";
     const kdphEl = document.getElementById('exam-kdph-live');
     const keysEl = document.getElementById('exam-keystrokes-live');
     const errRateEl = document.getElementById('exam-error-rate-live');
@@ -3156,10 +3196,8 @@ function initTyping(e) {
         const fxConfig = (typeof getTypingFxSettings === 'function') ? getTypingFxSettings() : { letterAnim: 'pop', errorShake: true, sparks: 'streak' };
         const isNewKeystroke = (inputCodeLen > prevCodeLen);
         const activeLang = tdGetActiveLangSafe();
-        const defaultLayout = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-        const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[activeLang] : null;
-        const activeLayout = manualChoice || localStorage.getItem('typingDostLayout_' + activeLang) || defaultLayout;
-        const isRemingtonOrKruti = false;
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
+        const isRemingtonOrKruti = (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev');
 
         const typedTokens = currentInputVal.split(' ');
         let currentMistakes = 0;
@@ -3185,17 +3223,23 @@ function initTyping(e) {
             if (normTarget.startsWith(normTyped)) return true;
             // Canonically equivalent NFD prefix handles Nukta/composite glyphs (e.g. ਸ -> ਸ਼, ड -> ড়, फ -> फ़)
             if (normTarget.normalize('NFD').startsWith(normTyped.normalize('NFD'))) return true;
-            if (isRemingtonOrKruti && normTarget.startsWith('र्') && normTarget.length > 2 && normTyped === normTarget.slice(2)) return true;
+            if (isRemingtonOrKruti && normTarget.startsWith('र्') && normTarget.length > 2) {
+                const afterRephTarget = normTarget.slice(2);
+                const afterRephTyped = normTyped.startsWith('र्') ? normTyped.slice(2) : normTyped;
+                if (afterRephTyped === afterRephTarget || (afterRephTyped && isValidIntermediateCombo(afterRephTarget, afterRephTyped))) {
+                    return true;
+                }
+            }
             let pref = 0;
             while (pref < normTarget.length && pref < normTyped.length && normTarget[pref] === normTyped[pref]) pref++;
             const remTarget = normTarget.slice(pref);
             const remTyped = normTyped.slice(pref);
             if (!remTyped) return false;
             if (isRemingtonOrKruti) {
-                if (normTyped.endsWith('्') && pref > 0 && (!remTarget || /^[ा-ौ]/.test(remTarget))) return true;
+                if (normTyped.endsWith('्') && pref > 0 && (!remTarget || /^[ा-ौृँ-ः]/.test(remTarget))) return true;
                 if (!remTarget) return false;
                 const krutiPairs = {
-                    'ा|ो':1,'ा|ौ':1,'अ|आ':1,'अ|ओ':1,'आ|ओ':1,'अ|औ':1,'आ|औ':1,'ण्|ण':1,'ञ्|ञ':1,'ए|ऐ':1,'इ|ई':1
+                    'ा|ो':1,'ा|ौ':1,'ा|ॉ':1,'अ|आ':1,'अ|ओ':1,'आ|ओ':1,'अ|औ':1,'आ|औ':1,'अ|ऑ':1,'आ|ऑ':1,'उ|ऊ':1,'ण्|ण':1,'ञ्|ञ':1,'ए|ऐ':1,'इ|ई':1,'श्|श':1,'ष्|ष':1
                 };
                 for (const pair of Object.keys(krutiPairs)) {
                     const [kTyped, kTarg] = pair.split('|');
@@ -3291,7 +3335,7 @@ function initTyping(e) {
                             span.className = 'active';
                             if (cursorSpanIdx === -1) {
                                 cursorSpanIdx = gIdx;
-                                nextSubOffset = 0;
+                                nextSubOffset = typedUnit.length;
                                 nextPartialTyped = typedUnit;
                             }
                         } else {
@@ -3435,7 +3479,7 @@ function initTyping(e) {
         let accuracy = Math.round(((currentTotalChars - currentTotalMistakes) / currentTotalChars) * 100);
         accuracy = accuracy < 0 || !accuracy || accuracy === Infinity ? 100 : accuracy;
 
-        if (wpmEl.innerText !== String(wpm)) wpmEl.innerText = wpm;
+        if (wpmEl && wpmEl.innerText !== String(wpm)) wpmEl.innerText = wpm;
         
         // ---- Dynamic WPM Speed Aura Glow Injector ----
         if (!typingSectionWrapper) {
@@ -3456,9 +3500,9 @@ function initTyping(e) {
         }
         
         const accStr = `${accuracy}%`;
-        if (accuracyEl.innerText !== accStr) accuracyEl.innerText = accStr;
+        if (accuracyEl && accuracyEl.innerText !== accStr) accuracyEl.innerText = accStr;
         const misStr = String(currentTotalMistakes);
-        if (mistakesEl.innerText !== misStr) mistakesEl.innerText = misStr;
+        if (mistakesEl && mistakesEl.innerText !== misStr) mistakesEl.innerText = misStr;
 
         // Live Exam KDPH & Error Percentage Bar (on SSC / RRB / BSF / High Court pages)
         const kdphLiveEl = document.getElementById('exam-kdph-live');
@@ -3528,7 +3572,7 @@ function initTimer() {
     if (timeLeft > 0) {
         timeLeft--;
         const formattedTime = formatTime(timeLeft);
-        if (timeEl.innerText !== formattedTime) timeEl.innerText = formattedTime;
+        if (timeEl && timeEl.innerText !== formattedTime) timeEl.innerText = formattedTime;
         
         // Update WPM during timer
         let currentTotalChars = totalCharsTyped + charIndex;
@@ -3537,7 +3581,7 @@ function initTimer() {
         // Calculate Net WPM
         let wpm = Math.round((((currentTotalChars - currentTotalMistakes) / 5) / (maxTime - timeLeft)) * 60);
         wpm = wpm < 0 || !wpm || wpm === Infinity ? 0 : wpm;
-        if (wpmEl.innerText !== String(wpm)) wpmEl.innerText = wpm;
+        if (wpmEl && wpmEl.innerText !== String(wpm)) wpmEl.innerText = wpm;
         
         // Calculate Raw WPM
         let rawWpm = Math.round(((currentTotalChars / 5) / (maxTime - timeLeft)) * 60);
@@ -3561,7 +3605,7 @@ function initTimer() {
         
     } else {
         clearInterval(interval);
-        endGame(parseInt(wpmEl.innerText), parseInt(accuracyEl.innerText));
+        endGame(wpmEl ? parseInt(wpmEl.innerText) : 0, accuracyEl ? parseInt(accuracyEl.innerText) : 100);
     }
 }
 
@@ -3573,7 +3617,7 @@ function endGame(finalWpm, finalAccuracy) {
     lastAccuracy = finalAccuracy;
     lastTestMode = currentLesson;
     clearInterval(interval);
-    typingInput.disabled = true;
+    if (typingInput) typingInput.disabled = true;
     document.removeEventListener('keydown', focusInput);
     if (caret) caret.classList.add('hidden');
     
@@ -3648,7 +3692,7 @@ function endGame(finalWpm, finalAccuracy) {
     if (finalWpm > bestWpm) {
         bestWpm = finalWpm;
         localStorage.setItem('typingDostBestWpm', bestWpm);
-        bestWpmEl.innerText = bestWpm;
+        if (bestWpmEl) bestWpmEl.innerText = bestWpm;
     }
     
     // Save Session History
@@ -3843,20 +3887,29 @@ function endGame(finalWpm, finalAccuracy) {
 function resetGame() {
     pendingPreBaseMatra = null;
     pendingRomajiBuffer = '';
+    tdHardwareHandledKey = null;
     typingInput.disabled = false;
     loadNewText();
 }
 
 function focusInput(e) {
-    if (e && e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') && e.target !== typingInput) {
+    if (e && e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') && e.target !== typingInput) {
         return;
+    }
+    if (e && e.type === 'keydown') {
+        const activeModals = document.querySelectorAll('.modal:not(.hidden)');
+        if (activeModals.length > 0) return;
     }
     if (currentLesson === 'game') {
         if (gameInput && !gameInput.disabled) {
             gameInput.focus();
         }
-    } else {
+    } else if (typingInput) {
+        const wasFocused = (document.activeElement === typingInput);
         typingInput.focus();
+        if (!wasFocused && e && e.type === 'keydown' && typeof tdHandleHardwareKeydown === 'function') {
+            tdHandleHardwareKeydown(e);
+        }
     }
 }
 
@@ -3984,7 +4037,7 @@ function renderKeyboardHeatmap() {
         ? currentLearningLang.toLowerCase()
         : (localStorage.getItem('typingDostLang') || 'english').toLowerCase();
     const isLatinLang = ['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(activeLang);
-    const activeLayout = localStorage.getItem('typingDostLayout_' + activeLang) || (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'inscript');
+    const activeLayout = tdGetActiveLayoutSafe(activeLang);
     const hasMap = !isLatinLang && typeof getLanguageKeymap === 'function' && activeLayout !== 'direct';
     const normMap = hasMap ? getLanguageKeymap(activeLang, activeLayout, false) : null;
     const shiftMap = hasMap ? getLanguageKeymap(activeLang, activeLayout, true) : null;
@@ -4111,14 +4164,14 @@ function showHistory() {
 // ---- WORD COUNT TIMER ----
 function initTimerWords() {
     let elapsed = Math.max(1, Math.floor((Date.now() - wordModeStartTime) / 1000));
-    timeEl.innerText = formatTime(elapsed);
+    if (timeEl) timeEl.innerText = formatTime(elapsed);
     
     // In words mode, still track time for WPM calculation, but don't end by time
     let currentTotalChars = totalCharsTyped + charIndex;
     let currentTotalMistakes = totalMistakes + mistakes;
     let wpm = Math.round((((currentTotalChars - currentTotalMistakes) / 5) / elapsed) * 60);
     wpm = wpm < 0 || !isFinite(wpm) ? 0 : wpm;
-    wpmEl.innerText = wpm;
+    if (wpmEl) wpmEl.innerText = wpm;
     
     // Calculate Raw WPM
     let rawWpm = Math.round(((currentTotalChars / 5) / elapsed) * 60);
@@ -4143,7 +4196,34 @@ function initTimerWords() {
 let wordModeStartTime = Date.now();
 
 // Event Listeners
-typingInput.addEventListener('input', initTyping);
+if (typingInput) typingInput.addEventListener('input', (e) => {
+    if (tdHardwareHandledKey && (Date.now() - tdHardwareHandledKey.at) < 150) {
+        const activeLang = tdGetActiveLangSafe();
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
+        if (typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(activeLang, activeLayout)) {
+            const expected = tdHardwareHandledKey.expectedVal;
+            if (typingInput.value !== expected) {
+                typingInput.value = expected;
+                if (typeof tdHardwareHandledKey.expectedSelStart === 'number') {
+                    typingInput.selectionStart = tdHardwareHandledKey.expectedSelStart;
+                    typingInput.selectionEnd = tdHardwareHandledKey.expectedSelEnd;
+                }
+            }
+            tdHardwareHandledKey = null;
+            return;
+        }
+    }
+    const activeLangAlt = tdGetActiveLangSafe();
+    const activeLayoutAlt = tdGetActiveLayoutSafe(activeLangAlt);
+    if (activeLangAlt === 'hindi' && activeLayoutAlt === 'kruti-dev' && typingInput.value) {
+        const kdAltMap = { 'ª': 'द्व', 'Å': 'ऊ', 'Ì': 'द्द', 'Ø': 'क्र', 'ä': 'ड्र', 'â': 'ह्', '¼': '(', '½': ')' };
+        const lastCh = typingInput.value.slice(-1);
+        if (kdAltMap[lastCh]) {
+            typingInput.value = typingInput.value.slice(0, -1) + kdAltMap[lastCh];
+        }
+    }
+    initTyping(e);
+});
 
 // Smart Independent Vowels for word starts in Phonetic QWERTY mode
 const INDEPENDENT_VOWELS = {};
@@ -4170,19 +4250,84 @@ const TAMIL_99_VOWEL_TO_SIGN_MAP = {
 
 // Indic, Arabic & Japanese languages supporting hardware keydown interception
 // Universal Phonetic Mode: Direct English QWERTY typing across all languages
-const INDIC_VIRTUAL_KEYBOARD_LANGS = new Set();
+const INDIC_VIRTUAL_KEYBOARD_LANGS = new Set(['hindi']);
 
-// State for pre-base matras and Romaji buffer
+// State for pre-base matras, Romaji buffer, and hardware key leak suppression
 let pendingPreBaseMatra = null;
 let pendingRomajiBuffer = '';
+let tdHardwareHandledKey = null;
 
 // Half consonant mapping
 const REMINGTON_HALF_TO_FULL = {
-    'ख्': 'ख', 'थ्': 'थ', 'भ्': 'भ', 'ध्': 'ध', 'श्': 'श',
+    'ख्': 'ख', 'थ्': 'थ', 'भ्': 'भ', 'ध्': 'ध', 'श्': 'श', 'ष्': 'ष',
     'झ्': 'झ', 'घ्': 'घ', 'क्ष्': 'क्ष', 'छ्': 'छ', 'ण्': 'ण', 'ञ्': 'ञ'
 };
 
-function composeRemingtonKeystroke(currentVal, charToInsert, activeLayout) { return null; }
+function composeRemingtonKeystroke(currentVal, charToInsert, activeLayout) {
+    if (activeLayout !== 'remington-gail' && activeLayout !== 'kruti-dev') return null;
+    const _chars = [...currentVal];
+    const lastChar = _chars.length > 0 ? _chars[_chars.length - 1] : '';
+    const last2Chars = _chars.length > 1 ? _chars.slice(-2).join('') : lastChar;
+
+    // 1. Half consonant + 'ा' (KeyK) -> Full consonant
+    if (charToInsert === 'ा') {
+        if (REMINGTON_HALF_TO_FULL[last2Chars]) {
+            return { replaceCount: 2, result: REMINGTON_HALF_TO_FULL[last2Chars] };
+        }
+        if (REMINGTON_HALF_TO_FULL[lastChar]) {
+            return { replaceCount: 1, result: REMINGTON_HALF_TO_FULL[lastChar] };
+        }
+        if (lastChar === 'अ') {
+            return { replaceCount: 1, result: 'आ' };
+        }
+    }
+
+    // 2. Vowel, Matra & Nukta compositions
+    if (charToInsert === 'े' && lastChar === 'ए') return { replaceCount: 1, result: 'ऐ' };
+    if (charToInsert === 'े' && lastChar === 'आ') return { replaceCount: 1, result: 'ओ' };
+    if (charToInsert === 'ै' && lastChar === 'आ') return { replaceCount: 1, result: 'औ' };
+    if (charToInsert === 'ॅ' && lastChar === 'आ') return { replaceCount: 1, result: 'ऑ' };
+    if (charToInsert === 'ो' && lastChar === 'अ') return { replaceCount: 1, result: 'ओ' };
+    if (charToInsert === 'ौ' && lastChar === 'अ') return { replaceCount: 1, result: 'औ' };
+    if (charToInsert === 'े' && lastChar === 'ा') return { replaceCount: 1, result: 'ो' };
+    if (charToInsert === 'ै' && lastChar === 'ा') return { replaceCount: 1, result: 'ौ' };
+    if (charToInsert === 'ॅ' && lastChar === 'ा') return { replaceCount: 1, result: 'ॉ' };
+    if (charToInsert === 'ु' && lastChar === 'उ') return { replaceCount: 1, result: 'ऊ' };
+    if (charToInsert === '़') {
+        const nuktaNFC = { 'क':'क़','ख':'ख़','ग':'ग़','ज':'ज़','ड':'ड़','ढ':'ढ़','फ':'फ़' };
+        if (nuktaNFC[lastChar]) return { replaceCount: 1, result: nuktaNFC[lastChar] };
+    }
+
+    // 3. Long 'ई': 'इ' + 'र्' (Shift+Z)
+    if (charToInsert === 'र्' && lastChar === 'इ') {
+        return { replaceCount: 1, result: 'ई' };
+    }
+
+    // 4. Rakar '्र' after pre-base 'ि' (e.g., f + i + z -> 'प्रि' from 'पि' + '्र')
+    if (charToInsert === '्र' && _chars.length >= 2 && _chars[_chars.length - 1] === 'ि') {
+        const cons = _chars[_chars.length - 2];
+        if (/[\u0915-\u0939\u0958-\u095F]/.test(cons)) {
+            return { replaceCount: 2, result: cons + '्रि' };
+        }
+    }
+
+    // 5. Post-base Reph 'र्' (Shift+Z) — attaches before entire trailing akshar (including matras & anusvara)
+    if (charToInsert === 'र्') {
+        let idx = _chars.length - 1;
+        while (idx >= 0 && /[\u093E-\u094C\u094E\u094F\u0955-\u0957\u0962\u0963\u0901-\u0903\u093C\u0945\u0949\u094D]/.test(_chars[idx])) {
+            idx--;
+        }
+        while (idx >= 2 && _chars[idx - 1] === '्' && /[\u0915-\u0939\u0958-\u095F]/.test(_chars[idx - 2])) {
+            idx -= 2;
+        }
+        if (idx >= 0 && /[\u0915-\u0939\u0958-\u095F]/.test(_chars[idx])) {
+            const count = _chars.length - idx;
+            return { replaceCount: count, result: 'र्' + _chars.slice(idx).join('') };
+        }
+    }
+
+    return null;
+}
 
 // Aspirate mapping for phonetic typing (C + h -> Ch) across Indic languages
 const PHONETIC_ASPIRATE_MAP = {
@@ -4347,7 +4492,7 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
     if (!layoutMap || !layoutMap[eCode]) return false;
 
     let charToInsert = layoutMap[eCode];
-    const isRemingtonOrKruti = false;
+    const isRemingtonOrKruti = (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev');
 
     // 1. Pre-Base Matra handling
     if (eCode === 'Space') {
@@ -4360,11 +4505,6 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
             updateKeyboardGuideNextKey();
         }
         return true;
-    }
-
-    if (pendingPreBaseMatra) {
-        charToInsert = charToInsert + pendingPreBaseMatra;
-        pendingPreBaseMatra = null;
     }
 
     const curVal = inputEl.value;
@@ -4414,26 +4554,72 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
         }
     }
 
-    // 6. Smart Keystroke Composition (Phonetic)
+    // 6. Smart Keystroke Composition & Deferred Pre-Base 'ि' Binding
     const composition = composeRemingtonKeystroke(curVal.substring(0, start), charToInsert, activeLayout)
         || composePhoneticKeystroke(curVal.substring(0, start), charToInsert, activeLayout);
+
+    let resultChunk = composition ? composition.result : charToInsert;
+    if (pendingPreBaseMatra && resultChunk) {
+        // Hold 'ि' while typing half consonants (ending in Halant '्'), flush on full consonant completion
+        if (!resultChunk.endsWith('्') && !/[\s\n.,!?;:'"()\-0-9।]/.test(resultChunk)) {
+            resultChunk = resultChunk + pendingPreBaseMatra;
+            pendingPreBaseMatra = null;
+        }
+    }
 
     if (composition) {
         const before = [...curVal.substring(0, start)];
         before.splice(before.length - composition.replaceCount, composition.replaceCount);
-        const newBefore = before.join('') + composition.result;
+        const newBefore = before.join('') + resultChunk;
         inputEl.value = newBefore + curVal.substring(end);
         inputEl.selectionStart = inputEl.selectionEnd = newBefore.length;
-    } else if (charToInsert !== '') {
-        inputEl.value = curVal.substring(0, start) + charToInsert + curVal.substring(end);
-        inputEl.selectionStart = inputEl.selectionEnd = start + charToInsert.length;
+    } else if (resultChunk !== '') {
+        inputEl.value = curVal.substring(0, start) + resultChunk + curVal.substring(end);
+        inputEl.selectionStart = inputEl.selectionEnd = start + resultChunk.length;
     }
     initTyping({ type: 'input' });
     return true;
 }
 
 // Hardware Keydown Interceptor for all non-Latin script typing modes (Full Shift-Aware)
-typingInput.addEventListener('keydown', (e) => {
+function tdNotifyNoBackspaceBlocked() {
+    const now = Date.now();
+    if (now - lastNoBackspaceToastAt > 2500 && typeof showToast === 'function') {
+        lastNoBackspaceToastAt = now;
+        showToast('🔒 Strict Exam Mode: Backspace is disabled!');
+    }
+}
+
+if (typingInput) typingInput.addEventListener('beforeinput', (e) => {
+    if (isNoBackspaceMode && e.inputType && (e.inputType.startsWith('delete') || e.inputType === 'historyUndo')) {
+        e.preventDefault();
+        tdNotifyNoBackspaceBlocked();
+        return;
+    }
+    if (tdHardwareHandledKey && (Date.now() - tdHardwareHandledKey.at) < 150) {
+        const activeLang = tdGetActiveLangSafe();
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
+        if (typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(activeLang, activeLayout)) {
+            if (e.inputType && (e.inputType === 'insertText' || e.inputType === 'insertCompositionText' || e.inputType === 'insertReplacementText')) {
+                e.preventDefault();
+            }
+        }
+    }
+});
+
+function tdHandleHardwareKeydown(e) {
+    if (!typingInput || !e) return;
+    tdHardwareHandledKey = null;
+    if (isNoBackspaceMode && (
+        e.key === 'Backspace' ||
+        e.key === 'Delete' ||
+        ((e.ctrlKey || e.metaKey || e.altKey) && ['backspace', 'delete', 'z', 'x'].includes(e.key.toLowerCase()))
+    )) {
+        e.preventDefault();
+        tdNotifyNoBackspaceBlocked();
+        return;
+    }
+
     if (e.ctrlKey || e.altKey || e.metaKey || e.key === 'Tab' || e.key === 'Enter') return;
 
     if (e.key === 'Backspace') {
@@ -4461,24 +4647,37 @@ typingInput.addEventListener('keydown', (e) => {
     const activeLang = tdGetActiveLangSafe();
     if (!INDIC_VIRTUAL_KEYBOARD_LANGS.has(activeLang)) return;
 
-    const defaultLayout = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-    const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[activeLang] : null;
-    const activeLayout = manualChoice || localStorage.getItem('typingDostLayout_' + activeLang) || defaultLayout;
+    const activeLayout = tdGetActiveLayoutSafe(activeLang);
 
     if (activeLayout === 'direct') return;
-    const isNativeHardwareLayout = ['inscript', 'tamil-99', 'tamil99', 'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic'].includes(activeLayout);
-    if (!isNativeHardwareLayout && !window.__TD_NATIVE_INDIC_SCRIPT__) return;
+    const isHardwareActive = (typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(activeLang, activeLayout));
+    if (!isHardwareActive) return;
 
     if (processMappedKeyInput(typingInput, activeLang, activeLayout, e.code, e.shiftKey)) {
         e.preventDefault();
+        tdHardwareHandledKey = {
+            at: Date.now(),
+            code: e.code,
+            key: e.key,
+            expectedVal: typingInput.value,
+            expectedSelStart: typingInput.selectionStart,
+            expectedSelEnd: typingInput.selectionEnd
+        };
+    }
+}
+if (typingInput) typingInput.addEventListener('keydown', tdHandleHardwareKeydown);
+
+if (typingInput) typingInput.addEventListener('keyup', (e) => {
+    if (tdHardwareHandledKey && tdHardwareHandledKey.code === e.code) {
+        tdHardwareHandledKey = null;
     }
 });
 
 // Shift key listeners for dynamic On-Screen Keyboard Guide live flip
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Shift') {
-        const activeLang = (typeof currentLearningLang !== 'undefined' && currentLearningLang) ? currentLearningLang.toLowerCase() : (localStorage.getItem('typingDostLang') || 'english').toLowerCase();
-        const activeLayout = localStorage.getItem('typingDostLayout_' + activeLang) || 'phonetic';
+        const activeLang = tdGetActiveLangSafe();
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
         if (typeof updateOnScreenKeyboardLayout === 'function') {
             updateOnScreenKeyboardLayout(activeLayout, activeLang, true);
         }
@@ -4488,8 +4687,8 @@ window.addEventListener('keydown', (e) => {
 
 window.addEventListener('keyup', (e) => {
     if (e.key === 'Shift') {
-        const activeLang = (typeof currentLearningLang !== 'undefined' && currentLearningLang) ? currentLearningLang.toLowerCase() : (localStorage.getItem('typingDostLang') || 'english').toLowerCase();
-        const activeLayout = localStorage.getItem('typingDostLayout_' + activeLang) || 'phonetic';
+        const activeLang = tdGetActiveLangSafe();
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
         if (typeof updateOnScreenKeyboardLayout === 'function') {
             updateOnScreenKeyboardLayout(activeLayout, activeLang, false);
         }
@@ -4497,21 +4696,23 @@ window.addEventListener('keyup', (e) => {
     }
 });
 
-typingInput.addEventListener('compositionstart', () => {
-    isComposing = true;
-});
-typingInput.addEventListener('compositionend', (e) => {
-    isComposing = false;
-    initTyping(e);
-});
+if (typingInput) {
+    typingInput.addEventListener('compositionstart', () => {
+        isComposing = true;
+    });
+    typingInput.addEventListener('compositionend', (e) => {
+        isComposing = false;
+        initTyping(e);
+    });
+}
 
 
 const focusOverlay = document.getElementById('focus-overlay');
 
-typingInput.addEventListener('focus', () => {
+if (typingInput) typingInput.addEventListener('focus', () => {
     if (currentLesson !== 'game' && currentLesson !== 'bubble-shooter') {
         if (focusOverlay) focusOverlay.classList.add('hidden');
-        textDisplay.classList.remove('blurred');
+        if (textDisplay) textDisplay.classList.remove('blurred');
         
         // Hide mascot panel and controls only if we are resuming an active typing session
         if (isTyping) {
@@ -4523,7 +4724,7 @@ typingInput.addEventListener('focus', () => {
     }
 });
 
-typingInput.addEventListener('blur', () => {
+if (typingInput) typingInput.addEventListener('blur', () => {
     // Only show overlay if we are in normal typing lessons, and ONLY if the test is actively in progress
     if (currentLesson !== 'game' && currentLesson !== 'bubble-shooter') {
         const textboxHeader = document.getElementById('textbox-header');
@@ -4540,7 +4741,7 @@ typingInput.addEventListener('blur', () => {
         const activeModals = document.querySelectorAll('.modal:not(.hidden)');
         if (activeModals.length === 0) {
             if (focusOverlay) focusOverlay.classList.remove('hidden');
-            textDisplay.classList.add('blurred');
+            if (textDisplay) textDisplay.classList.add('blurred');
             
             // Remove background blur immediately when user stops typing / loses focus
             document.body.classList.remove('focused-typing');
@@ -4556,7 +4757,7 @@ typingInput.addEventListener('blur', () => {
 if (focusOverlay) {
     focusOverlay.classList.add('hidden');
 }
-textDisplay.classList.remove('blurred');
+if (textDisplay) textDisplay.classList.remove('blurred');
 
 // Caps Lock Warning
 document.addEventListener('keydown', function(event) {
@@ -4583,28 +4784,41 @@ document.addEventListener('keydown', function(event) {
         updateCaretPosition();
     }
     
-    if (event.getModifierState && event.getModifierState('CapsLock')) {
-        if (capsLockWarning.classList.contains('hidden')) {
-            playWarning();
+    if (capsLockWarning) {
+        if (event.getModifierState && event.getModifierState('CapsLock')) {
+            if (capsLockWarning.classList.contains('hidden')) {
+                playWarning();
+            }
+            capsLockWarning.classList.remove('hidden');
+        } else {
+            capsLockWarning.classList.add('hidden');
         }
-        capsLockWarning.classList.remove('hidden');
-    } else {
-        capsLockWarning.classList.add('hidden');
     }
 });
 document.addEventListener('keyup', function(event) {
-    if (event.getModifierState && event.getModifierState('CapsLock')) {
-        capsLockWarning.classList.remove('hidden');
-    } else {
-        capsLockWarning.classList.add('hidden');
+    if (capsLockWarning) {
+        if (event.getModifierState && event.getModifierState('CapsLock')) {
+            capsLockWarning.classList.remove('hidden');
+        } else {
+            capsLockWarning.classList.add('hidden');
+        }
     }
 });
 
-resetBtn.addEventListener('click', resetGame);
-newTextBtn.addEventListener('click', resetGame);
-modalCloseBtn.addEventListener('click', () => {
-    modal.classList.add('hidden');
-    document.querySelector('.modal-content h2').innerText = "Time's Up!";
+const controlsBarEl = document.querySelector('.controls');
+if (controlsBarEl) {
+    controlsBarEl.addEventListener('mousedown', (e) => {
+        if (e.target && e.target.closest && e.target.closest('button, a')) {
+            e.preventDefault();
+        }
+    });
+}
+if (resetBtn) resetBtn.addEventListener('click', resetGame);
+if (newTextBtn) newTextBtn.addEventListener('click', resetGame);
+if (modalCloseBtn) modalCloseBtn.addEventListener('click', () => {
+    if (modal) modal.classList.add('hidden');
+    const mTitle = document.querySelector('#result-modal .modal-content h2, .modal-content h2');
+    if (mTitle) mTitle.innerText = "Time's Up!";
     const accWrap = finalAccuracyEl ? finalAccuracyEl.parentElement : null;
     if (accWrap) accWrap.style.display = 'block';
     if (currentLesson === 'game') {
@@ -4712,6 +4926,29 @@ if (modStopOnError) modStopOnError.addEventListener('change', () => {
     resetGame(); focusInput();
 });
 
+// Strict Exam No-Backspace Toggle
+function syncNoBackspaceUI() {
+    const cb = document.getElementById('mod-no-backspace');
+    if (cb) cb.checked = isNoBackspaceMode;
+    const examBtn = document.getElementById('exam-nobackspace-toggle');
+    if (examBtn) {
+        examBtn.classList.toggle('active', isNoBackspaceMode);
+        examBtn.textContent = isNoBackspaceMode ? '🔒 No Backspace: ON' : '🔓 Backspace: Allowed';
+    }
+}
+window.syncNoBackspaceUI = syncNoBackspaceUI;
+
+const modNoBackspace = document.getElementById('mod-no-backspace');
+if (modNoBackspace) {
+    modNoBackspace.checked = isNoBackspaceMode;
+    modNoBackspace.addEventListener('change', () => {
+        isNoBackspaceMode = modNoBackspace.checked;
+        syncNoBackspaceUI();
+        resetGame();
+        focusInput();
+    });
+}
+
 // Word Count Buttons
 document.querySelectorAll('.time-btn[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -4723,12 +4960,12 @@ document.querySelectorAll('.time-btn[data-mode]').forEach(btn => {
             testMode = 'words';
             wordLimit = parseInt(btn.getAttribute('data-words') || '50');
             wordModeStartTime = Date.now();
-            timeEl.innerText = `${wordLimit}w`;
+            if (timeEl) timeEl.innerText = `${wordLimit}w`;
         } else {
             testMode = 'time';
             maxTime = parseInt(btn.getAttribute('data-time') || '60');
             timeLeft = maxTime;
-            timeEl.innerText = formatTime(timeLeft);
+            if (timeEl) timeEl.innerText = formatTime(timeLeft);
         }
         if (customTimeContainer) customTimeContainer.classList.add('hidden');
         resetGame();
@@ -5077,13 +5314,15 @@ renderBadges();
 
 let guideTimeouts = [];
 
-closeKeyboardBtn.addEventListener('click', () => {
-    guideTimeouts.forEach(t => clearTimeout(t));
-    guideTimeouts = [];
-    keyboardModal.classList.add('hidden');
-    resetGame();
-    focusInput();
-});
+if (closeKeyboardBtn) {
+    closeKeyboardBtn.addEventListener('click', () => {
+        guideTimeouts.forEach(t => clearTimeout(t));
+        guideTimeouts = [];
+        if (keyboardModal) keyboardModal.classList.add('hidden');
+        resetGame();
+        focusInput();
+    });
+}
 
 function showKeyboardGuide(lesson) {
     guideTimeouts.forEach(t => clearTimeout(t));
@@ -5207,25 +5446,29 @@ function showKeyboardGuide(lesson) {
 
 // Redundant time-btn click listener removed
 
-customTimeBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    customTimeContainer.classList.toggle('hidden');
-    if (!customTimeContainer.classList.contains('hidden')) {
-        customTimeInput.focus();
-    }
-});
+if (customTimeBtn && customTimeContainer) {
+    customTimeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        customTimeContainer.classList.toggle('hidden');
+        if (!customTimeContainer.classList.contains('hidden') && customTimeInput) {
+            customTimeInput.focus();
+        }
+    });
+}
 
-customTimeApply.addEventListener('click', (e) => {
-    e.stopPropagation();
-    let newTime = parseInt(customTimeInput.value);
-    if(newTime && newTime > 0) {
-        timeBtns.forEach(b => b.classList.remove('active'));
-        customTimeBtn.classList.add('active');
-        maxTime = newTime;
-        customTimeContainer.classList.add('hidden');
-        resetGame();
-    }
-});
+if (customTimeApply && customTimeInput) {
+    customTimeApply.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let newTime = parseInt(customTimeInput.value);
+        if (newTime && newTime > 0) {
+            timeBtns.forEach(b => b.classList.remove('active'));
+            if (customTimeBtn) customTimeBtn.classList.add('active');
+            maxTime = newTime;
+            if (customTimeContainer) customTimeContainer.classList.add('hidden');
+            resetGame();
+        }
+    });
+}
 
 // Unified Dropdown Config
 const dropdowns = [
@@ -5273,7 +5516,7 @@ const dropdowns = [
 
 document.addEventListener('click', (e) => {
     // Close custom time input
-    if(!customTimeContainer.contains(e.target) && e.target !== customTimeBtn && e.target.id !== 'typing-input') {
+    if (customTimeContainer && !customTimeContainer.contains(e.target) && e.target !== customTimeBtn && e.target.id !== 'typing-input') {
         customTimeContainer.classList.add('hidden');
     }
     // Close dropdowns if clicked outside
@@ -5339,9 +5582,10 @@ practiceItems.forEach(item => {
         if (lesson === 'game') {
             currentLesson = 'game';
             document.body.classList.add('game-mode-active');
-            standardContainer.classList.add('hidden');
-            gameContainer.classList.remove('hidden');
-            document.getElementById('bubble-shooter-container').classList.add('hidden');
+            if (standardContainer) standardContainer.classList.add('hidden');
+            if (gameContainer) gameContainer.classList.remove('hidden');
+            const bsEl = document.getElementById('bubble-shooter-container');
+            if (bsEl) bsEl.classList.add('hidden');
             
             if (gamePlayScreen) gamePlayScreen.classList.remove('hidden');
             
@@ -5352,18 +5596,22 @@ practiceItems.forEach(item => {
             document.body.classList.add('game-mode-active');
             gameActive = false;
             cancelAnimationFrame(gameAnimationFrame);
-            standardContainer.classList.add('hidden');
-            gameContainer.classList.add('hidden');
-            document.getElementById('bubble-shooter-container').classList.remove('hidden');
+            if (standardContainer) standardContainer.classList.add('hidden');
+            if (gameContainer) gameContainer.classList.add('hidden');
+            const bsEl = document.getElementById('bubble-shooter-container');
+            if (bsEl) bsEl.classList.remove('hidden');
             launchBubbleShooter();
         } else {
             currentLesson = lesson;
             document.body.classList.remove('game-mode-active');
             gameActive = false;
             cancelAnimationFrame(gameAnimationFrame);
-            document.getElementById('game-mode-container').classList.add('hidden');
-            document.getElementById('bubble-shooter-container').classList.add('hidden');
-            document.getElementById('standard-mode-container').classList.remove('hidden');
+            const gmEl = document.getElementById('game-mode-container');
+            if (gmEl) gmEl.classList.add('hidden');
+            const bsEl = document.getElementById('bubble-shooter-container');
+            if (bsEl) bsEl.classList.add('hidden');
+            const smEl = document.getElementById('standard-mode-container');
+            if (smEl) smEl.classList.remove('hidden');
             
             if (['homerow', 'toprow', 'bottomrow', 'numbers', 'homerow_toprow', 'homerow_bottomrow', 'toprow_bottomrow', 'allrows'].includes(lesson)) {
                 showKeyboardGuide(lesson);
@@ -6070,8 +6318,10 @@ function exitGameMode() {
     
     // Hide game container, show standard mode container
     document.body.classList.remove('game-mode-active');
-    document.getElementById('game-mode-container').classList.add('hidden');
-    document.getElementById('standard-mode-container').classList.remove('hidden');
+    const gmEl = document.getElementById('game-mode-container');
+    if (gmEl) gmEl.classList.add('hidden');
+    const smEl = document.getElementById('standard-mode-container');
+    if (smEl) smEl.classList.remove('hidden');
     
     // Sync dropdown selections in navbar
     dropdowns.forEach(d => {
@@ -7317,7 +7567,7 @@ function updateWordVisual(w, val) {
 }
 
 // Game Input handling
-gameInput.addEventListener('input', (e) => {
+if (gameInput) gameInput.addEventListener('input', (e) => {
     initAudio();
     let val = e.target.value.trim().toLowerCase();
     
@@ -8227,9 +8477,21 @@ function applyPageConfigToUI() {
                     <span>KDPH: <strong id="exam-kdph-live">0</strong></span>
                     <span>Keys: <strong id="exam-keystrokes-live">0</strong></span>
                     <span>Error: <strong id="exam-error-rate-live">0.00%</strong></span>
+                    <button type="button" id="exam-nobackspace-toggle" class="exam-nobackspace-btn${isNoBackspaceMode ? ' active' : ''}" title="Toggle Strict No-Backspace Exam Mode">${isNoBackspaceMode ? '🔒 No Backspace: ON' : '🔓 Backspace: Allowed'}</button>
                 </div>
             `;
             wrapper.insertBefore(bar, wrapper.firstChild);
+            const nbBtn = bar.querySelector('#exam-nobackspace-toggle');
+            if (nbBtn) {
+                nbBtn.addEventListener('mousedown', (e) => e.preventDefault());
+                nbBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isNoBackspaceMode = !isNoBackspaceMode;
+                    if (typeof window.syncNoBackspaceUI === 'function') window.syncNoBackspaceUI();
+                    resetGame();
+                    focusInput();
+                });
+            }
         }
     }
 
@@ -8243,13 +8505,15 @@ function applyPageConfigToUI() {
         if (!wrapEl || !langCfg || !Array.isArray(langCfg.layouts) || langCfg.layouts.length < 2) return;
 
         const hardwareLayouts = langCfg.layouts.filter(l => [
-            'inscript', 'tamil-99',
+            'kruti-dev', 'remington-gail', 'inscript', 'tamil-99',
             'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
         ].includes(l));
         if (hardwareLayouts.length < 2) return;
 
         const labels = {
-            'inscript': 'InScript',
+            'kruti-dev': 'Kruti Dev 010',
+            'remington-gail': 'Remington Gail',
+            'inscript': 'Mangal InScript',
             'tamil-99': 'Tamil 99',
             'urdu-standard': 'Urdu CRULP',
             'urdu-phonetic': 'Urdu Phonetic',
@@ -8261,9 +8525,7 @@ function applyPageConfigToUI() {
         };
         // Phonetic default
 
-        const cfgObj = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
-        const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[activeLang] : null;
-        const curLayout = manualChoice || localStorage.getItem('typingDostLayout_' + activeLang) || (cfgObj && cfgObj.lang === activeLang && cfgObj.layout) || hardwareLayouts[0];
+        const curLayout = tdGetActiveLayoutSafe(activeLang);
         const bar = document.createElement('div');
         bar.id = 'layout-switch-bar';
         bar.className = 'layout-switch-bar';
@@ -9624,10 +9886,12 @@ if (cursorCanvas && cursorCtx) {
             bsInitialized = true;
 
             // Event listeners
-            bsCanvas.addEventListener('mousemove', handleBsMouseMove);
-            bsCanvas.addEventListener('click', handleBsClick);
-            bsCanvas.addEventListener('touchmove', handleBsTouch, { passive: false });
-            bsCanvas.addEventListener('touchend', handleBsTouch, { passive: false });
+            if (bsCanvas) {
+                bsCanvas.addEventListener('mousemove', handleBsMouseMove);
+                bsCanvas.addEventListener('click', handleBsClick);
+                bsCanvas.addEventListener('touchmove', handleBsTouch, { passive: false });
+                bsCanvas.addEventListener('touchend', handleBsTouch, { passive: false });
+            }
 
             if (bsStartBtn) bsStartBtn.addEventListener('click', () => { bsLevel = 1; startBsGame(); });
             if (bsRestartBtn) bsRestartBtn.addEventListener('click', () => { bsLevel = 1; startBsGame(); });
@@ -9655,6 +9919,10 @@ if (cursorCanvas && cursorCtx) {
             }, { passive: true });
         }
     };
+})();
+
+(function() {
+    'use strict';
 
     // ==========================================
     // ---------- GLOBAL TRANSLATION ENGINE & LEARNING LOGIC ----------
@@ -11286,7 +11554,7 @@ if (cursorCanvas && cursorCtx) {
     function renderChapter(chapterId) {
         const langData = chaptersTranslations[currentLearningLang] || chaptersTranslations.english;
         const chapter = langData[chapterId];
-        if (!chapter) return;
+        if (!chapter || !learningTextContainer) return;
 
         // Determine highlightKeys and highlightFingers dynamically to avoid translation dictionary bloat
         let highlightKeys = [];
@@ -11351,7 +11619,7 @@ if (cursorCanvas && cursorCtx) {
             btn.addEventListener('click', (e) => {
                 const lessonTarget = e.target.getAttribute('data-target');
                 if (lessonTarget) {
-                    learningModal.classList.add('hidden');
+                    if (learningModal) learningModal.classList.add('hidden');
                     
                     // Search and select standard lesson button programmatically
                     const targetItem = document.querySelector(`.practice-item[data-lesson="${lessonTarget}"]`);
@@ -11822,8 +12090,11 @@ if (cursorCanvas && cursorCtx) {
         const focusOverlay = document.getElementById('focus-overlay');
         const textDisplay = document.getElementById('text-display');
         
-        // If user is actively typing (focused on mousedown) and clicks anywhere, we blur the input to pause and show controls!
+        // If user is actively typing (focused on mousedown) and clicks anywhere outside typing controls, blur the input to pause!
         if (isTyping && inputWasFocusedOnMousedown) {
+            if (e.target && e.target.closest && e.target.closest('.controls, #exam-rule-bar, #layout-switch-bar')) {
+                return;
+            }
             typingInput.blur();
             return;
         }
@@ -11978,9 +12249,8 @@ if (cursorCanvas && cursorCtx) {
         let isShiftActive = false;
 
         function updateKeyCases() {
-            const activeLang = (typeof currentLearningLang !== 'undefined' && currentLearningLang) ? currentLearningLang.toLowerCase() : (localStorage.getItem('typingDostLang') || 'english').toLowerCase();
-            const defaultLay = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-            const activeLayout = localStorage.getItem('typingDostLayout_' + activeLang) || defaultLay;
+            const activeLang = tdGetActiveLangSafe();
+            const activeLayout = tdGetActiveLayoutSafe(activeLang);
             if (typeof syncMobileVirtualKeyboard === 'function' && !['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(activeLang) && activeLayout !== 'direct') {
                 syncMobileVirtualKeyboard(activeLayout, activeLang, isShiftActive);
                 return;
@@ -12024,6 +12294,10 @@ if (cursorCanvas && cursorCtx) {
             }
 
             if (keyVal === 'backspace') {
+                if (isNoBackspaceMode) {
+                    if (typeof tdNotifyNoBackspaceBlocked === 'function') tdNotifyNoBackspaceBlocked();
+                    return;
+                }
                 if (pendingPreBaseMatra) {
                     pendingPreBaseMatra = null;
                     if (typeof updateKeyboardGuideNextKey === 'function') updateKeyboardGuideNextKey();
@@ -12042,15 +12316,15 @@ if (cursorCanvas && cursorCtx) {
                 return;
             }
 
-            const activeLang = (typeof currentLearningLang !== 'undefined' && currentLearningLang) ? currentLearningLang.toLowerCase() : (localStorage.getItem('typingDostLang') || 'english').toLowerCase();
+            const activeLang = tdGetActiveLangSafe();
             const isLatinLang = ['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(activeLang);
-            const defaultLay = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-            const activeLayout = localStorage.getItem('typingDostLayout_' + activeLang) || defaultLay;
+            const activeLayout = tdGetActiveLayoutSafe(activeLang);
             const eCode = vKeyToCode[(keyVal || '').toLowerCase()];
 
-            if (!isLatinLang && activeLayout !== 'direct' && eCode && typeof processMappedKeyInput === 'function') {
-                processMappedKeyInput(inputArea, activeLang, activeLayout, eCode, isShiftActive);
-            } else {
+            const handledHardware = (!isLatinLang && typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(activeLang, activeLayout) && eCode && typeof processMappedKeyInput === 'function')
+                ? processMappedKeyInput(inputArea, activeLang, activeLayout, eCode, isShiftActive)
+                : false;
+            if (!handledHardware) {
                 let charToAppend = keyVal;
                 if (charToAppend !== ' ') {
                     charToAppend = isShiftActive ? charToAppend.toUpperCase() : charToAppend.toLowerCase();
@@ -12082,7 +12356,7 @@ if (cursorCanvas && cursorCtx) {
                 return;
             }
 
-            const vKey = virtualKeyboard.querySelector(`.v-key[data-key="${keyName}"]`);
+            const vKey = virtualKeyboard.querySelector(`.v-key[data-key="${CSS.escape(keyName)}"]`);
             if (vKey) {
                 vKey.classList.add('active-press');
             }
@@ -12098,7 +12372,7 @@ if (cursorCanvas && cursorCtx) {
                 return;
             }
 
-            const vKey = virtualKeyboard.querySelector(`.v-key[data-key="${keyName}"]`);
+            const vKey = virtualKeyboard.querySelector(`.v-key[data-key="${CSS.escape(keyName)}"]`);
             if (vKey) {
                 if (keyName === 'shift') {
                     vKey.classList.toggle('active-press', isShiftActive);
@@ -12271,8 +12545,15 @@ if (cursorCanvas && cursorCtx) {
             hideGreeting();
         });
 
+        // Dismiss greeting immediately when user begins typing or focuses typing box
+        const dismissOnInteract = () => { if (widget.classList.contains('active')) hideGreeting(); };
+        document.addEventListener('keydown', dismissOnInteract, { passive: true });
+        const tBox = document.getElementById('typing-input');
+        if (tBox) tBox.addEventListener('focus', dismissOnInteract, { passive: true });
+
         // 1. Initial Visit Welcome Popup Trigger
         setTimeout(() => {
+            if (document.body.classList.contains('focused-typing') || (typeof isTyping !== 'undefined' && isTyping)) return;
             const hasVisited = localStorage.getItem('typingdost_visited');
             if (!hasVisited) {
                 // First Time Visit welcome
@@ -12283,9 +12564,9 @@ if (cursorCanvas && cursorCtx) {
                 triggerGreeting('welcome_back');
             }
 
-            // Auto dismiss after 10 seconds to remain non-obtrusive
-            setTimeout(hideGreeting, 10000);
-        }, 3000); // Trigger 3 seconds after page loads
+            // Auto dismiss after 5 seconds to remain non-obtrusive
+            setTimeout(hideGreeting, 5000);
+        }, 2500);
 
         // 2. 15-Minute Milestone Greeting Trigger
         setTimeout(() => {
@@ -12426,6 +12707,51 @@ if (cursorCanvas && cursorCtx) {
             '/': { code: 'Slash', shift: false }, '?': { code: 'Slash', shift: true }
         };
 
+        const isRemingtonOrKruti = (layout === 'remington-gail' || layout === 'kruti-dev');
+        const isHardwareLayout = (typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(lang, layout));
+
+        // Hardware layout lookup MUST precede generic ASCII/Universal fallback (so ',', '.', '।', 'ं', 'ध' highlight true layout keys)
+        if (isHardwareLayout && typeof getLanguageKeymap === 'function') {
+            const normalMap = getLanguageKeymap(lang, layout, false);
+            const shiftMap = getLanguageKeymap(lang, layout, true);
+            if (normalMap) {
+                for (const [kCode, char] of Object.entries(normalMap)) {
+                    if (char === targetChar) return { code: kCode, shift: false };
+                }
+            }
+            if (shiftMap) {
+                for (const [kCode, char] of Object.entries(shiftMap)) {
+                    if (char === targetChar) return { code: kCode, shift: true };
+                }
+            }
+        }
+
+        if (isRemingtonOrKruti) {
+            const krutiMultiStep = {
+                'आ': { code: 'KeyV', shift: false },
+                'ई': { code: 'KeyB', shift: false },
+                'ऊ': { code: 'KeyM', shift: false },
+                'ऐ': { code: 'Comma', shift: false },
+                'ओ': { code: 'KeyV', shift: false },
+                'औ': { code: 'KeyV', shift: false },
+                'ऑ': { code: 'KeyV', shift: false },
+                'ो': { code: 'KeyK', shift: false },
+                'ौ': { code: 'KeyK', shift: false },
+                'ॉ': { code: 'KeyK', shift: false },
+                'ख': { code: 'BracketLeft', shift: false },
+                'क्ष': { code: 'BracketLeft', shift: true },
+                'थ': { code: 'KeyF', shift: true },
+                'भ': { code: 'KeyH', shift: true },
+                'ध': { code: 'Slash', shift: false },
+                'घ': { code: 'Slash', shift: true },
+                'श': { code: 'Quote', shift: false },
+                'ष': { code: 'Quote', shift: true },
+                'ण': { code: 'BracketRight', shift: true },
+                'ञ': { code: 'Minus', shift: true }
+            };
+            if (krutiMultiStep[targetChar]) return krutiMultiStep[targetChar];
+        }
+
         if (asciiCharToKeycode[targetChar]) {
             return asciiCharToKeycode[targetChar];
         }
@@ -12439,24 +12765,6 @@ if (cursorCanvas && cursorCtx) {
 
         if (UNIVERSAL_KEYCODES_MAP[targetChar]) {
             return UNIVERSAL_KEYCODES_MAP[targetChar];
-        }
-
-        // Dynamic single-source-of-truth lookup across getLanguageKeymap + multi-step sequence resolution
-        const isRemingtonOrKruti = false;
-
-        if (isRemingtonOrKruti) {
-            const krutiMultiStep = {
-                'आ': { code: 'KeyV', shift: false },
-                'ई': { code: 'KeyB', shift: false },
-                'ऐ': { code: 'Comma', shift: false },
-                'ओ': { code: 'KeyV', shift: false },
-                'औ': { code: 'KeyV', shift: false },
-                'ो': { code: 'KeyK', shift: false },
-                'ौ': { code: 'KeyK', shift: false },
-                'ण': { code: 'BracketRight', shift: true },
-                'ञ': { code: 'Minus', shift: true }
-            };
-            if (krutiMultiStep[targetChar]) return krutiMultiStep[targetChar];
         }
 
         if (lang === 'tamil' && (layout === 'tamil-99' || layout === 'tamil99')) {
@@ -12601,47 +12909,82 @@ if (cursorCanvas && cursorCtx) {
         const nextSpan = activeSpansList[charIndex];
         if (!nextSpan) return;
 
-        const spanText = nextSpan.textContent || '';
-        const remainingInSpan = tdActiveSubOffset > 0 && tdActiveSubOffset < spanText.length
-            ? spanText.slice(tdActiveSubOffset)
-            : spanText;
+        const spanText = (nextSpan.textContent || '').normalize('NFC');
+        const partialNorm = tdActivePartialTyped ? tdActivePartialTyped.normalize('NFC') : '';
+        let remainingInSpan = (partialNorm && spanText.startsWith(partialNorm))
+            ? spanText.slice(partialNorm.length)
+            : (tdActiveSubOffset > 0 && tdActiveSubOffset < spanText.length ? spanText.slice(tdActiveSubOffset) : spanText);
         let nextChar = remainingInSpan.charAt(0);
         const activeLang = tdGetActiveLangSafe();
-        const defaultLayout = (activeLang === 'urdu' ? 'urdu-phonetic' : activeLang === 'arabic' ? 'arabic-101' : activeLang === 'tamil' ? 'tamil-99' : activeLang === 'japanese' ? 'romaji' : 'phonetic');
-        const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[activeLang] : null;
-        const activeLayout = manualChoice || localStorage.getItem('typingDostLayout_' + activeLang) || defaultLayout;
+        const activeLayout = tdGetActiveLayoutSafe(activeLang);
 
         let match = null;
         const valStr = typingInput ? typingInput.value : '';
         const typedLast = valStr.length > 0 ? valStr.slice(-1) : '';
+        const typedLast2 = valStr.length > 1 ? valStr.slice(-2) : '';
+        const typedLast3 = valStr.length > 2 ? valStr.slice(-3) : '';
         const activeTargetSlotStr = spanText;
 
-        // Multi-step keyboard guidance
-        if (false) {
-            // Check in-progress Reph ('र्म' -> user typed 'म', now needs Shift+Z 'र्')
+        // Multi-step keyboard guidance for Remington / Kruti Dev
+        if (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev') {
+            // Check Reph ('र्मों' -> type base akshar 'मों', then Shift+Z 'र्')
             if (activeTargetSlotStr.startsWith('र्') && activeTargetSlotStr.length > 2) {
-                if (tdActivePartialTyped === activeTargetSlotStr.slice(2)) {
+                const rephBase = activeTargetSlotStr.slice(2);
+                const partialBase = partialNorm.startsWith('र्') ? partialNorm.slice(2) : partialNorm;
+                if (partialBase === rephBase) {
                     match = { code: 'KeyZ', shift: true };
-                } else if (!tdActivePartialTyped) {
-                    nextChar = activeTargetSlotStr.charAt(2);
+                } else {
+                    remainingInSpan = (partialBase && rephBase.startsWith(partialBase)) ? rephBase.slice(partialBase.length) : rephBase;
+                    nextChar = remainingInSpan.charAt(0);
                 }
             }
-            // Check multi-stroke vowels & conjuncts ('आ', 'ओ', 'औ', 'ो', 'ौ', 'ण', 'ञ', 'ऐ', 'ई')
-            if (!match && typedLast) {
-                if ((nextChar === 'आ' || nextChar === 'ओ' || nextChar === 'औ') && typedLast === 'अ') match = { code: 'KeyK', shift: false };
+            // Pre-base matra 'ि' anywhere inside remaining akshar (e.g. 'वि', 'कि', 'क्ति') -> highlight KeyF FIRST!
+            const afterThisSpan = (charIndex + 1 < activeSpansList.length) ? activeSpansList[charIndex + 1].textContent : '';
+            if (!match && !pendingPreBaseMatra) {
+                if ((remainingInSpan.includes('ि') && !remainingInSpan.startsWith('ि')) || afterThisSpan === 'ि') {
+                    match = { code: 'KeyF', shift: false };
+                }
+            }
+            // If half-consonant -> full completion in progress via KeyK ('ा') or vowel builder
+            if (!match && (typedLast || typedLast2)) {
+                const halfMatch = (typedLast3 && REMINGTON_HALF_TO_FULL[typedLast3]) || (typedLast2 && REMINGTON_HALF_TO_FULL[typedLast2]);
+                if (halfMatch && remainingInSpan.startsWith(halfMatch)) {
+                    match = { code: 'KeyK', shift: false };
+                } else if ((nextChar === 'आ' || nextChar === 'ओ' || nextChar === 'औ' || nextChar === 'ऑ') && typedLast === 'अ') match = { code: 'KeyK', shift: false };
                 else if (nextChar === 'ओ' && typedLast === 'आ') match = { code: 'KeyS', shift: false };
                 else if (nextChar === 'औ' && typedLast === 'आ') match = { code: 'KeyS', shift: true };
+                else if (nextChar === 'ऑ' && typedLast === 'आ') match = { code: 'KeyW', shift: true };
                 else if (nextChar === 'ो' && typedLast === 'ा') match = { code: 'KeyS', shift: false };
                 else if (nextChar === 'ौ' && typedLast === 'ा') match = { code: 'KeyS', shift: true };
-                else if ((nextChar === 'ण' && typedLast === 'ण्') || (nextChar === 'ञ' && typedLast === 'ञ्')) match = { code: 'KeyK', shift: false };
+                else if (nextChar === 'ॉ' && typedLast === 'ा') match = { code: 'KeyW', shift: true };
+                else if (nextChar === 'ऊ' && typedLast === 'उ') match = { code: 'KeyQ', shift: false };
                 else if (nextChar === 'ऐ' && typedLast === 'ए') match = { code: 'KeyS', shift: false };
                 else if (nextChar === 'ई' && typedLast === 'इ') match = { code: 'KeyZ', shift: true };
             }
-            // Pre-base matra 'ि' inside akshar span (e.g. 'वि', 'कि', 'ति') -> highlight KeyF FIRST, then consonant after KeyF!
-            const afterThisSpan = (charIndex + 1 < activeSpansList.length) ? activeSpansList[charIndex + 1].textContent : '';
-            if (!match && !pendingPreBaseMatra) {
-                if ((remainingInSpan.length >= 2 && remainingInSpan.charAt(1) === 'ि') || afterThisSpan === 'ि') {
-                    match = { code: 'KeyF', shift: false };
+            // Prefer Rakar / direct ligature / 3/2-char half-consonant cluster when typing conjuncts
+            if (!match && remainingInSpan.length >= 2) {
+                const cleanRem = pendingPreBaseMatra === 'ि' ? remainingInSpan.replace(/ि$/, '') : remainingInSpan;
+                if (cleanRem.startsWith('्र')) {
+                    match = findTargetKeyForChar('्र', activeLang, activeLayout);
+                } else if (cleanRem.startsWith('क्ष्')) {
+                    match = findTargetKeyForChar('क्ष्', activeLang, activeLayout);
+                } else if (cleanRem.length >= 3 && (cleanRem.startsWith('ज्ञ') || cleanRem.startsWith('त्र') || cleanRem.startsWith('श्र'))) {
+                    match = findTargetKeyForChar(cleanRem.slice(0, 3), activeLang, activeLayout);
+                } else if (cleanRem.length >= 3 && cleanRem.charAt(1) === '्' && cleanRem.charAt(2) === 'र') {
+                    // Rakar conjuncts (प्र, क्र, ग्र, द्र) use full base consonant + '्र' (KeyZ)
+                    match = findTargetKeyForChar(cleanRem.charAt(0), activeLang, activeLayout);
+                } else if (cleanRem.length >= 2 && cleanRem.charAt(1) === '्') {
+                    const half2 = cleanRem.slice(0, 2);
+                    match = findTargetKeyForChar(half2, activeLang, activeLayout);
+                } else if (cleanRem && cleanRem.charAt(0) !== nextChar) {
+                    nextChar = cleanRem.charAt(0);
+                }
+            }
+        } else if (activeLayout === 'inscript') {
+            if (!match && remainingInSpan.length >= 3) {
+                const lig3 = remainingInSpan.slice(0, 3);
+                if (lig3 === 'ज्ञ' || lig3 === 'त्र' || lig3 === 'क्ष' || lig3 === 'श्र') {
+                    match = findTargetKeyForChar(lig3, activeLang, activeLayout);
                 }
             }
         }
@@ -12669,7 +13012,7 @@ if (cursorCanvas && cursorCtx) {
         }
 
         // Phonetic/Indic composite NFD step 2 guidance (e.g. 'ਸ਼' after user typed 'ਸ' -> pulse Nukta '਼')
-        if (!match && tdActivePartialTyped && spanText.normalize) {
+        if (!match && activeLayout === 'phonetic' && tdActivePartialTyped && spanText.normalize) {
             const nfdSpan = spanText.normalize('NFD');
             const nfdTyped = tdActivePartialTyped.normalize('NFD');
             if (nfdSpan.length > nfdTyped.length && nfdSpan.startsWith(nfdTyped)) {
@@ -12696,7 +13039,7 @@ if (cursorCanvas && cursorCtx) {
             }
             const mobAttr = codeToMobileKey[match.code];
             if (mobAttr) {
-                const mobKey = document.querySelector(`#mobile-virtual-keyboard .v-key[data-key="${mobAttr}"]`);
+                const mobKey = document.querySelector(`#mobile-virtual-keyboard .v-key[data-key="${CSS.escape(mobAttr)}"]`);
                 if (mobKey) mobKey.classList.add('next-key');
             }
         }

@@ -3567,6 +3567,18 @@ body.gray-mode,
     transition: color 120ms ease;
 }
 
+/* Seamless Devanagari & Indic Akshar shaping (eliminates dotted circles & connects headline bar) */
+.text-display.td-indic-text {
+    letter-spacing: 0 !important;
+    word-spacing: 0.16em;
+    font-feature-settings: "kern" 1, "liga" 1, "akhn" 1, "rphf" 1, "rkrf" 1, "blwf" 1, "half" 1, "cjct" 1;
+}
+
+.text-display.td-indic-text span:not(.word-space) {
+    display: inline;
+    letter-spacing: 0;
+}
+
 /* ---- CORRECT CHARACTER — Clean & Simple color transition ---- */
 .text-display span.correct {
     color: var(--text-correct);
@@ -3900,7 +3912,8 @@ body.gray-mode,
     filter: blur(8px);
 }
 
-.modal-content h2 {
+.modal-content h2,
+.modal-content .modal-heading {
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
     color: #fff;
@@ -8341,11 +8354,20 @@ header, footer, .lesson-selector, .controls, .high-score-container {
 body.focused-typing header,
 body.focused-typing footer,
 body.focused-typing .lesson-selector,
-body.focused-typing .controls,
 body.focused-typing .high-score-container {
     opacity: 0.15 !important;
     filter: blur(5px) !important;
     pointer-events: none !important;
+}
+
+body.focused-typing .controls {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+body.focused-typing .controls:hover,
+body.focused-typing .controls:focus-within {
+    opacity: 1 !important;
 }
 
 body.focused-typing #typing-section-wrapper {
@@ -8782,7 +8804,8 @@ body.zen-mode [id*="ad-"] {
     }
 }
 
-#result-modal .modal-content h2 {
+#result-modal .modal-content h2,
+#result-modal .modal-content .modal-heading {
     animation: statsCascadeUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 }
 
@@ -9980,7 +10003,8 @@ body.focused-typing .mascot-greeting-widget {
         width: 95% !important;
         border-radius: 16px !important;
     }
-    .modal-content h2 {
+    .modal-content h2,
+    .modal-content .modal-heading {
         font-size: 1.65rem !important;
         margin-bottom: 0.8rem !important;
         line-height: 1.2 !important;
@@ -12777,6 +12801,32 @@ body.is-typing .td-ad-wrapper {
   font-weight: 700;
 }
 
+.exam-nobackspace-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.exam-nobackspace-btn:hover {
+  border-color: var(--primary, #00f0ff);
+  color: #fff;
+}
+
+.exam-nobackspace-btn.active {
+  background: rgba(255, 60, 100, 0.16);
+  border-color: rgba(255, 60, 100, 0.65);
+  color: #ff8fa3;
+  box-shadow: 0 0 12px rgba(255, 60, 100, 0.2);
+}
+
 .layout-switch-bar {
   position: relative;
   z-index: 26;
@@ -14107,7 +14157,6 @@ header .logo {
     margin: 0 !important;
 }
 
-header nav,
 header nav[aria-label="Site Controls"] {
     display: flex !important;
     align-items: center !important;
@@ -14412,4 +14461,274 @@ header nav[aria-label="Site Controls"] {
     opacity: 0 !important;
     pointer-events: none !important;
     visibility: hidden !important;
+}
+
+/* ==========================================================================
+   SEO & RESPONSIVE AUDIT FIXES: HEADER ALIGNMENT, MOBILE OVERFLOW & GREETING
+   ========================================================================== */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
+}
+
+/* Prevent flex body children from expanding wider than viewport on mobile */
+#seo-about-section,
+.landing-guide-section,
+.seo-guide-section {
+    width: 96% !important;
+    max-width: 960px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden;
+}
+
+/* Keep .main-header well-spaced on laptops (1280px) without overlapping .logo or clipping Support */
+header.main-header {
+    gap: 0.55rem 0.9rem !important;
+}
+
+@media (min-width: 993px) {
+    header.main-header:has(.header-quick-nav) #header-blog-btn,
+    header.main-header:has(.header-quick-nav) .header-controls .header-nav-btn {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1400px) and (min-width: 769px) {
+    header.main-header {
+        width: calc(100% - 24px) !important;
+        max-width: 1360px !important;
+        padding: 0.5rem 0.85rem !important;
+        gap: 0.45rem 0.65rem !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        box-sizing: border-box !important;
+    }
+    header.main-header .header-left,
+    header.main-header .logo {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        gap: 0.45rem !important;
+    }
+    header.main-header .header-quick-nav {
+        position: static !important;
+        transform: none !important;
+        margin-left: 0.25rem !important;
+        gap: 0.2rem !important;
+        flex-shrink: 1 !important;
+        flex-wrap: wrap !important;
+    }
+    header.main-header .quick-nav-link {
+        padding: 0.32rem 0.48rem !important;
+        font-size: 0.76rem !important;
+        white-space: nowrap !important;
+    }
+    header.main-header .exam-header-badge {
+        font-size: 0.68rem !important;
+        padding: 0.18rem 0.45rem !important;
+        max-width: 175px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    header.main-header .header-controls {
+        flex: 0 1 auto !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-end !important;
+        max-width: 100% !important;
+        gap: 0.32rem !important;
+    }
+    header.main-header .header-btn,
+    header.main-header .header-cta-btn {
+        padding: 0 0.52rem !important;
+        height: 31px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+    }
+}
+
+@media (max-width: 1180px) {
+    header.main-header {
+        justify-content: space-between !important;
+    }
+    header.main-header .header-controls {
+        justify-content: center !important;
+    }
+}
+
+/* Intermediate tablet/small laptop: keep lesson selector tabs cleanly wrapped without clipping */
+@media (max-width: 1080px) {
+    .lesson-tabs {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.45rem !important;
+        padding: 0.5rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .lesson-btn,
+    .practice-trigger {
+        flex-shrink: 0 !important;
+    }
+}
+
+/* Compact header & guaranteed zero horizontal overflow on mobile (390px and under) */
+@media (max-width: 768px) {
+    header,
+    header.main-header {
+        flex-direction: column !important;
+        flex-wrap: wrap !important;
+        width: 96% !important;
+        margin: 0.4rem auto 0.65rem auto !important;
+        padding: 0.5rem 0.65rem !important;
+        gap: 0.45rem !important;
+        border-radius: 14px !important;
+    }
+    header .logo,
+    .header-left {
+        width: auto !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+        margin-bottom: 0 !important;
+    }
+    .logo-text-typing,
+    .logo-text-dost {
+        font-size: 1.25rem !important;
+    }
+    .brand-logo-img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    .header-controls {
+        gap: 0.35rem !important;
+        padding: 0.15rem 0 !important;
+        margin-top: 0 !important;
+    }
+    .header-controls .sound-trigger,
+    .header-controls .theme-trigger,
+    .header-controls #lang-trigger,
+    .header-controls .eye-comfort-btn,
+    .header-controls .display-mode-btn,
+    .header-controls .header-about-btn,
+    .header-controls .header-donate-btn,
+    .header-btn,
+    .header-nav-btn,
+    .header-cta-btn {
+        height: 29px !important;
+        padding: 0 0.52rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 14px !important;
+    }
+    .seo-hero-desc {
+        font-size: 0.84rem !important;
+        line-height: 1.45 !important;
+        margin: 0.25rem auto 0.75rem !important;
+    }
+    .stats-board {
+        gap: 0.45rem !important;
+    }
+    .stat-box {
+        padding: 0.5rem 0.65rem !important;
+        min-width: 0 !important;
+    }
+    main.container,
+    #seo-about-section,
+    .landing-guide-section,
+    .seo-guide-section,
+    .geo-ai-summary-card,
+    .cyber-footer {
+        width: calc(100% - 16px) !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+    }
+    .geo-ai-summary-card > div[style*="grid"],
+    .seo-guide-section > div[style*="grid"],
+    .seo-feature-grid,
+    .cyber-footer .footer-grid-seo {
+        grid-template-columns: 1fr !important;
+        min-width: 0 !important;
+    }
+    .geo-ai-summary-card > div[style*="grid"] > div,
+    .seo-feature-card,
+    .seo-text-block,
+    .seo-wpm-scale,
+    .seo-faq-section,
+    .landing-guide-section > *,
+    #seo-about-section > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        word-break: break-word !important;
+    }
+    #seo-about-section code,
+    .landing-guide-section code,
+    .seo-guide-section code {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+    }
+    .td-table-wrap,
+    #seo-about-section div[style*="overflow-x"],
+    .seo-guide-section div[style*="overflow-x"],
+    .landing-guide-section div[style*="overflow-x"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: block !important;
+        box-sizing: border-box !important;
+    }
+    .arena-page-banner {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.7rem !important;
+        padding: 0.85rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Slim, non-overlapping Mascot Greeting Widget */
+.mascot-greeting-widget {
+    bottom: 14px !important;
+    right: 14px !important;
+    max-width: 310px !important;
+    gap: 10px !important;
+}
+.mascot-greeting-avatar {
+    width: 52px !important;
+    height: 52px !important;
+}
+.mascot-greeting-bubble {
+    padding: 0.65rem 0.85rem !important;
+}
+.mascot-greeting-title {
+    font-size: 0.82rem !important;
+}
+.mascot-greeting-text {
+    font-size: 0.76rem !important;
+    line-height: 1.35 !important;
+}
+@media (max-width: 600px) {
+    .mascot-greeting-widget {
+        bottom: 10px !important;
+        right: 10px !important;
+        max-width: 270px !important;
+        width: auto !important;
+    }
+    .mascot-greeting-avatar {
+        width: 42px !important;
+        height: 42px !important;
+    }
+    .mascot-greeting-bubble {
+        padding: 0.5rem 0.75rem !important;
+    }
 }

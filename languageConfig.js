@@ -14,7 +14,7 @@ const SUPPORTED_LANGUAGES = {
         direction: 'ltr',
         requiresComplexLineHeight: false,
         lineHeight: 1.6,
-        layouts: ['phonetic'],
+        layouts: ['phonetic', 'kruti-dev', 'remington-gail', 'inscript', 'direct'],
         defaultLayout: 'phonetic',
         seoTitle: 'Hindi Phonetic Typing Test Online — English QWERTY Typing Speed Test | TypingDost',
         seoDescription: 'Free online Hindi phonetic typing test. Type in English/Roman QWERTY alphabets (Hinglish) to test your typing speed and accuracy. Instant WPM certificate, zero install.',
@@ -318,6 +318,21 @@ const INDIC_PASSAGES = {
     ]
 };
 
+const DEVANAGARI_PASSAGES = {
+    'hindi': [
+        "भारत एक विशाल और विविधतापूर्ण देश है। यहाँ विभिन्न धर्मों, भाषाओं और संस्कृतियों के लोग मिलजुल कर रहते हैं। हमारी एकता ही हमारी सबसे बड़ी ताकत है।",
+        "समय का सदुपयोग करना सफलता की कुंजी है। जो व्यक्ति अपने समय का सही प्रबंधन करता है, वह जीवन में किसी भी लक्ष्य को प्राप्त कर सकता है।",
+        "सरकारी कार्यालयों में हिंदी टंकण की गति और शुद्धता दोनों अत्यंत आवश्यक हैं। नियमित अभ्यास करने से बिना देखे कुंजीपटल पर सटीक गति प्राप्त होती है।",
+        "भारत का संविधान नागरिकों को समान अधिकार और कर्तव्य प्रदान करता है। लोकतंत्र की मजबूती के लिए शिक्षा, न्याय और पारदर्शी प्रशासन अनिवार्य स्तंभ हैं।",
+        "डिजिटल क्रांति ने ग्रामीण और शहरी क्षेत्रों के बीच की दूरी को कम किया है। आज ऑनलाइन सेवाओं के माध्यम से अनेक कार्य घर बैठे सरलता से पूरे हो जाते हैं।",
+        "प्रतियोगी परीक्षाओं में सफलता के लिए धैर्य, अनुशासन और निरंतर प्रयास आवश्यक है। प्रतिदिन शुद्धता के साथ अभ्यास करने से आत्मविश्वास स्वतः बढ़ता जाता है।"
+    ]
+};
+
+if (typeof window !== 'undefined') {
+    window.DEVANAGARI_PASSAGES = DEVANAGARI_PASSAGES;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { SUPPORTED_LANGUAGES, INDIC_PASSAGES };
+    module.exports = { SUPPORTED_LANGUAGES, INDIC_PASSAGES, DEVANAGARI_PASSAGES };
 }

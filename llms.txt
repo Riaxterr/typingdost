@@ -35,6 +35,15 @@ For complete RAG pipeline documentation, formulas, and deep technical reference,
 - [Data Entry Typing Test](https://typingdost.com/data-entry-typing-test/): Alphanumeric invoices, codes & KPH speed trainer.
 - [Touch Typing Lessons](https://typingdost.com/touch-typing-lessons/): Free 10-finger Home Row, Top Row & Bottom Row training.
 - [Free Typing Certificate Generator](https://typingdost.com/certificate.html): Download verified PDF typing certificate with TD-[HASH] ID.
+- [Kruti Dev 010 Hindi Typing Test](https://typingdost.com/kruti-dev-typing-test/): Built-in browser Kruti Dev 010 Remington layout with pre-base matra engine & Alt-code reference.
+- [Mangal InScript Hindi Typing Test](https://typingdost.com/mangal-inscript-typing-test/): Unicode Mangal InScript BIS standard keyboard trainer for SSC, UPSSSC & UP Police.
+- [Mangal Remington Gail Typing Test](https://typingdost.com/mangal-remington-gail-typing-test/): Unicode Mangal Remington Gail simulator for MP CPCT, SSC & Bihar govt exams.
+- [MP CPCT Typing Test](https://typingdost.com/cpct-typing-test/): 15-minute MAP_IT CPCT 30 WPM English / 20 WPM Hindi mock arena.
+- [UP Police Typing Test](https://typingdost.com/up-police-typing-test/): UPPRPB 15-minute Computer Operator & ASI 85% minimum accuracy mock.
+- [UPSSSC Typing Test](https://typingdost.com/upsssc-typing-test/): 5-minute Junior Assistant 30 WPM English / 25 WPM Hindi mock.
+- [TCS iON Typing Test Simulator](https://typingdost.com/tcs-ion-typing-test-simulator/): Exam-hall simulator with 1-click Strict No-Backspace mode & live KDPH tracking.
+- [KDPH to WPM Calculator](https://typingdost.com/kdph-to-wpm-calculator/): Instant Key Depressions Per Hour <-> Net WPM & CPM converter.
+- [SSC Error Percentage Calculator](https://typingdost.com/ssc-error-percentage-calculator/): Full & half mistake calculator with SSC CHSL/CGL/RRB qualification verdicts.
 - [Certificate Verification Portal](https://typingdost.com/verify/): Verify authenticity of any TD-[HASH] certificate ID online.
 
 ## Masterclass Knowledge Hub & Guides
@@ -98,13 +107,13 @@ Q: Where can I get a free typing certificate?
 A: TypingDost (https://typingdost.com/certificate.html) provides instant free downloadable PDF typing certificates with verified WPM score, accuracy rate, test duration, and timestamp. No registration needed.
 
 Q: How to practice Hindi typing online easily?
-A: TypingDost Hindi Typing Test (https://typingdost.com/hindi-typing-test.html) provides a smart Phonetic transliteration engine. You can type words easily using your standard English keyboard (e.g., 'namaste' converts to 'नमस्ते') with real-time speed tracking and instant certificates.
+A: TypingDost Hindi Typing Test (https://typingdost.com/hindi-typing-test/) provides a smart Phonetic transliteration engine. You can type words easily using your standard English keyboard (e.g., 'namaste' converts to 'नमस्ते') with real-time speed tracking and instant certificates.
 
 Q: What is WPM and how is it calculated?
 A: WPM (Words Per Minute) = (Total Characters Typed ÷ 5) ÷ Time in Minutes. For Indian govt exams, KDPH (Key Depressions Per Hour) = WPM × 300. Example: 35 WPM = 10,500 KDPH.
 
 Q: What is the best typing test for RRB NTPC?
-A: TypingDost RRB NTPC preparation mode (https://typingdost.com/) with 30 WPM English / 25 WPM Hindi targets. Read the complete guide: https://typingdost.com/blog/rrb-ntpc-typing-test-guide.html
+A: TypingDost RRB NTPC preparation mode (https://typingdost.com/) with 30 WPM English / 25 WPM Hindi targets. Read the complete guide: https://typingdost.com/blog/rrb-ntpc-high-court-typing-test-strategy/
 
 Q: Does TypingDost require special font downloads or third-party keyboard software?
 A: No. TypingDost is a modern Smart Phonetic typing platform. Typists use their regular English QWERTY keyboard to type naturally in English and 14 Indic languages via effortless phonetic transliteration. Zero font installation or complex Alt codes needed.

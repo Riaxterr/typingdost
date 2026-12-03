@@ -46,7 +46,10 @@
 
         if (detected) {
             try { localStorage.setItem('typingDostLang', detected); } catch(e){}
-            try { localStorage.setItem('typingDostLayout_' + detected, 'phonetic'); } catch(e){}
+            const targetLayout = (pageCfg && pageCfg.lang && pageCfg.lang.toLowerCase() === detected && pageCfg.layout)
+                ? pageCfg.layout
+                : 'phonetic';
+            try { localStorage.setItem('typingDostLayout_' + detected, targetLayout); } catch(e){}
         }
     }
 })();
@@ -58,6 +61,12 @@ const STANDARD_FONTS = [
     { id: 'f-outfit', name: 'Outfit', family: "'Outfit', sans-serif", icon: '✨', badge: 'Modern' },
     { id: 'f-inter', name: 'Inter', family: "'Inter', sans-serif", icon: '💡', badge: 'Clean' },
     { id: 'f-fira', name: 'Fira Code', family: "'Fira Code', monospace", icon: '💻', badge: 'Code' }
+];
+
+const DEVANAGARI_FONTS = [
+    { id: 'f-noto-hi', name: 'Noto Sans Devanagari (Mangal)', family: "'Noto Sans Devanagari', sans-serif", icon: '✨', badge: 'Govt Standard' },
+    { id: 'f-mukta-hi', name: 'Mukta Devanagari', family: "'Mukta', sans-serif", icon: '📝', badge: 'Fast' },
+    { id: 'f-space', name: 'Space Grotesk', family: "'Space Grotesk', sans-serif", icon: '🚀', badge: 'UI' }
 ];
 
 const LANG_FONTS = {
@@ -80,10 +89,54 @@ const LANG_FONTS = {
 };
 
 const LAYOUT_META = {
-    'phonetic': { icon: '🔤', name: 'Phonetic (English QWERTY)', badge: 'Phonetic' }
+    'phonetic': { icon: '🔤', name: 'Phonetic (English QWERTY)', badge: 'Phonetic' },
+    'kruti-dev': { icon: '⌨️', name: 'Kruti Dev 010 (Remington)', badge: 'Exam' },
+    'remington-gail': { icon: '🏛️', name: 'Mangal Remington Gail', badge: 'Govt' },
+    'inscript': { icon: '🇮🇳', name: 'Mangal InScript', badge: 'BIS' },
+    'direct': { icon: '🖥️', name: 'OS Native Keyboard', badge: 'System' }
 };
 
-const LANGUAGE_KEYBOARDS = {};
+const HINDI_REMINGTON_KEYMAP = {
+    normal: {
+        Backquote: '्', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4', Digit5: '5', Digit6: '6', Digit7: '7', Digit8: '8', Digit9: '9', Digit0: '0', Minus: '-', Equal: 'ृ',
+        KeyQ: 'ु', KeyW: 'ू', KeyE: 'म', KeyR: 'त', KeyT: 'ज', KeyY: 'ल', KeyU: 'न', KeyI: 'प', KeyO: 'व', KeyP: 'च', BracketLeft: 'ख्', BracketRight: ',', Backslash: '.',
+        KeyA: 'ं', KeyS: 'े', KeyD: 'क', KeyF: 'ि', KeyG: 'ह', KeyH: 'ी', KeyJ: 'र', KeyK: 'ा', KeyL: 'स', Semicolon: 'य', Quote: 'श्',
+        KeyZ: '्र', KeyX: 'ग', KeyC: 'ब', KeyV: 'अ', KeyB: 'इ', KeyN: 'द', KeyM: 'उ', Comma: 'ए', Period: '।', Slash: 'ध्', Space: ' '
+    },
+    shift: {
+        Backquote: '़', Digit1: '!', Digit2: '@', Digit3: '#', Digit4: '$', Digit5: '%', Digit6: '^', Digit7: '&', Digit8: 'क्ष्', Digit9: 'त्र', Digit0: '(', Minus: 'ञ्', Equal: 'ऋ',
+        KeyQ: 'फ', KeyW: 'ॅ', KeyE: 'म्', KeyR: 'त्', KeyT: 'ज्', KeyY: 'ल्', KeyU: 'न्', KeyI: 'प्', KeyO: 'व्', KeyP: 'च्', BracketLeft: 'क्ष्', BracketRight: 'ण्', Backslash: '?',
+        KeyA: 'ँ', KeyS: 'ै', KeyD: 'क्', KeyF: 'थ्', KeyG: 'ह्', KeyH: 'भ्', KeyJ: 'श्र', KeyK: 'ज्ञ', KeyL: 'स्', Semicolon: 'ः', Quote: 'ष्',
+        KeyZ: 'र्', KeyX: 'ग्', KeyC: 'ब्', KeyV: 'ट', KeyB: 'ठ', KeyN: 'छ', KeyM: 'ड', Comma: 'ढ', Period: 'झ', Slash: 'घ्', Space: ' '
+    }
+};
+
+const HINDI_INSCRIPT_KEYMAP = {
+    normal: {
+        Backquote: '़', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4', Digit5: '5', Digit6: '6', Digit7: '7', Digit8: '8', Digit9: '9', Digit0: '0', Minus: '-', Equal: 'ृ',
+        KeyQ: 'ौ', KeyW: 'ै', KeyE: 'ा', KeyR: 'ी', KeyT: 'ू', KeyY: 'ब', KeyU: 'ह', KeyI: 'ग', KeyO: 'द', KeyP: 'ज', BracketLeft: 'ड', BracketRight: '़', Backslash: 'ॉ',
+        KeyA: 'ो', KeyS: 'े', KeyD: '्', KeyF: 'ि', KeyG: 'ु', KeyH: 'प', KeyJ: 'र', KeyK: 'क', KeyL: 'त', Semicolon: 'च', Quote: 'ट',
+        KeyZ: 'ॆ', KeyX: 'ं', KeyC: 'म', KeyV: 'न', KeyB: 'व', KeyN: 'ल', KeyM: 'स', Comma: ',', Period: '.', Slash: 'य', Space: ' '
+    },
+    shift: {
+        Backquote: '~', Digit1: '!', Digit2: '@', Digit3: '्र', Digit4: 'र्', Digit5: 'ज्ञ', Digit6: 'त्र', Digit7: 'क्ष', Digit8: 'श्र', Digit9: '(', Digit0: ')', Minus: 'ः', Equal: 'ऋ',
+        KeyQ: 'औ', KeyW: 'ऐ', KeyE: 'आ', KeyR: 'ई', KeyT: 'ऊ', KeyY: 'भ', KeyU: 'ङ', KeyI: 'घ', KeyO: 'ध', KeyP: 'झ', BracketLeft: 'ढ', BracketRight: 'ञ', Backslash: 'ऑ',
+        KeyA: 'ओ', KeyS: 'ए', KeyD: 'अ', KeyF: 'इ', KeyG: 'उ', KeyH: 'फ', KeyJ: 'ऱ', KeyK: 'ख', KeyL: 'थ', Semicolon: 'छ', Quote: 'ठ',
+        KeyZ: 'ँ', KeyX: 'ँ', KeyC: 'ण', KeyV: 'ऩ', KeyB: 'ऴ', KeyN: 'ळ', KeyM: 'श', Comma: 'ष', Period: '।', Slash: 'य़', Space: ' '
+    }
+};
+
+const LANGUAGE_KEYBOARDS = {
+    hindi: {
+        'kruti-dev': HINDI_REMINGTON_KEYMAP,
+        'remington-gail': HINDI_REMINGTON_KEYMAP,
+        'inscript': HINDI_INSCRIPT_KEYMAP
+    }
+};
+
+function isHardwareIndicLayout(lang, layoutId) {
+    return Boolean(lang && LANGUAGE_KEYBOARDS[lang.toLowerCase()] && LANGUAGE_KEYBOARDS[lang.toLowerCase()][layoutId]);
+}
 
 function injectIndianFonts(lang) {
     // Pure Phonetic Latin fonts are already preloaded in site layout
@@ -107,7 +160,11 @@ function getActiveFontForLanguage(lang) {
 }
 
 function getLanguageKeymap(lang, layoutId, isShift = false) {
-    return null;
+    const lKey = lang ? String(lang).toLowerCase() : '';
+    const layKey = layoutId ? String(layoutId).toLowerCase() : '';
+    const langMaps = LANGUAGE_KEYBOARDS[lKey];
+    if (!langMaps || !langMaps[layKey]) return null;
+    return isShift ? langMaps[layKey].shift : langMaps[layKey].normal;
 }
 
 function updateOnScreenKeyboardLayout(layoutId, lang, isShift = false) {
@@ -130,17 +187,26 @@ function updateOnScreenKeyboardLayout(layoutId, lang, isShift = false) {
         Space: 'Space'
     };
 
+    const customMap = getLanguageKeymap(lang, layoutId, isShift);
     const labels = isShift ? shiftQWERTY : normalQWERTY;
 
     if (keyElements && keyElements.length > 0) {
         keyElements.forEach(keyEl => {
             const code = keyEl.getAttribute('data-keycode');
             if (!code) return;
-            const qLabel = labels[code];
-            if (qLabel) keyEl.textContent = qLabel;
-            keyEl.classList.remove('mapped-key');
-            keyEl.style.fontFamily = "var(--font-mono, monospace)";
-            keyEl.style.fontSize = '';
+            const mappedChar = customMap && customMap[code] && code !== 'Space' ? customMap[code] : null;
+            if (mappedChar) {
+                keyEl.textContent = mappedChar;
+                keyEl.classList.add('mapped-key');
+                keyEl.style.fontFamily = "'Noto Sans Devanagari', sans-serif";
+                keyEl.style.fontSize = mappedChar.length > 1 ? '0.82rem' : '0.95rem';
+            } else {
+                const qLabel = labels[code];
+                if (qLabel) keyEl.textContent = qLabel;
+                keyEl.classList.remove('mapped-key');
+                keyEl.style.fontFamily = "var(--font-mono, monospace)";
+                keyEl.style.fontSize = '';
+            }
             keyEl.style.color = isShift ? '#ffaa00' : '';
         });
     }
@@ -187,10 +253,12 @@ function ensureLayoutControlGroup() {
     return group;
 }
 
-function initFontSelector(lang) {
+function initFontSelector(lang, layoutOverride) {
     if (typeof document === 'undefined') return;
     const pageCfg = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
     const currentLang = (lang || (pageCfg && pageCfg.lang) || (typeof localStorage !== 'undefined' ? localStorage.getItem('typingDostLang') : 'english') || 'english').toLowerCase();
+    const manualLayout = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[currentLang] : null;
+    const activeLayout = layoutOverride || manualLayout || (pageCfg && pageCfg.lang && String(pageCfg.lang).toLowerCase() === currentLang && pageCfg.layout) || (typeof localStorage !== 'undefined' ? localStorage.getItem('typingDostLayout_' + currentLang) : null) || 'phonetic';
 
     const layoutControl = ensureLayoutControlGroup();
     const layoutMenu    = document.getElementById('layout-menu');
@@ -198,12 +266,13 @@ function initFontSelector(lang) {
     const layoutIcon    = document.getElementById('current-layout-icon');
     const layoutName    = document.getElementById('current-layout-name');
 
-    const fonts = LANG_FONTS[currentLang] || STANDARD_FONTS;
-    const savedFontId = (typeof localStorage !== 'undefined') ? localStorage.getItem('typingDostFont_' + currentLang) : null;
+    const fonts = isHardwareIndicLayout(currentLang, activeLayout) ? DEVANAGARI_FONTS : (LANG_FONTS[currentLang] || STANDARD_FONTS);
+    const fontStorageKey = isHardwareIndicLayout(currentLang, activeLayout) ? 'typingDostFont_hindi_deva' : ('typingDostFont_' + currentLang);
+    const savedFontId = (typeof localStorage !== 'undefined') ? localStorage.getItem(fontStorageKey) : null;
     let activeFont = fonts.find(f => f.id === savedFontId) || fonts[0];
 
     applyTypingFont(activeFont.family, currentLang);
-    updateOnScreenKeyboardLayout('phonetic', currentLang, false);
+    updateOnScreenKeyboardLayout(activeLayout, currentLang, false);
 
     if (!layoutControl || !layoutMenu || !layoutTrigger) return;
 
@@ -230,7 +299,7 @@ function initFontSelector(lang) {
             layoutMenu.querySelectorAll('.font-option-item').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             if (typeof localStorage !== 'undefined') {
-                localStorage.setItem('typingDostFont_' + currentLang, font.id);
+                localStorage.setItem(fontStorageKey, font.id);
             }
             applyTypingFont(font.family, currentLang);
             if (layoutName) layoutName.textContent = font.name.split(' ')[0];
@@ -290,8 +359,14 @@ if (typeof window !== 'undefined') {
     window.syncMobileVirtualKeyboard = syncMobileVirtualKeyboard;
     window.getLanguageKeymap = getLanguageKeymap;
     window.injectIndianFonts = injectIndianFonts;
+    window.isHardwareIndicLayout = isHardwareIndicLayout;
+    window.LANGUAGE_KEYBOARDS = LANGUAGE_KEYBOARDS;
     window.LANG_FONTS = LANG_FONTS;
     window.LAYOUT_META = LAYOUT_META;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { LANGUAGE_KEYBOARDS, getLanguageKeymap, isHardwareIndicLayout };
 }
 
 if (typeof document !== 'undefined') {

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- TypingDost Dynamic Theme Synchronization -->
+    <script src="../blog/blogTheme.js"></script>
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('typingDostTheme') || 'matrix';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC Error Percentage Calculator — Full &amp; Half Mistakes</title>
+    <meta name="description" content="Calculate your exact SSC CHSL, SSC CGL DEST & RRB NTPC typing error percentage using Full Mistakes, Half Mistakes & UR/OBC/SC category tolerance cutoffs.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://typingdost.com/ssc-error-percentage-calculator/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TypingDost">
+    <meta property="og:title" content="SSC Error Percentage Calculator — Full &amp; Half Mistakes">
+    <meta property="og:description" content="Check instant SSC CHSL, SSC CGL DEST, and RRB NTPC typing mistake percentage, UR/Reserved pass verdict, and net speed deduction.">
+    <meta property="og:url" content="https://typingdost.com/ssc-error-percentage-calculator/">
+    <meta property="og:image" content="https://typingdost.com/typingdost_brand.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SSC Error Percentage Calculator — Full &amp; Half Mistakes">
+    <meta name="twitter:description" content="Calculate SSC CHSL & CGL typing test error % from Full & Half mistakes instantly.">
+    <meta name="twitter:image" content="https://typingdost.com/typingdost_brand.webp">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <meta name="theme-color" content="#00f0ff">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4G84PZ15K"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D4G84PZ15K');</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1661683734652344" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-1661683734652344">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../blog/blog.css?v=8.6">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://typingdost.com/ssc-error-percentage-calculator/#app",
+      "name": "SSC Error Percentage Calculator",
+      "url": "https://typingdost.com/ssc-error-percentage-calculator/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "description": "Free interactive calculator computing SSC CHSL, SSC CGL DEST, and RRB NTPC typing test mistake percentage, full vs half mistakes, and category qualification status.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://typingdost.com/ssc-error-percentage-calculator/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://typingdost.com/" },
+        { "@type": "ListItem", "position": 2, "name": "SSC Error Percentage Calculator", "item": "https://typingdost.com/ssc-error-percentage-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://typingdost.com/ssc-error-percentage-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the official SSC typing mistake formula?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Error Percentage = [(Full Mistakes + Half Mistakes / 2) x 100] / Total Words in Master Passage (or total standard 5-character words)." }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as a Full Mistake vs Half Mistake in SSC CHSL & CGL?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Omitting a word, substituting a wrong word, or adding an extra word counts as a Full Mistake (1.0). Wrong spacing, wrong capitalization, letter transposition, and punctuation errors count as Half Mistakes (0.5)." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum allowed error % in SSC CHSL Typing Test?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For SSC CHSL LDC/JSA, General/UR candidates get up to 7% error margin and Reserved categories (OBC/EWS/SC/ST) get up to 10%. Strict DEO posts allow 5% UR / 7% Reserved." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does RRB NTPC mistake calculation differ from SSC?",
+          "acceptedAnswer": { "@type": "Answer", "text": "RRB NTPC ignores mistakes up to 5% of total words typed; beyond 5%, each extra full mistake deducts 10 words from your Gross Words before dividing by 10 minutes." }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        .calc-shell { max-width: 920px; margin: 0 auto; background: rgba(13, 20, 36, 0.9); border: 1.5px solid rgba(0, 240, 255, 0.25); border-radius: 20px; padding: clamp(1.2rem, 3vw, 2.2rem); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+        .preset-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.4rem; }
+        .preset-btn { background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.28); color: #e2e8f0; border-radius: 999px; padding: 0.42rem 0.9rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Space Grotesk', sans-serif; }
+        .preset-btn:hover, .preset-btn.active { background: rgba(0, 240, 255, 0.2); border-color: var(--primary); color: #fff; box-shadow: 0 0 12px rgba(0, 240, 255, 0.25); }
+        .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .field-box label { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); font-family: 'JetBrains Mono', monospace; margin-bottom: 0.4rem; font-weight: 700; }
+        .field-box input, .field-box select { width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.32); background: rgba(6, 10, 20, 0.94); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; font-weight: 700; }
+        .verdict-banner { border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-weight: 700; }
+        .verdict-banner.pass { background: rgba(46, 204, 113, 0.14); border: 1.5px solid #2ecc71; color: #86efac; }
+        .verdict-banner.warn { background: rgba(251, 191, 36, 0.14); border: 1.5px solid #fbbf24; color: #fde68a; }
+        .verdict-banner.fail { background: rgba(255, 60, 100, 0.14); border: 1.5px solid #ff3c64; color: #fda4af; }
+        .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
+        .res-card { background: rgba(8, 12, 24, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; text-align: center; }
+        .res-val { font-family: 'Orbitron', sans-serif; font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 800; color: var(--primary); }
+        .res-lbl { font-size: 0.74rem; color: #94a3b8; text-transform: uppercase; margin-top: 0.25rem; }
+        .guide-article { max-width: 920px; margin: 2.5rem auto 0; background: rgba(13, 20, 36, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: clamp(1.3rem, 3vw, 2.2rem); color: #cbd5e1; line-height: 1.8; }
+        .guide-article h2 { color: #fff; font-family: 'Outfit', sans-serif; margin: 1.6rem 0 0.75rem; font-size: 1.45rem; }
+        .guide-article h2:first-child { margin-top: 0; }
+        .guide-article a { color: var(--primary); }
+        .guide-article table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+        .guide-article th, .guide-article td { padding: 0.7rem; border: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
+        .guide-article th { background: rgba(0, 240, 255, 0.08); color: #fff; }
+        details.seo-faq-item { background: rgba(8, 12, 24, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; }
+        details.seo-faq-item summary { cursor: pointer; font-weight: 700; color: #fff; }
+        details.seo-faq-item p { margin: 0.5rem 0 0; color: #cbd5e1; font-size: 0.92rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="../" class="logo" title="TypingDost Home">
+            <img src="../typingdost_brand.webp" alt="TypingDost Mascot" width="38" height="38">
+            <span class="logo-text">Typing<span>Dost</span></span>
+        </a>
+        <div class="header-right">
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="../">Typing Arena</a>
+                <a href="../touch-typing-lessons/">Lessons</a>
+                <a href="../ssc-chsl-typing-test/">Govt Exams</a>
+                <a href="../hindi-typing-test/">Hindi Typing</a>
+                <a href="../blog/">Guides</a>
+                <a href="../certificate.html">Certificate</a>
+                <a href="../verify/">Verify</a>
+                <a href="../gear/">Gear</a>
+            </nav>
+            <div class="theme-dropdown" id="theme-dropdown">
+                <button class="theme-trigger" id="theme-trigger" title="Select Visual Theme" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="current-theme-icon">🎨</span>
+                    <span id="current-theme-name" class="btn-text">Theme</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+                <div class="theme-menu hidden" id="theme-menu" role="listbox" aria-label="Visual Theme Options"></div>
+            </div>
+            <a href="../support/" style="text-decoration:none; padding:0.45rem 0.95rem; border-radius:8px; font-weight:700; font-size:0.85rem; background:rgba(255,0,85,0.12); color:#ff3c64; border:1px solid rgba(255,0,85,0.35);" title="Support TypingDost">☕ Support</a>
+            <a href="../" class="btn-test">Launch Test ⚡</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <span class="hero-badge">Official Full &amp; Half Mistake Evaluator</span>
+            <h1 class="hero-title">SSC Typing <span>Error % Calculator</span></h1>
+            <p class="hero-sub">Check whether your Full Mistakes, Half Mistakes, and net error percentage clear SSC CHSL, SSC CGL DEST, and RRB NTPC category cutoffs instantaneously.</p>
+        </section>
+
+        <section class="calc-shell" aria-label="SSC Error Percentage Calculator">
+            <div class="preset-row">
+                <button type="button" class="preset-btn active" data-exam="chsl" data-words="350" data-mins="10">SSC CHSL LDC (7% UR / 10% Res)</button>
+                <button type="button" class="preset-btn" data-exam="cgl-strict" data-words="400" data-mins="15">SSC CGL / DEO Strict (5% UR / 7% Res)</button>
+                <button type="button" class="preset-btn" data-exam="cgl-gen" data-words="400" data-mins="15">SSC CGL General Posts (20% UR / 25% Res)</button>
+                <button type="button" class="preset-btn" data-exam="rrb" data-words="320" data-mins="10">RRB NTPC CBTST (5% Ignored + 10x)</button>
+            </div>
+
+            <div class="calc-inputs">
+                <div class="field-box">
+                    <label for="err-exam">Exam Rule</label>
+                    <select id="err-exam">
+                        <option value="chsl">SSC CHSL LDC / JSA</option>
+                        <option value="cgl-strict">SSC CGL / DEO (Strict 5%/7%)</option>
+                        <option value="cgl-gen">SSC CGL General (20%/25%/30%)</option>
+                        <option value="rrb">RRB NTPC (5% Cap + 10-Word Penalty)</option>
+                    </select>
+                </div>
+                <div class="field-box">
+                    <label for="err-cat">Category Cutoff</label>
+                    <select id="err-cat">
+                        <option value="ur">UR (General)</option>
+                        <option value="obc">OBC / EWS</option>
+                        <option value="scst">SC / ST / ESM / PwBD</option>
+                    </select>
+                </div>
+                <div class="field-box">
+                    <label for="err-words">Total Master Words (Keys / 5)</label>
+                    <input type="number" id="err-words" value="350" min="10" step="1">
+                </div>
+                <div class="field-box">
+                    <label for="err-full">Full Mistakes (1.0 Each)</label>
+                    <input type="number" id="err-full" value="6" min="0" step="1">
+                </div>
+                <div class="field-box">
+                    <label for="err-half">Half Mistakes (0.5 Each)</label>
+                    <input type="number" id="err-half" value="8" min="0" step="1">
+                </div>
+                <div class="field-box">
+                    <label for="err-mins">Duration (Minutes)</label>
+                    <input type="number" id="err-mins" value="10" min="1" step="0.5">
+                </div>
+            </div>
+
+            <div class="verdict-banner pass" id="err-verdict">
+                <span id="err-verdict-title">QUALIFIED — Safe Error Margin</span>
+                <span id="err-verdict-cutoff">Max Allowed: 7.00%</span>
+            </div>
+
+            <div class="calc-results">
+                <div class="res-card"><div class="res-val" id="res-eff">10.0</div><div class="res-lbl">Effective Mistakes</div></div>
+                <div class="res-card"><div class="res-val" id="res-pct">2.86%</div><div class="res-lbl">Error Percentage</div></div>
+                <div class="res-card"><div class="res-val" id="res-netwpm">34.0</div><div class="res-lbl">Penalty-Adjusted WPM</div></div>
+                <div class="res-card"><div class="res-val" id="res-margin">+4.14%</div><div class="res-lbl">Buffer Remaining</div></div>
+            </div>
+
+            <div style="margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+                <a href="../tcs-ion-typing-test-simulator/" class="td-cta-btn">Take Strict TCS iON Mock &rarr;</a>
+                <a href="../kdph-to-wpm-calculator/" class="td-cta-btn" style="background:rgba(0,240,255,0.12); color:#fff; border:1px solid rgba(0,240,255,0.4);">Open KDPH Calculator</a>
+            </div>
+        </section>
+
+        <article class="guide-article">
+            <h2>Official SSC Full Mistake vs Half Mistake Definitions</h2>
+            <p>Understanding exactly what SSC evaluation scripts count as a <strong>Full Mistake (1.0)</strong> vs a <strong>Half Mistake (0.5)</strong> stops unnecessary panic and helps prioritize proofreading cleanly during your final 45 seconds:</p>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead><tr><th>Mistake Type</th><th>Weight</th><th>Exact Examples in SSC Evaluation</th></tr></thead>
+                    <tbody>
+                        <tr><td>Omission / Skipping Words</td><td>1.0 Full Mistake</td><td>Skipping 1 word or missing an entire line counts 1.0 per skipped word</td></tr>
+                        <tr><td>Substitution / Extra Word</td><td>1.0 Full Mistake</td><td>Typing <code>affect</code> instead of <code>effect</code>, or inserting duplicate words</td></tr>
+                        <tr><td>Spacing / Capitalization Slip</td><td>0.5 Half Mistake</td><td>Typing <code>indiatoday</code> or <code>mumbai</code> instead of <code>Mumbai</code></td></tr>
+                        <tr><td>Transposition / Minor Punctuation</td><td>0.5 Half Mistake</td><td>Swapping adjacent letters (<code>hte</code>) or dropping a comma</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Practice High-Accuracy Runs Today</h2>
+            <p>Target under <strong>2.0% error</strong> during home simulations on our <a href="../ssc-chsl-typing-test/">SSC CHSL Typing Simulator</a>, <a href="../ssc-cgl-typing-test/">SSC CGL DEST Module</a>, or <a href="../rrb-ntpc-typing-test/">RRB NTPC Mock Arena</a>. Review full examples in our detailed <a href="../blog/ssc-chsl-cgl-typing-test-rules-error-formula/">SSC Mistake Calculation Guide</a>.</p>
+            <h2>Frequently Asked Questions</h2>
+            <details class="seo-faq-item"><summary>What is the official SSC typing mistake formula?</summary><p>Error Percentage = [(Full Mistakes + Half Mistakes / 2) &times; 100] / Total Words in the Master Passage.</p></details>
+            <details class="seo-faq-item"><summary>What counts as a Full Mistake vs Half Mistake in SSC CHSL &amp; CGL?</summary><p>Skipping words, substituting wrong words, or adding extra words count as Full Mistakes (1.0), whereas spacing slips, wrong capitalization, letter swaps, and punctuation errors count as Half Mistakes (0.5).</p></details>
+            <details class="seo-faq-item"><summary>What is the maximum allowed error % in SSC CHSL Typing Test?</summary><p>Unreserved (UR) candidates get up to 7% error tolerance and OBC/EWS/SC/ST get 10% for LDC/JSA, while DEO/CPT strict posts enforce 5% UR / 7% Reserved.</p></details>
+            <details class="seo-faq-item"><summary>How does RRB NTPC calculate mistake penalties?</summary><p>RRB ignores errors up to 5% of total typed words; every extra mistake beyond 5% triggers a 10-word deduction before calculating Net WPM.</p></details>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 TypingDost by Rizwan Khan &mdash; <a href="../">Home</a> | <a href="../ssc-chsl-typing-test/">SSC CHSL</a> | <a href="../rrb-ntpc-typing-test/">RRB NTPC</a> | <a href="../kdph-to-wpm-calculator/">KDPH Calculator</a> | <a href="../blog/">Guides</a></p>
+    </footer>
+
+    <script>
+        (function () {
+            var examEl = document.getElementById('err-exam');
+            var catEl = document.getElementById('err-cat');
+            var wordsEl = document.getElementById('err-words');
+            var fullEl = document.getElementById('err-full');
+            var halfEl = document.getElementById('err-half');
+            var minsEl = document.getElementById('err-mins');
+
+            var verdictEl = document.getElementById('err-verdict');
+            var vTitle = document.getElementById('err-verdict-title');
+            var vCut = document.getElementById('err-verdict-cutoff');
+            var rEff = document.getElementById('res-eff');
+            var rPct = document.getElementById('res-pct');
+            var rWpm = document.getElementById('res-netwpm');
+            var rMargin = document.getElementById('res-margin');
+
+            function getMaxPct(exam, cat) {
+                if (exam === 'chsl') return cat === 'ur' ? 7 : 10;
+                if (exam === 'cgl-strict') return cat === 'ur' ? 5 : 7;
+                if (exam === 'cgl-gen') return cat === 'ur' ? 20 : (cat === 'obc' ? 25 : 30);
+                return 5; // RRB 5% ignored ceiling
+            }
+
+            function calc() {
+                var exam = examEl.value;
+                var cat = catEl.value;
+                var totalW = Math.max(10, parseFloat(wordsEl.value) || 10);
+                var full = Math.max(0, parseFloat(fullEl.value) || 0);
+                var half = Math.max(0, parseFloat(halfEl.value) || 0);
+                var mins = Math.max(1, parseFloat(minsEl.value) || 1);
+
+                var eff = full + (half * 0.5);
+                var pct = (eff * 100) / totalW;
+                var maxPct = getMaxPct(exam, cat);
+                var netWpm = (totalW - eff) / mins;
+
+                if (exam === 'rrb') {
+                    var free = totalW * 0.05;
+                    var excess = Math.max(0, eff - free);
+                    netWpm = Math.max(0, (totalW - (excess * 10)) / mins);
+                    vCut.textContent = '5% Ignored (' + free.toFixed(1) + ' err) | Net Needed: 30 WPM';
+                    if (netWpm >= 30 && pct <= 5) {
+                        verdictEl.className = 'verdict-banner pass';
+                        vTitle.textContent = 'QUALIFIED — Under 5% Ignored Error Cap (' + netWpm.toFixed(1) + ' WPM)';
+                    } else if (netWpm >= 30) {
+                        verdictEl.className = 'verdict-banner warn';
+                        vTitle.textContent = 'PASSES WITH PENALTY — Excess deducted 10x (' + netWpm.toFixed(1) + ' Net WPM)';
+                    } else {
+                        verdictEl.className = 'verdict-banner fail';
+                        vTitle.textContent = 'FAIL — Heavy Penalty Dropped Speed Below 30 WPM (' + netWpm.toFixed(1) + ' WPM)';
+                    }
+                    rMargin.textContent = (5 - pct >= 0 ? '+' : '') + (5 - pct).toFixed(2) + '%';
+                } else {
+                    vCut.textContent = 'Max Permissible Error: ' + maxPct.toFixed(2) + '%';
+                    var diff = maxPct - pct;
+                    rMargin.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2) + '%';
+                    if (pct <= maxPct * 0.75) {
+                        verdictEl.className = 'verdict-banner pass';
+                        vTitle.textContent = 'QUALIFIED — Safe Error Margin';
+                    } else if (pct <= maxPct) {
+                        verdictEl.className = 'verdict-banner warn';
+                        vTitle.textContent = 'BORDERLINE PASS — Close to Cutoff!';
+                    } else {
+                        verdictEl.className = 'verdict-banner fail';
+                        vTitle.textContent = 'DISQUALIFIED — Exceeds Allowed Error %';
+                    }
+                }
+
+                rEff.textContent = eff.toFixed(1);
+                rPct.textContent = pct.toFixed(2) + '%';
+                rWpm.textContent = Math.max(0, netWpm).toFixed(1);
+            }
+
+            [examEl, catEl, wordsEl, fullEl, halfEl, minsEl].forEach(function (el) {
+                el.addEventListener('input', calc);
+                el.addEventListener('change', calc);
+            });
+
+            document.querySelectorAll('.preset-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    examEl.value = btn.getAttribute('data-exam');
+                    wordsEl.value = btn.getAttribute('data-words');
+                    minsEl.value = btn.getAttribute('data-mins');
+                    calc();
+                });
+            });
+
+            calc();
+        })();
+    </script>
+</body>
+</html>
