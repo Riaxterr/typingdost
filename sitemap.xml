@@ -1,518 +1,321 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://typingdost.com/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
   </url>
   <url>
     <loc>https://typingdost.com/1-minute-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/2-minute-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/5-minute-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/10-minute-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/ssc-chsl-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/ssc-cgl-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/rrb-ntpc-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/bsf-hcm-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/high-court-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/hindi-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
   </url>
   <url>
     <loc>https://typingdost.com/kruti-dev-typing-test/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://typingdost.com/mangal-inscript-typing-test/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/hinglish-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/marathi-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/coding-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/data-entry-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/touch-typing-lessons/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/english-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/bengali-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/tamil-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/telugu-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/gujarati-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/kannada-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/malayalam-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/odia-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/punjabi-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/assamese-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/urdu-typing-test/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://typingdost.com/" />
-    <xhtml:link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/how-to-increase-typing-speed/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/touch-typing-home-row-guide/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/wpm-cpm-kdph-conversion-calculator/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/hindi-typing-kaise-sikhe-phonetic-qwerty/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/ssc-chsl-cgl-typing-test-rules-error-formula/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/best-keyboard-for-typing-speed-mechanical-vs-membrane/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/typing-ergonomics-posture-wrist-pain/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/rrb-ntpc-high-court-typing-test-strategy/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/10-finger-typing-vs-hunt-and-peck/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/blog/15-minute-daily-typing-practice-routine/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/certificate.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-<url>
-    <loc>https://typingdost.com/gear/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-<url>
-    <loc>https://typingdost.com/about.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/contact.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.60</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/privacy-policy.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/terms.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
     <loc>https://typingdost.com/mangal-remington-gail-typing-test/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
   </url>
   <url>
     <loc>https://typingdost.com/cpct-typing-test/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://typingdost.com/up-police-typing-test/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://typingdost.com/upsssc-typing-test/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://typingdost.com/tcs-ion-typing-test-simulator/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.94</priority>
   </url>
   <url>
     <loc>https://typingdost.com/kdph-to-wpm-calculator/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://typingdost.com/ssc-error-percentage-calculator/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/hinglish-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/marathi-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/coding-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/data-entry-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/touch-typing-lessons/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/english-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/bengali-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/tamil-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/telugu-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/gujarati-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/kannada-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/malayalam-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/odia-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/punjabi-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/assamese-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/urdu-typing-test/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/how-to-increase-typing-speed/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/touch-typing-home-row-guide/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/wpm-cpm-kdph-conversion-calculator/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/hindi-typing-kaise-sikhe-phonetic-qwerty/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/ssc-chsl-cgl-typing-test-rules-error-formula/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/best-keyboard-for-typing-speed-mechanical-vs-membrane/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/typing-ergonomics-posture-wrist-pain/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/rrb-ntpc-high-court-typing-test-strategy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/10-finger-typing-vs-hunt-and-peck/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/blog/15-minute-daily-typing-practice-routine/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/certificate.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/gear/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/about.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/contact.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/privacy-policy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://typingdost.com/terms.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
   </url>
 </urlset>
