@@ -67,24 +67,6 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/kruti-dev-typing-test/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/mangal-inscript-typing-test/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://typingdost.com/mangal-remington-gail-typing-test/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.94</priority>
-  </url>
-  <url>
     <loc>https://typingdost.com/cpct-typing-test/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -283,8 +265,8 @@
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/certificate.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://typingdost.com/certificate/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -295,26 +277,26 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://typingdost.com/about/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/contact.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://typingdost.com/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/privacy-policy.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://typingdost.com/privacy-policy/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
   </url>
   <url>
-    <loc>https://typingdost.com/terms.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://typingdost.com/terms/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
   </url>

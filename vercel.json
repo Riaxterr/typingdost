@@ -6,11 +6,48 @@
       "source": "/:path*",
       "has": [
         {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "destination": "https://typingdost.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
           "type": "host",
           "value": "www.typingdost.com"
         }
       ],
       "destination": "https://typingdost.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/certificate.html",
+      "destination": "/certificate/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/",
       "permanent": true
     },
     {
@@ -130,12 +167,32 @@
     },
     {
       "source": "/kruti-dev-typing-test.html",
-      "destination": "/kruti-dev-typing-test/",
+      "destination": "/hindi-typing-test/",
+      "permanent": true
+    },
+    {
+      "source": "/kruti-dev-typing-test/:path*",
+      "destination": "/hindi-typing-test/",
       "permanent": true
     },
     {
       "source": "/mangal-inscript-typing-test.html",
-      "destination": "/mangal-inscript-typing-test/",
+      "destination": "/hindi-typing-test/",
+      "permanent": true
+    },
+    {
+      "source": "/mangal-inscript-typing-test/:path*",
+      "destination": "/hindi-typing-test/",
+      "permanent": true
+    },
+    {
+      "source": "/mangal-remington-gail-typing-test.html",
+      "destination": "/hindi-typing-test/",
+      "permanent": true
+    },
+    {
+      "source": "/mangal-remington-gail-typing-test/:path*",
+      "destination": "/hindi-typing-test/",
       "permanent": true
     },
     {
@@ -180,7 +237,7 @@
     },
     {
       "source": "/blog/free-typing-certificate-download.html",
-      "destination": "/certificate.html",
+      "destination": "/certificate/",
       "permanent": true
     },
     {
@@ -227,6 +284,28 @@
       "source": "/blog/typing-test-1-minute.html",
       "destination": "/1-minute-typing-test/",
       "permanent": true
+    },
+    {
+      "source": "/blog/hindi-typing-kaise-sikhe-mangal-kruti-dev/:path*",
+      "destination": "/blog/hindi-typing-kaise-sikhe-phonetic-qwerty/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
   ]
 }

@@ -73,11 +73,13 @@
     "coding_test": "https://typingdost.com/coding-typing-test/",
     "data_entry_test": "https://typingdost.com/data-entry-typing-test/",
     "touch_typing_lessons": "https://typingdost.com/touch-typing-lessons/",
-    "certificate": "https://typingdost.com/certificate.html",
+    "certificate": "https://typingdost.com/certificate/",
     "verify": "https://typingdost.com/verify/",
     "blog": "https://typingdost.com/blog/",
-    "about": "https://typingdost.com/about.html",
-    "contact": "https://typingdost.com/contact.html"
+    "about": "https://typingdost.com/about/",
+    "contact": "https://typingdost.com/contact/",
+    "privacy_policy": "https://typingdost.com/privacy-policy/",
+    "terms": "https://typingdost.com/terms/"
   },
   "typingtest_website_keywords": [
     "typing test",

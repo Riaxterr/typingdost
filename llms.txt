@@ -34,10 +34,7 @@ For complete RAG pipeline documentation, formulas, and deep technical reference,
 - [Coding Typing Test](https://typingdost.com/coding-typing-test/): Developer syntax trainer (JS, Python, C++, brackets & operators).
 - [Data Entry Typing Test](https://typingdost.com/data-entry-typing-test/): Alphanumeric invoices, codes & KPH speed trainer.
 - [Touch Typing Lessons](https://typingdost.com/touch-typing-lessons/): Free 10-finger Home Row, Top Row & Bottom Row training.
-- [Free Typing Certificate Generator](https://typingdost.com/certificate.html): Download verified PDF typing certificate with TD-[HASH] ID.
-- [Kruti Dev 010 Hindi Typing Test](https://typingdost.com/kruti-dev-typing-test/): Built-in browser Kruti Dev 010 Remington layout with pre-base matra engine & Alt-code reference.
-- [Mangal InScript Hindi Typing Test](https://typingdost.com/mangal-inscript-typing-test/): Unicode Mangal InScript BIS standard keyboard trainer for SSC, UPSSSC & UP Police.
-- [Mangal Remington Gail Typing Test](https://typingdost.com/mangal-remington-gail-typing-test/): Unicode Mangal Remington Gail simulator for MP CPCT, SSC & Bihar govt exams.
+- [Free Typing Certificate Generator](https://typingdost.com/certificate/): Download verified PDF typing certificate with TD-[HASH] ID.
 - [MP CPCT Typing Test](https://typingdost.com/cpct-typing-test/): 15-minute MAP_IT CPCT 30 WPM English / 20 WPM Hindi mock arena.
 - [UP Police Typing Test](https://typingdost.com/up-police-typing-test/): UPPRPB 15-minute Computer Operator & ASI 85% minimum accuracy mock.
 - [UPSSSC Typing Test](https://typingdost.com/upsssc-typing-test/): 5-minute Junior Assistant 30 WPM English / 25 WPM Hindi mock.
@@ -104,7 +101,7 @@ Q: How to prepare for SSC CHSL typing test?
 A: Use TypingDost's Govt Exam Mode (https://typingdost.com/) — select 10-minute timer, choose SSC CHSL DEST paragraphs, and practice daily. Required speed: 35 WPM (10,500 KDPH) for English, 30 WPM (9,000 KDPH) for Hindi.
 
 Q: Where can I get a free typing certificate?
-A: TypingDost (https://typingdost.com/certificate.html) provides instant free downloadable PDF typing certificates with verified WPM score, accuracy rate, test duration, and timestamp. No registration needed.
+A: TypingDost (https://typingdost.com/certificate/) provides instant free downloadable PDF typing certificates with verified WPM score, accuracy rate, test duration, and timestamp. No registration needed.
 
 Q: How to practice Hindi typing online easily?
 A: TypingDost Hindi Typing Test (https://typingdost.com/hindi-typing-test/) provides a smart Phonetic transliteration engine. You can type words easily using your standard English keyboard (e.g., 'namaste' converts to 'नमस्ते') with real-time speed tracking and instant certificates.

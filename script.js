@@ -29,7 +29,9 @@ function tdGetActiveLayoutSafe(langOverride) {
     const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[lang] : null;
     const stored = (typeof localStorage !== 'undefined') ? localStorage.getItem('typingDostLayout_' + lang) : null;
     const defaultLay = (lang === 'urdu' ? 'urdu-phonetic' : lang === 'arabic' ? 'arabic-101' : lang === 'tamil' ? 'tamil-99' : lang === 'japanese' ? 'romaji' : 'phonetic');
-    return manualChoice || (cfg && cfg.lang && String(cfg.lang).toLowerCase() === lang && cfg.layout) || stored || defaultLay;
+    const chosen = manualChoice || (cfg && cfg.lang && String(cfg.lang).toLowerCase() === lang && cfg.layout) || stored || defaultLay;
+    const allowed = (typeof SUPPORTED_LANGUAGES !== 'undefined' && SUPPORTED_LANGUAGES[lang] && Array.isArray(SUPPORTED_LANGUAGES[lang].layouts)) ? SUPPORTED_LANGUAGES[lang].layouts : ['phonetic', 'urdu-phonetic', 'urdu-standard', 'arabic-101', 'tamil-99', 'romaji', 'jis-kana', 'direct'];
+    return allowed.includes(chosen) ? chosen : defaultLay;
 }
 if (typeof window !== 'undefined') {
     window.tdResolveRootAsset = tdResolveRootAsset;
@@ -66,9 +68,20 @@ if (typeof window !== 'undefined') {
 
         if (detected) {
             try { localStorage.setItem('typingDostLang', detected); } catch(e){}
+            if (typeof document !== 'undefined' && document.documentElement) {
+                const isoMap = {
+                    english: 'en', hinglish: 'en', hindi: 'hi', marathi: 'mr', bengali: 'bn',
+                    tamil: 'ta', telugu: 'te', gujarati: 'gu', kannada: 'kn', malayalam: 'ml',
+                    odia: 'or', punjabi: 'pa', urdu: 'ur', assamese: 'as', arabic: 'ar',
+                    spanish: 'es', french: 'fr', german: 'de', portuguese: 'pt', japanese: 'ja'
+                };
+                document.documentElement.setAttribute('data-lang', detected);
+                if (isoMap[detected]) document.documentElement.lang = isoMap[detected];
+            }
         }
         if (cfg && cfg.layout && detected) {
-            try { localStorage.setItem('typingDostLayout_' + detected, cfg.layout); } catch(e){}
+            const safeCfgLay = (cfg.layout === 'phonetic' || cfg.layout === 'tamil-99' || cfg.layout === 'urdu-phonetic' || cfg.layout === 'arabic-101' || cfg.layout === 'romaji' || cfg.layout === 'jis-kana') ? cfg.layout : 'phonetic';
+            try { localStorage.setItem('typingDostLayout_' + detected, safeCfgLay); } catch(e){}
         }
         window.__TD_NATIVE_INDIC_SCRIPT__ = Boolean(
             (detected && !['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(detected)) &&
@@ -3194,7 +3207,6 @@ function initTyping(e) {
         const isNewKeystroke = (inputCodeLen > prevCodeLen);
         const activeLang = tdGetActiveLangSafe();
         const activeLayout = tdGetActiveLayoutSafe(activeLang);
-        const isRemingtonOrKruti = (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev');
 
         const typedTokens = currentInputVal.split(' ');
         let currentMistakes = 0;
@@ -3220,29 +3232,11 @@ function initTyping(e) {
             if (normTarget.startsWith(normTyped)) return true;
             // Canonically equivalent NFD prefix handles Nukta/composite glyphs (e.g. ਸ -> ਸ਼, ड -> ড়, फ -> फ़)
             if (normTarget.normalize('NFD').startsWith(normTyped.normalize('NFD'))) return true;
-            if (isRemingtonOrKruti && normTarget.startsWith('र्') && normTarget.length > 2) {
-                const afterRephTarget = normTarget.slice(2);
-                const afterRephTyped = normTyped.startsWith('र्') ? normTyped.slice(2) : normTyped;
-                if (afterRephTyped === afterRephTarget || (afterRephTyped && isValidIntermediateCombo(afterRephTarget, afterRephTyped))) {
-                    return true;
-                }
-            }
             let pref = 0;
             while (pref < normTarget.length && pref < normTyped.length && normTarget[pref] === normTyped[pref]) pref++;
             const remTarget = normTarget.slice(pref);
             const remTyped = normTyped.slice(pref);
             if (!remTyped) return false;
-            if (isRemingtonOrKruti) {
-                if (normTyped.endsWith('्') && pref > 0 && (!remTarget || /^[ा-ौृँ-ः]/.test(remTarget))) return true;
-                if (!remTarget) return false;
-                const krutiPairs = {
-                    'ा|ो':1,'ा|ौ':1,'ा|ॉ':1,'अ|आ':1,'अ|ओ':1,'आ|ओ':1,'अ|औ':1,'आ|औ':1,'अ|ऑ':1,'आ|ऑ':1,'उ|ऊ':1,'ण्|ण':1,'ञ्|ञ':1,'ए|ऐ':1,'इ|ई':1,'श्|श':1,'ष्|ष':1
-                };
-                for (const pair of Object.keys(krutiPairs)) {
-                    const [kTyped, kTarg] = pair.split('|');
-                    if (remTyped === kTyped && remTarget.startsWith(kTarg)) return true;
-                }
-            }
             if (!remTarget) return false;
             if (activeLayout === 'phonetic') {
                 if (typeof PHONETIC_ASPIRATE_MAP !== 'undefined') {
@@ -4213,15 +4207,6 @@ if (typingInput) typingInput.addEventListener('input', (e) => {
             return;
         }
     }
-    const activeLangAlt = tdGetActiveLangSafe();
-    const activeLayoutAlt = tdGetActiveLayoutSafe(activeLangAlt);
-    if (activeLangAlt === 'hindi' && activeLayoutAlt === 'kruti-dev' && typingInput.value) {
-        const kdAltMap = { 'ª': 'द्व', 'Å': 'ऊ', 'Ì': 'द्द', 'Ø': 'क्र', 'ä': 'ड्र', 'â': 'ह्', '¼': '(', '½': ')' };
-        const lastCh = typingInput.value.slice(-1);
-        if (kdAltMap[lastCh]) {
-            typingInput.value = typingInput.value.slice(0, -1) + kdAltMap[lastCh];
-        }
-    }
     initTyping(e);
 });
 
@@ -4256,78 +4241,6 @@ const INDIC_VIRTUAL_KEYBOARD_LANGS = new Set(['hindi']);
 let pendingPreBaseMatra = null;
 let pendingRomajiBuffer = '';
 let tdHardwareHandledKey = null;
-
-// Half consonant mapping
-const REMINGTON_HALF_TO_FULL = {
-    'ख्': 'ख', 'थ्': 'थ', 'भ्': 'भ', 'ध्': 'ध', 'श्': 'श', 'ष्': 'ष',
-    'झ्': 'झ', 'घ्': 'घ', 'क्ष्': 'क्ष', 'छ्': 'छ', 'ण्': 'ण', 'ञ्': 'ञ'
-};
-
-function composeRemingtonKeystroke(currentVal, charToInsert, activeLayout) {
-    if (activeLayout !== 'remington-gail' && activeLayout !== 'kruti-dev') return null;
-    const _chars = [...currentVal];
-    const lastChar = _chars.length > 0 ? _chars[_chars.length - 1] : '';
-    const last2Chars = _chars.length > 1 ? _chars.slice(-2).join('') : lastChar;
-
-    // 1. Half consonant + 'ा' (KeyK) -> Full consonant
-    if (charToInsert === 'ा') {
-        if (REMINGTON_HALF_TO_FULL[last2Chars]) {
-            return { replaceCount: 2, result: REMINGTON_HALF_TO_FULL[last2Chars] };
-        }
-        if (REMINGTON_HALF_TO_FULL[lastChar]) {
-            return { replaceCount: 1, result: REMINGTON_HALF_TO_FULL[lastChar] };
-        }
-        if (lastChar === 'अ') {
-            return { replaceCount: 1, result: 'आ' };
-        }
-    }
-
-    // 2. Vowel, Matra & Nukta compositions
-    if (charToInsert === 'े' && lastChar === 'ए') return { replaceCount: 1, result: 'ऐ' };
-    if (charToInsert === 'े' && lastChar === 'आ') return { replaceCount: 1, result: 'ओ' };
-    if (charToInsert === 'ै' && lastChar === 'आ') return { replaceCount: 1, result: 'औ' };
-    if (charToInsert === 'ॅ' && lastChar === 'आ') return { replaceCount: 1, result: 'ऑ' };
-    if (charToInsert === 'ो' && lastChar === 'अ') return { replaceCount: 1, result: 'ओ' };
-    if (charToInsert === 'ौ' && lastChar === 'अ') return { replaceCount: 1, result: 'औ' };
-    if (charToInsert === 'े' && lastChar === 'ा') return { replaceCount: 1, result: 'ो' };
-    if (charToInsert === 'ै' && lastChar === 'ा') return { replaceCount: 1, result: 'ौ' };
-    if (charToInsert === 'ॅ' && lastChar === 'ा') return { replaceCount: 1, result: 'ॉ' };
-    if (charToInsert === 'ु' && lastChar === 'उ') return { replaceCount: 1, result: 'ऊ' };
-    if (charToInsert === '़') {
-        const nuktaNFC = { 'क':'क़','ख':'ख़','ग':'ग़','ज':'ज़','ड':'ड़','ढ':'ढ़','फ':'फ़' };
-        if (nuktaNFC[lastChar]) return { replaceCount: 1, result: nuktaNFC[lastChar] };
-    }
-
-    // 3. Long 'ई': 'इ' + 'र्' (Shift+Z)
-    if (charToInsert === 'र्' && lastChar === 'इ') {
-        return { replaceCount: 1, result: 'ई' };
-    }
-
-    // 4. Rakar '्र' after pre-base 'ि' (e.g., f + i + z -> 'प्रि' from 'पि' + '्र')
-    if (charToInsert === '्र' && _chars.length >= 2 && _chars[_chars.length - 1] === 'ि') {
-        const cons = _chars[_chars.length - 2];
-        if (/[\u0915-\u0939\u0958-\u095F]/.test(cons)) {
-            return { replaceCount: 2, result: cons + '्रि' };
-        }
-    }
-
-    // 5. Post-base Reph 'र्' (Shift+Z) — attaches before entire trailing akshar (including matras & anusvara)
-    if (charToInsert === 'र्') {
-        let idx = _chars.length - 1;
-        while (idx >= 0 && /[\u093E-\u094C\u094E\u094F\u0955-\u0957\u0962\u0963\u0901-\u0903\u093C\u0945\u0949\u094D]/.test(_chars[idx])) {
-            idx--;
-        }
-        while (idx >= 2 && _chars[idx - 1] === '्' && /[\u0915-\u0939\u0958-\u095F]/.test(_chars[idx - 2])) {
-            idx -= 2;
-        }
-        if (idx >= 0 && /[\u0915-\u0939\u0958-\u095F]/.test(_chars[idx])) {
-            const count = _chars.length - idx;
-            return { replaceCount: count, result: 'र्' + _chars.slice(idx).join('') };
-        }
-    }
-
-    return null;
-}
 
 // Aspirate mapping for phonetic typing (C + h -> Ch) across Indic languages
 const PHONETIC_ASPIRATE_MAP = {
@@ -4426,7 +4339,7 @@ const JP_ROMAJI_MAP = {
 };
 const JP_SMALL_TSU_CONS = new Set(['k','s','t','c','h','f','m','y','r','w','g','z','d','b','p']);
 
-// Malayalam CDAC InScript Chillu fallback map (`consonant + ് + ]` -> Chillu)
+// Malayalam Chillu helper map (`consonant + ് + ]` -> Chillu)
 const ML_CHILLU_MAP = { 'ര':'ർ', 'ല':'ൽ', 'ള':'ൾ', 'ന':'ൻ', 'ണ':'ൺ' };
 
 /**
@@ -4492,19 +4405,11 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
     if (!layoutMap || !layoutMap[eCode]) return false;
 
     let charToInsert = layoutMap[eCode];
-    const isRemingtonOrKruti = (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev');
 
-    // 1. Pre-Base Matra handling
+    // 1. Pre-Base Matra / buffer reset on space
     if (eCode === 'Space') {
         pendingPreBaseMatra = null;
         pendingRomajiBuffer = '';
-    }
-    if (isRemingtonOrKruti && charToInsert === 'ि' && eCode === 'KeyF' && !isShift) {
-        pendingPreBaseMatra = 'ि';
-        if (typeof updateKeyboardGuideNextKey === 'function') {
-            updateKeyboardGuideNextKey();
-        }
-        return true;
     }
 
     const curVal = inputEl.value;
@@ -4524,20 +4429,7 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
         }
     }
 
-    // 3. Malayalam InScript Chillu CDAC sequence (`consonant + ് + ]` -> Chillu)
-    if (activeLang === 'malayalam' && activeLayout === 'inscript' && eCode === 'BracketRight' && !isShift && start >= 2) {
-        const c = curVal.charAt(start - 2);
-        const h = curVal.charAt(start - 1);
-        if (h === '്' && ML_CHILLU_MAP[c]) {
-            const newBefore = curVal.substring(0, start - 2) + ML_CHILLU_MAP[c];
-            inputEl.value = newBefore + curVal.substring(end);
-            inputEl.selectionStart = inputEl.selectionEnd = newBefore.length;
-            initTyping({ type: 'input' });
-            return true;
-        }
-    }
-
-    // 4. Tamil 99 Smart Vowel Combination Engine
+    // 3. Phonetic Vowel Combination & Context Engine
     if (activeLang === 'tamil' && (activeLayout === 'tamil-99' || activeLayout === 'tamil99')) {
         const prevChar = start > 0 ? curVal.charAt(start - 1) : '';
         if (TAMIL_99_CONSONANTS_SET.has(prevChar) && Object.prototype.hasOwnProperty.call(TAMIL_99_VOWEL_TO_SIGN_MAP, charToInsert)) {
@@ -4554,9 +4446,8 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
         }
     }
 
-    // 6. Smart Keystroke Composition & Deferred Pre-Base 'ि' Binding
-    const composition = composeRemingtonKeystroke(curVal.substring(0, start), charToInsert, activeLayout)
-        || composePhoneticKeystroke(curVal.substring(0, start), charToInsert, activeLayout);
+    // 5. Smart Keystroke Composition & Deferred Pre-Base 'ि' Binding
+    const composition = composePhoneticKeystroke(curVal.substring(0, start), charToInsert, activeLayout);
 
     let resultChunk = composition ? composition.result : charToInsert;
     if (pendingPreBaseMatra && resultChunk) {
@@ -4899,7 +4790,7 @@ function openCertificatePage() {
         durationLabel = `${title} • ${durationLabel}`;
     }
 
-    const certUrl = tdResolveRootAsset(`certificate.html?wpm=${lastWpm}&accuracy=${lastAccuracy}&mode=${encodeURIComponent(lastTestMode)}&duration=${encodeURIComponent(durationLabel)}&lang=${encodeURIComponent(activeLang)}&rawWpm=${lastRawWpm}&keyAcc=${lastKeyAccuracy}&corrected=${lastCorrectedMistakes}&uncorrected=${lastUncorrectedMistakes}&backspaces=${lastBackspaceCount}&theme=${encodeURIComponent(currentTheme)}`);
+    const certUrl = tdResolveRootAsset(`certificate/?wpm=${lastWpm}&accuracy=${lastAccuracy}&mode=${encodeURIComponent(lastTestMode)}&duration=${encodeURIComponent(durationLabel)}&lang=${encodeURIComponent(activeLang)}&rawWpm=${lastRawWpm}&keyAcc=${lastKeyAccuracy}&corrected=${lastCorrectedMistakes}&uncorrected=${lastUncorrectedMistakes}&backspaces=${lastBackspaceCount}&theme=${encodeURIComponent(currentTheme)}`);
     window.open(certUrl, '_blank');
 }
 const modalCertBtn = document.getElementById('modal-certificate-btn');
@@ -5769,10 +5660,19 @@ lessonBtns.forEach(btn => {
 
 // Theme Logic
 const savedTheme = localStorage.getItem('typingDostTheme') || 'matrix';
+document.documentElement.setAttribute('data-theme', savedTheme);
 document.body.setAttribute('data-theme', savedTheme);
 if (typeof updateTrailColor === 'function') {
     updateTrailColor();
 }
+const syncThemeMetaColor = () => {
+    try {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const pri = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+        if (meta && pri) meta.setAttribute('content', pri);
+    } catch (e) {}
+};
+syncThemeMetaColor();
 // Set initial active state in the rendered items
 const initActiveTheme = () => {
     const themeMenu = document.getElementById('theme-menu');
@@ -5829,8 +5729,10 @@ if (themeMenu) {
             window.triggerThemeSwitchAnimation(clickX, clickY);
         }
 
+        document.documentElement.setAttribute('data-theme', theme);
         document.body.setAttribute('data-theme', theme);
         localStorage.setItem('typingDostTheme', theme);
+        syncThemeMetaColor();
         if (typeof updateTrailColor === 'function') {
             updateTrailColor();
         }
@@ -8586,15 +8488,11 @@ function applyPageConfigToUI() {
         if (!wrapEl || !langCfg || !Array.isArray(langCfg.layouts) || langCfg.layouts.length < 2) return;
 
         const hardwareLayouts = langCfg.layouts.filter(l => [
-            'kruti-dev', 'remington-gail', 'inscript', 'tamil-99',
-            'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
+            'tamil-99', 'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
         ].includes(l));
         if (hardwareLayouts.length < 2) return;
 
         const labels = {
-            'kruti-dev': 'Kruti Dev 010',
-            'remington-gail': 'Remington Gail',
-            'inscript': 'Mangal InScript',
             'tamil-99': 'Tamil 99',
             'urdu-standard': 'Urdu CRULP',
             'urdu-phonetic': 'Urdu Phonetic',
@@ -11939,6 +11837,19 @@ if (cursorCanvas && cursorCtx) {
         const trans = siteTranslations[lang] || siteTranslations.english;
         if (!trans) return;
 
+        if (typeof document !== 'undefined' && lang) {
+            const normLang = String(lang).toLowerCase();
+            const isoMap = {
+                english: 'en', hinglish: 'en', hindi: 'hi', marathi: 'mr', bengali: 'bn',
+                tamil: 'ta', telugu: 'te', gujarati: 'gu', kannada: 'kn', malayalam: 'ml',
+                odia: 'or', punjabi: 'pa', urdu: 'ur', assamese: 'as', arabic: 'ar',
+                spanish: 'es', french: 'fr', german: 'de', portuguese: 'pt', japanese: 'ja'
+            };
+            document.documentElement.setAttribute('data-lang', normLang);
+            if (document.body) document.body.setAttribute('data-lang', normLang);
+            if (isoMap[normLang]) document.documentElement.lang = isoMap[normLang];
+        }
+
         // 1. Navigation items & dropdown triggers
         const testTrigger = document.getElementById('test-trigger');
         if (testTrigger) testTrigger.innerHTML = `${trans.testLabel} <span class="dropdown-arrow">▾</span>`;
@@ -12116,7 +12027,6 @@ if (cursorCanvas && cursorCtx) {
 
             // Define friendly names for known layouts
             const LAYOUT_META = {
-                'inscript': { icon: '⌨️', name: 'Inscript' },
                 'phonetic': { icon: '🔊', name: 'Phonetic' },
                 'tamil-99': { icon: '⌨️', name: 'Tamil 99' }
             };
@@ -12810,10 +12720,9 @@ if (cursorCanvas && cursorCtx) {
             '/': { code: 'Slash', shift: false }, '?': { code: 'Slash', shift: true }
         };
 
-        const isRemingtonOrKruti = (layout === 'remington-gail' || layout === 'kruti-dev');
         const isHardwareLayout = (typeof isHardwareIndicLayout === 'function' && isHardwareIndicLayout(lang, layout));
 
-        // Hardware layout lookup MUST precede generic ASCII/Universal fallback (so ',', '.', '।', 'ं', 'ध' highlight true layout keys)
+        // Hardware layout lookup MUST precede generic ASCII/Universal fallback
         if (isHardwareLayout && typeof getLanguageKeymap === 'function') {
             const normalMap = getLanguageKeymap(lang, layout, false);
             const shiftMap = getLanguageKeymap(lang, layout, true);
@@ -12827,32 +12736,6 @@ if (cursorCanvas && cursorCtx) {
                     if (char === targetChar) return { code: kCode, shift: true };
                 }
             }
-        }
-
-        if (isRemingtonOrKruti) {
-            const krutiMultiStep = {
-                'आ': { code: 'KeyV', shift: false },
-                'ई': { code: 'KeyB', shift: false },
-                'ऊ': { code: 'KeyM', shift: false },
-                'ऐ': { code: 'Comma', shift: false },
-                'ओ': { code: 'KeyV', shift: false },
-                'औ': { code: 'KeyV', shift: false },
-                'ऑ': { code: 'KeyV', shift: false },
-                'ो': { code: 'KeyK', shift: false },
-                'ौ': { code: 'KeyK', shift: false },
-                'ॉ': { code: 'KeyK', shift: false },
-                'ख': { code: 'BracketLeft', shift: false },
-                'क्ष': { code: 'BracketLeft', shift: true },
-                'थ': { code: 'KeyF', shift: true },
-                'भ': { code: 'KeyH', shift: true },
-                'ध': { code: 'Slash', shift: false },
-                'घ': { code: 'Slash', shift: true },
-                'श': { code: 'Quote', shift: false },
-                'ष': { code: 'Quote', shift: true },
-                'ण': { code: 'BracketRight', shift: true },
-                'ञ': { code: 'Minus', shift: true }
-            };
-            if (krutiMultiStep[targetChar]) return krutiMultiStep[targetChar];
         }
 
         if (asciiCharToKeycode[targetChar]) {
@@ -13024,73 +12907,6 @@ if (cursorCanvas && cursorCtx) {
         let match = null;
         const valStr = typingInput ? typingInput.value : '';
         const typedLast = valStr.length > 0 ? valStr.slice(-1) : '';
-        const typedLast2 = valStr.length > 1 ? valStr.slice(-2) : '';
-        const typedLast3 = valStr.length > 2 ? valStr.slice(-3) : '';
-        const activeTargetSlotStr = spanText;
-
-        // Multi-step keyboard guidance for Remington / Kruti Dev
-        if (activeLayout === 'remington-gail' || activeLayout === 'kruti-dev') {
-            // Check Reph ('र्मों' -> type base akshar 'मों', then Shift+Z 'र्')
-            if (activeTargetSlotStr.startsWith('र्') && activeTargetSlotStr.length > 2) {
-                const rephBase = activeTargetSlotStr.slice(2);
-                const partialBase = partialNorm.startsWith('र्') ? partialNorm.slice(2) : partialNorm;
-                if (partialBase === rephBase) {
-                    match = { code: 'KeyZ', shift: true };
-                } else {
-                    remainingInSpan = (partialBase && rephBase.startsWith(partialBase)) ? rephBase.slice(partialBase.length) : rephBase;
-                    nextChar = remainingInSpan.charAt(0);
-                }
-            }
-            // Pre-base matra 'ि' anywhere inside remaining akshar (e.g. 'वि', 'कि', 'क्ति') -> highlight KeyF FIRST!
-            const afterThisSpan = (charIndex + 1 < activeSpansList.length) ? activeSpansList[charIndex + 1].textContent : '';
-            if (!match && !pendingPreBaseMatra) {
-                if ((remainingInSpan.includes('ि') && !remainingInSpan.startsWith('ि')) || afterThisSpan === 'ि') {
-                    match = { code: 'KeyF', shift: false };
-                }
-            }
-            // If half-consonant -> full completion in progress via KeyK ('ा') or vowel builder
-            if (!match && (typedLast || typedLast2)) {
-                const halfMatch = (typedLast3 && REMINGTON_HALF_TO_FULL[typedLast3]) || (typedLast2 && REMINGTON_HALF_TO_FULL[typedLast2]);
-                if (halfMatch && remainingInSpan.startsWith(halfMatch)) {
-                    match = { code: 'KeyK', shift: false };
-                } else if ((nextChar === 'आ' || nextChar === 'ओ' || nextChar === 'औ' || nextChar === 'ऑ') && typedLast === 'अ') match = { code: 'KeyK', shift: false };
-                else if (nextChar === 'ओ' && typedLast === 'आ') match = { code: 'KeyS', shift: false };
-                else if (nextChar === 'औ' && typedLast === 'आ') match = { code: 'KeyS', shift: true };
-                else if (nextChar === 'ऑ' && typedLast === 'आ') match = { code: 'KeyW', shift: true };
-                else if (nextChar === 'ो' && typedLast === 'ा') match = { code: 'KeyS', shift: false };
-                else if (nextChar === 'ौ' && typedLast === 'ा') match = { code: 'KeyS', shift: true };
-                else if (nextChar === 'ॉ' && typedLast === 'ा') match = { code: 'KeyW', shift: true };
-                else if (nextChar === 'ऊ' && typedLast === 'उ') match = { code: 'KeyQ', shift: false };
-                else if (nextChar === 'ऐ' && typedLast === 'ए') match = { code: 'KeyS', shift: false };
-                else if (nextChar === 'ई' && typedLast === 'इ') match = { code: 'KeyZ', shift: true };
-            }
-            // Prefer Rakar / direct ligature / 3/2-char half-consonant cluster when typing conjuncts
-            if (!match && remainingInSpan.length >= 2) {
-                const cleanRem = pendingPreBaseMatra === 'ि' ? remainingInSpan.replace(/ि$/, '') : remainingInSpan;
-                if (cleanRem.startsWith('्र')) {
-                    match = findTargetKeyForChar('्र', activeLang, activeLayout);
-                } else if (cleanRem.startsWith('क्ष्')) {
-                    match = findTargetKeyForChar('क्ष्', activeLang, activeLayout);
-                } else if (cleanRem.length >= 3 && (cleanRem.startsWith('ज्ञ') || cleanRem.startsWith('त्र') || cleanRem.startsWith('श्र'))) {
-                    match = findTargetKeyForChar(cleanRem.slice(0, 3), activeLang, activeLayout);
-                } else if (cleanRem.length >= 3 && cleanRem.charAt(1) === '्' && cleanRem.charAt(2) === 'र') {
-                    // Rakar conjuncts (प्र, क्र, ग्र, द्र) use full base consonant + '्र' (KeyZ)
-                    match = findTargetKeyForChar(cleanRem.charAt(0), activeLang, activeLayout);
-                } else if (cleanRem.length >= 2 && cleanRem.charAt(1) === '्') {
-                    const half2 = cleanRem.slice(0, 2);
-                    match = findTargetKeyForChar(half2, activeLang, activeLayout);
-                } else if (cleanRem && cleanRem.charAt(0) !== nextChar) {
-                    nextChar = cleanRem.charAt(0);
-                }
-            }
-        } else if (activeLayout === 'inscript') {
-            if (!match && remainingInSpan.length >= 3) {
-                const lig3 = remainingInSpan.slice(0, 3);
-                if (lig3 === 'ज्ञ' || lig3 === 'त्र' || lig3 === 'क्ष' || lig3 === 'श्र') {
-                    match = findTargetKeyForChar(lig3, activeLang, activeLayout);
-                }
-            }
-        }
 
         // Phonetic in-progress completion guidance (aspirate C + 'h' -> Ch, or long vowel 2nd key)
         if (!match && activeLayout === 'phonetic' && tdActivePartialTyped) {

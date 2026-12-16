@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("typingDostTheme")||"matrix";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     <title>Free Typing Test Online — Check WPM Speed | TypingDost</title>
     <!-- SEO Meta Tags -->
     <meta name="google-site-verification" content="a3bE6zqdURTBOIPd9k5qUBjOpv4I8jGfa7l3DeJVsu4" />
@@ -20,9 +21,25 @@
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-1661683734652344">
     <meta name="description" content="Take a free typing test online with instant WPM, accuracy & free PDF certificate. Practice English, Hindi & 14+ scripts, SSC/RRB mocks & games. No login!">
-    <meta name="keywords" content="typing speed test, typing test online, wpm test, english typing test, hindi typing test, hindi typing test online mangal font, kruti dev typing test, hinglish typing test, ssc chsl typing test, ssc cgl dest typing test, rrb ntpc typing skill test, high court typing test, bsf hcm typing test, typing certificate free, online typing practice 1 minute, typing test 5 minute, 10 minute typing test, keyboard asmr typing sound, mechanical switch simulator, speed typing test, kdph to wpm calculator">
+    <meta name="keywords" content="typing speed test, typing test online, wpm test, english typing test, hindi typing test, hindi phonetic typing test, hinglish typing test, ssc chsl typing test, ssc cgl dest typing test, rrb ntpc typing skill test, high court typing test, bsf hcm typing test, typing certificate free, online typing practice 1 minute, typing test 5 minute, 10 minute typing test, keyboard asmr typing sound, mechanical switch simulator, speed typing test, kdph to wpm calculator">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href="https://typingdost.com/" />
+    <link rel="alternate" hreflang="en" href="https://typingdost.com/" />
+    <link rel="alternate" hreflang="en-IN" href="https://typingdost.com/english-typing-test/" />
+    <link rel="alternate" hreflang="hi" href="https://typingdost.com/hindi-typing-test/" />
+    <link rel="alternate" hreflang="hi-Latn" href="https://typingdost.com/hinglish-typing-test/" />
+    <link rel="alternate" hreflang="mr" href="https://typingdost.com/marathi-typing-test/" />
+    <link rel="alternate" hreflang="bn" href="https://typingdost.com/bengali-typing-test/" />
+    <link rel="alternate" hreflang="ta" href="https://typingdost.com/tamil-typing-test/" />
+    <link rel="alternate" hreflang="te" href="https://typingdost.com/telugu-typing-test/" />
+    <link rel="alternate" hreflang="gu" href="https://typingdost.com/gujarati-typing-test/" />
+    <link rel="alternate" hreflang="pa" href="https://typingdost.com/punjabi-typing-test/" />
+    <link rel="alternate" hreflang="kn" href="https://typingdost.com/kannada-typing-test/" />
+    <link rel="alternate" hreflang="ml" href="https://typingdost.com/malayalam-typing-test/" />
+    <link rel="alternate" hreflang="or" href="https://typingdost.com/odia-typing-test/" />
+    <link rel="alternate" hreflang="as" href="https://typingdost.com/assamese-typing-test/" />
+    <link rel="alternate" hreflang="ur" href="https://typingdost.com/urdu-typing-test/" />
+    <link rel="alternate" hreflang="x-default" href="https://typingdost.com/" />
 <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TypingDost" />
     <meta property="og:title" content="Free Typing Test Online — Check WPM Speed | TypingDost" />
@@ -54,12 +71,13 @@
     <meta name="apple-mobile-web-app-title" content="TypingDost">
     <meta name="application-name" content="TypingDost">
     <!-- DNS Preconnect and Preload for Performance -->
-    <link rel="preload" href="style.min.css?v=13.7" as="style">
-    <link rel="preload" href="languageConfig.min.js?v=13.7" as="script">
-    <link rel="preload" href="script.min.js?v=13.7" as="script">
-    <link rel="preload" href="fontSystem.min.js?v=13.7" as="script">
+    <link rel="preload" href="style.min.css?v=14.0" as="style">
+    <link rel="preload" href="languageConfig.min.js?v=13.8" as="script">
+    <link rel="preload" href="script.min.js?v=14.0" as="script">
+    <link rel="preload" href="fontSystem.min.js?v=13.8" as="script">
+    <link rel="preload" href="typingdost_welcome.webp" as="image" type="image/webp">
     <link rel="manifest" href="manifest.json">
-        <link rel="stylesheet" href="style.min.css?v=13.7">
+        <link rel="stylesheet" href="style.min.css?v=14.0">
     <!-- Inline Guaranteed Header Button Full Names & Textbox FX Overrides (bypasses browser cache) -->
     <style id="header-button-fullnames">
         #current-sound-name,
@@ -90,9 +108,9 @@
             top: calc(100% + 8px) !important;
             padding: 0.85rem !important;
             border-radius: 14px !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), 0 0 20px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.72), 0 0 20px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             backdrop-filter: blur(24px) !important;
             -webkit-backdrop-filter: blur(24px) !important;
             z-index: 10005 !important;
@@ -112,7 +130,7 @@
             font-size: 0.68rem !important;
             text-transform: uppercase !important;
             font-family: var(--font-mono, monospace) !important;
-            color: var(--primary, #00f0ff) !important;
+            color: var(--primary) !important;
             letter-spacing: 0.8px !important;
             margin: 0.25rem 0 0.3rem 0 !important;
             font-weight: 700 !important;
@@ -142,7 +160,7 @@
             background: rgba(255, 255, 255, 0.04) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
             border-radius: 8px !important;
-            color: rgba(255, 255, 255, 0.75) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.85)) !important;
             cursor: pointer !important;
             transition: all 0.18s ease !important;
             user-select: none !important;
@@ -153,15 +171,15 @@
         .textbox-fx-dropdown .fx-option:hover {
             background: rgba(255, 255, 255, 0.1) !important;
             color: #ffffff !important;
-            border-color: var(--primary, #00f0ff) !important;
+            border-color: var(--primary) !important;
             transform: translateY(-1px) !important;
         }
         .textbox-fx-dropdown .fx-option.active {
-            background: rgba(0, 240, 255, 0.16) !important;
-            border-color: var(--primary, #00f0ff) !important;
-            color: var(--primary, #00f0ff) !important;
+            background: color-mix(in srgb, var(--primary) 16%, transparent) !important;
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
             font-weight: 700 !important;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25) !important;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 28%, transparent) !important;
         }
         .textbox-fx-dropdown .fx-dropdown-divider {
             height: 1px !important;
@@ -177,7 +195,7 @@
             align-items: center !important;
             justify-content: space-between !important;
             font-size: 0.74rem !important;
-            color: rgba(255, 255, 255, 0.85) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.88)) !important;
             font-family: var(--font-ui, 'Space Grotesk', sans-serif) !important;
             font-weight: 500 !important;
             padding: 0.25rem 0 !important;
@@ -191,11 +209,11 @@
             top: calc(100% + 8px) !important;
             right: 0 !important;
             left: auto !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
             border-radius: 12px !important;
             padding: 0.45rem !important;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 16px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72), 0 0 16px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             min-width: 190px !important;
             width: max-content !important;
             box-sizing: border-box !important;
@@ -213,7 +231,7 @@
             visibility: hidden !important;
         }
     </style>
-    <!-- Inline Mobile UI/UX Overrides (delegates mobile dropdowns & focus overlay to style.min.css?v=13.7) -->
+    <!-- Inline Mobile UI/UX Overrides (delegates mobile dropdowns & focus overlay to style.min.css?v=14.0) -->
     <style id="mobile-viewport-overrides">
         @media (max-width: 768px) {
             .modal-content {
@@ -235,7 +253,7 @@
     <!-- Premium Fonts: Outfit (Display) + Space Grotesk (UI) + existing Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
     <!-- Master Unified JSON-LD Knowledge Graph for Search Engines & Generative AI Models (ChatGPT, Perplexity, Gemini, Claude, Copilot) -->
@@ -266,7 +284,7 @@
         "@id": "https://typingdost.com/#founder",
         "name": "Rizwan Khan",
         "jobTitle": "Lead Developer & Founder",
-        "url": "https://typingdost.com/about.html"
+        "url": "https://typingdost.com/about/"
       },
       "sameAs": [
         "https://x.com/typingdost",
@@ -282,9 +300,9 @@
         "Key Depressions Per Hour (KDPH)",
         "Phonetic Hindi Typing",
         "Multi-Language Phonetic Transliteration",
-        "Mangal InScript Hindi Typing",
-        "Mangal Remington Gail Typing",
-        "Kruti Dev 010 Hindi Typing",
+        "Smart Phonetic QWERTY Transliteration",
+        "Bilingual Speed Practice",
+        "Regional Script Typing",
         "SSC CHSL Data Entry Skill Test (DEST)",
         "SSC CGL Typing Test",
         "RRB NTPC Computer Based Typing Skill Test",
@@ -364,7 +382,7 @@
         "Instant downloadable verified PDF typing certificate for resumes",
         "14+ Languages: English, Hindi, Hinglish, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Odia, Punjabi, Urdu, Assamese",
         "Official Govt Exam Mock Test Engine for SSC CHSL, SSC CGL, RRB NTPC, CPCT, UP Police, UPSSSC, High Court",
-        "Hindi Kruti Dev 010, Mangal InScript, and Remington Gail keyboard mapping in browser",
+        "Smart Phonetic QWERTY transliteration in browser for 14+ scripts",
         "Mechanical Keyboard ASMR Audio Simulator & Aesthetic Themes with Zen Focus Mode",
         "Custom text paste & PDF/TXT document upload practice"
       ]
@@ -414,14 +432,14 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Kruti Dev 010 Typing Test",
-          "url": "https://typingdost.com/kruti-dev-typing-test/"
+          "name": "Telugu Typing Test",
+          "url": "https://typingdost.com/telugu-typing-test/"
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "Mangal InScript Typing Test",
-          "url": "https://typingdost.com/mangal-inscript-typing-test/"
+          "name": "Hinglish Typing Test",
+          "url": "https://typingdost.com/hinglish-typing-test/"
         },
         {
           "@type": "ListItem",
@@ -457,7 +475,7 @@
           "@type": "ListItem",
           "position": 10,
           "name": "Free Verified Typing Certificate",
-          "url": "https://typingdost.com/certificate.html"
+          "url": "https://typingdost.com/certificate/"
         }
       ]
     },
@@ -510,10 +528,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does TypingDost support Phonetic Hindi, Kruti Dev, and Mangal layouts?",
+          "name": "How does Smart Phonetic Hindi and Regional Language typing work on TypingDost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! TypingDost supports Smart Phonetic transliteration as well as dedicated browser-native Kruti Dev 010, Mangal InScript, and Remington Gail layouts with zero font installation."
+            "text": "TypingDost uses Smart Phonetic QWERTY transliteration across Hindi, Telugu, Marathi, Bengali, Tamil, and 10+ regional scripts—just type naturally on an English QWERTY keyboard with zero font installation."
           }
         },
         {
@@ -630,7 +648,7 @@
             </div>
             <!-- 6. About TypingDost Button -->
             <div class="control-group">
-                <a href="about.html" id="header-about-btn" class="header-about-btn" title="About TypingDost">ℹ️ About</a>
+                <a href="about/" id="header-about-btn" class="header-about-btn" title="About TypingDost">ℹ️ About</a>
             </div>
             <!-- 7. Support / Donate Button -->
             <div class="control-group">
@@ -642,7 +660,7 @@
 <main class="container">
         <!-- SEO H1 - Visible, styled to blend naturally with UI -->
         <h1 id="seo-main-heading" class="seo-main-heading">Free Typing Test — Check Your WPM Speed Online</h1>
-        <p class="seo-hero-desc" style="text-align:center; max-width:740px; margin:0.15rem auto 0.65rem; color:#94a3b8; font-size:0.92rem; line-height:1.45; font-family:'Inter',sans-serif;">Free online WPM typing speed test in English, Hindi &amp; 14+ languages — practice SSC CHSL, RRB NTPC &amp; Court exam mocks, play typing games, and claim verified PDF certificates. No login required!</p>
+        <p class="seo-hero-desc" style="text-align:center; max-width:740px; margin:0.15rem auto 0.65rem; color:#94a3b8; font-size:0.92rem; line-height:1.45; font-family:var(--font-sans);">Free online WPM typing speed test in English, Hindi &amp; 14+ languages — practice SSC CHSL, RRB NTPC &amp; Court exam mocks, play typing games, and claim verified PDF certificates. No login required!</p>
         <!-- Lesson Selector -->
         <section class="lesson-selector">
             <div class="lesson-tabs" role="tablist" aria-label="Typing Mode Selection">
@@ -996,7 +1014,7 @@
                 <!-- Dynamic Mascot Interaction Widget -->
                 <div class="live-mascot-panel" id="live-mascot-panel">
                     <div class="live-mascot-avatar-container">
-                        <img id="live-mascot-avatar" src="typingdost_welcome.webp" alt="Mascot Dost" class="live-mascot-avatar">
+                        <img id="live-mascot-avatar" src="typingdost_welcome.webp" alt="Mascot Dost" class="live-mascot-avatar" width="45" height="45" loading="eager" decoding="async">
                     </div>
                     <div class="live-mascot-bubble">
                         <span class="live-bubble-arrow"></span>
@@ -1114,7 +1132,7 @@
                 <div class="focus-message">
                     <picture>
                         <source srcset="typingdost_sleeping.webp" type="image/webp">
-                        <img src="typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="lazy" width="120" height="120">
+                        <img src="typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="eager" decoding="async" width="120" height="120">
                     </picture>
                     <div class="focus-mascot-bubble">"Hey, where did you go? Don't leave me alone!"</div>
                     <span class="focus-title">OUT OF FOCUS</span>
@@ -1279,7 +1297,7 @@
         </div> <!-- End of standard-mode-container -->
         <!-- Game Mode Container -->
         <div id="game-mode-container" class="hidden">
-            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
+            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
             <!-- Game Play Screen -->
             <div id="game-play-screen">
                 <div class="game-header-bar" style="justify-content: center;">
@@ -1327,7 +1345,7 @@
     </main>
     <!-- ========== BUBBLE SHOOTER GAME CONTAINER ========== -->
     <div id="bubble-shooter-container" class="hidden">
-        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
+        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
         <div class="bs-header-bar">
             <button id="bs-back-btn" class="cyber-btn small-btn">⬅ Exit Game</button>
             <span class="active-game-title">🫧 Bubble Shooter</span>
@@ -1566,11 +1584,11 @@
                     <div class="result-mascot-section" id="result-mascot-section" style="margin: 1rem 0; padding: 0.75rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; width: 100%; box-sizing: border-box;">
                         <div class="result-mascot-layout" style="display: flex; align-items: center; gap: 1rem; justify-content: center;">
                             <div style="display: flex; align-items: center; justify-content: center;">
-                                <img id="result-mascot-img" src="typingdost_determined.webp" alt="Mascot Performance" style="width: 65px; height: 65px; object-fit: contain;" loading="lazy">
+                                <img id="result-mascot-img" src="typingdost_determined.webp" alt="Mascot Performance" style="width: 65px; height: 65px; object-fit: contain;" width="65" height="65" loading="eager" decoding="async">
                             </div>
-                            <div class="result-mascot-bubble" style="position: relative; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);">
-                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: rgba(0, 240, 255, 0.05); border-left: 1px solid rgba(0, 240, 255, 0.2); border-bottom: 1px solid rgba(0, 240, 255, 0.2);"></span>
-                                <p id="result-mascot-text" style="margin: 0; font-family: 'JetBrains Mono', monospace;">Awesome stats, friend! Let's level up together! 🎉🚀</p>
+                            <div class="result-mascot-bubble" style="position: relative; background: color-mix(in srgb, var(--primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 8%, transparent);">
+                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: color-mix(in srgb, var(--primary) 6%, transparent); border-left: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);"></span>
+                                <p id="result-mascot-text" style="margin: 0; font-family: var(--font-mono);">Awesome stats, friend! Let's level up together! 🎉🚀</p>
                             </div>
                         </div>
                     </div>
@@ -1632,7 +1650,7 @@
         <div class="modal-content glass-card mascot-modal-card">
             <div class="mascot-layout">
                 <div class="mascot-avatar-container">
-                    <img id="mascot-popup-img" src="typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" loading="lazy">
+                    <img id="mascot-popup-img" src="typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" width="120" height="120" loading="eager" decoding="async">
                 </div>
                 <div class="mascot-content-container">
                     <div class="mascot-bubble">
@@ -1651,7 +1669,7 @@
                     <!-- Psychological Donate Banner -->
                     <div class="mascot-donate-banner" style="margin-top: 1rem; padding: 0.75rem; background: rgba(255, 60, 100, 0.05); border: 1px dashed rgba(255, 60, 100, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; box-shadow: 0 4px 15px rgba(255, 60, 100, 0.05); transition: all 0.3s ease;">
                         <div style="display: flex; align-items: center; gap: 0.8rem;">
-                            <img src="cyber_coffee_icon.webp" alt="Support Dev" loading="lazy" style="width: 45px; height: 45px; border-radius: 8px; border: 1px solid rgba(255, 60, 100, 0.2); box-shadow: 0 0 10px rgba(255,60,100,0.1); object-fit: cover;">
+                            <img src="cyber_coffee_icon.webp" alt="Support Dev" loading="eager" decoding="async" width="45" height="45" style="width: 45px; height: 45px; border-radius: 8px; border: 1px solid rgba(255, 60, 100, 0.2); box-shadow: 0 0 10px rgba(255,60,100,0.1); object-fit: cover;">
                             <div>
                                 <p style="margin: 0; font-size: 0.85rem; font-family: var(--font-display, 'Orbitron', sans-serif); font-weight: 700; color: #ffebf0;">Made by a Solo Dev 💖</p>
                                 <p style="margin: 0.1rem 0 0 0; font-size: 0.7rem; color: #b3c2d1; line-height: 1.3;">Loved the session? A small coffee<br>helps keep the servers running!</p>
@@ -1766,7 +1784,7 @@
                         </div>
                     </div>
                     <!-- Simple English Message -->
-                    <div style="background: rgba(0, 240, 255, 0.05); border: 1px dashed rgba(0, 240, 255, 0.2); border-radius: 10px; padding: 0.8rem; font-size: 0.85rem; line-height: 1.45; color: #fff; margin-bottom: 0.8rem; text-align: left; font-family: var(--font-sans);">
+                    <div style="background: color-mix(in srgb, var(--primary) 6%, transparent); border: 1px dashed color-mix(in srgb, var(--primary) 24%, transparent); border-radius: 10px; padding: 0.8rem; font-size: 0.85rem; line-height: 1.45; color: #fff; margin-bottom: 0.8rem; text-align: left; font-family: var(--font-sans);">
                         💬 <strong>Love TypingDost?</strong> If this tool helped improve your typing speed, consider buying me a coffee! Your support keeps me motivated to add more themes and features! ☕🚀
                     </div>
                     <!-- QR Code -->
@@ -2031,7 +2049,7 @@
             </button>
             <!-- Header -->
             <div style="text-align: center; margin-bottom: 1.5rem;">
-                <div class="modal-heading" role="heading" aria-level="2" style="font-family: 'Orbitron', sans-serif; color: var(--primary, #00f0ff); text-shadow: 0 0 10px rgba(0, 240, 255, 0.4); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 1.8rem; letter-spacing: 1px;">Premium Typing Gears ⌨️</div>
+                <div class="modal-heading" role="heading" aria-level="2" style="font-family: 'Orbitron', sans-serif; color: var(--primary); text-shadow: 0 0 10px color-mix(in srgb, var(--primary) 40%, transparent); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 1.8rem; letter-spacing: 1px;">Premium Typing Gears ⌨️</div>
                 <p style="color: var(--text-sub, #8b9bb4); font-size: 0.9rem; max-width: 600px; margin: 0 auto; line-height: 1.5;">
                     Optimize your speed & accuracy with these high-performance keyboards, mouse, and typing setups handpicked for candidates and professional typists.
                 </p>
@@ -2039,7 +2057,7 @@
                     <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQFMFSkERnvD90fxv3tk6yOB7CjaUEWSIfMtDFOsFaMzwSfUE2ghby6JDl6Z6a4sv6CPeIUw8wZRuJV/pubhtml?gid=0&single=true" target="_blank" rel="noopener noreferrer" class="gears-sheet-btn">
                         📊 Open Live Google Sheet Catalog ↗
                     </a>
-                    <a href="./gear/" class="gears-sheet-btn" style="background: rgba(0, 240, 255, 0.15); border-color: var(--primary);">
+                    <a href="./gear/" class="gears-sheet-btn" style="background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: var(--primary);">
                         ⌨️ Curated Gear Guide ↗
                     </a>
                 </div>
@@ -2047,7 +2065,7 @@
             <!-- Loader / Loading State -->
             <div id="gears-loader" class="gears-loader-container">
                 <div class="gears-spinner"></div>
-                <p style="color: var(--primary, #00f0ff); margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Syncing products with database...</p>
+                <p style="color: var(--primary); margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Syncing products with database...</p>
             </div>
             <!-- Error State -->
             <div id="gears-error" class="hidden" style="text-align: center; padding: 2rem 0;">
@@ -2130,10 +2148,10 @@
              GEO / AI DIRECT ANSWER SUMMARY & FACT MATRIX
              (Engineered for Perplexity, SearchGPT, Gemini AI Overviews)
              ===================================================== -->
-        <div class="geo-ai-summary-card" style="background: rgba(10, 16, 30, 0.85); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 16px; padding: 1.8rem; margin: 2rem 0; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(0, 240, 255, 0.05); backdrop-filter: blur(16px);">
+        <div class="geo-ai-summary-card" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.8rem; margin: 2rem 0; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px color-mix(in srgb, var(--primary) 6%, transparent); backdrop-filter: blur(16px);">
             <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
                 <span style="font-size: 1.3rem;">⚡</span>
-                <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary, #00f0ff); font-size: 1.15rem; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Quick Overview: Typing Speed, Formulas &amp; Standards</h3>
+                <h3 style="font-family: 'Orbitron', sans-serif; color: var(--primary); font-size: 1.15rem; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Quick Overview: Typing Speed, Formulas &amp; Standards</h3>
             </div>
             <p style="color: #e2e8f0; font-size: 0.94rem; line-height: 1.6; margin-bottom: 1.2rem;">
                 <strong>TypingDost</strong> is an official 100% free online typing speed test platform supporting <strong>14+ regional and global languages</strong>. It features instantaneous real-time WPM calculation, verified PDF certificates, mechanical switch audio feedback, and official <strong>TCS iON exam pattern mock tests</strong> for SSC CHSL, SSC CGL, RRB NTPC, and High Court exams.
@@ -2158,12 +2176,12 @@
             <div style="overflow-x: auto; margin-bottom: 1.5rem;">
                 <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; color: #cbd5e1; background: rgba(0,0,0,0.25); border-radius: 8px; overflow: hidden;">
                     <thead>
-                        <tr style="background: rgba(0, 240, 255, 0.12); color: var(--primary); font-family: 'Space Grotesk', sans-serif;">
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Exam Name</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Language</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Required WPM</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">KDPH Standard</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Max Error Limit</th>
+                        <tr style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-family: 'Space Grotesk', sans-serif;">
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Exam Name</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Language</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Required WPM</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">KDPH Standard</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Max Error Limit</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -2203,12 +2221,12 @@
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; color: #cbd5e1; background: rgba(0,0,0,0.25); border-radius: 8px; overflow: hidden;">
                     <thead>
-                        <tr style="background: rgba(0, 240, 255, 0.12); color: var(--primary); font-family: 'Space Grotesk', sans-serif;">
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Feature</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2); color: #00f0ff;">TypingDost</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">Monkeytype</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">10FastFingers</th>
-                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid rgba(0,240,255,0.2);">IndiaTyping</th>
+                        <tr style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-family: 'Space Grotesk', sans-serif;">
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Feature</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">TypingDost</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">Monkeytype</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">10FastFingers</th>
+                            <th style="padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--glass-border);">IndiaTyping</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -2373,7 +2391,7 @@
             </details>
         </div>
         <!-- Complete Crawlable Directory: Languages, Govt Exams, Calculators & Guides -->
-        <div class="seo-directory-hub" style="margin-top: 2.5rem; padding: 1.6rem; border-radius: 14px; background: rgba(10, 16, 30, 0.72); border: 1px solid rgba(0, 240, 255, 0.22); text-align: left;">
+        <div class="seo-directory-hub" style="margin-top: 2.5rem; padding: 1.6rem; border-radius: 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); text-align: left;">
             <h2 style="font-family: 'Orbitron', sans-serif; color: #fff; font-size: 1.25rem; margin-bottom: 1rem;">All Typing Tests, Regional Scripts, Govt Exam Mocks &amp; Guides</h2>
             <p style="color: var(--text-sub); font-size: 0.92rem; margin-bottom: 1rem;">Jump directly to any dedicated typing practice arena, exam simulator, speed calculator, or preparation guide on TypingDost:</p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; font-size: 0.88rem; line-height: 1.7;">
@@ -2405,9 +2423,8 @@
                     <a href="up-police-typing-test/">UP Police ASI Typing</a> ·
                     <a href="upsssc-typing-test/">UPSSSC Junior Assistant</a> ·
                     <a href="tcs-ion-typing-test-simulator/">TCS iON Exam Simulator</a> ·
-                    <a href="kruti-dev-typing-test/">Kruti Dev 010 Arena</a> ·
-                    <a href="mangal-inscript-typing-test/">Mangal InScript Arena</a> ·
-                    <a href="mangal-remington-gail-typing-test/">Mangal Remington Gail</a>
+                    <a href="hindi-typing-test/">Hindi Phonetic Typing</a> ·
+                    <a href="hinglish-typing-test/">Hinglish Typing Test</a>
                 </div>
                 <div>
                     <div style="color: var(--primary); font-weight: 700; margin-bottom: 0.35rem;">Timers, Tools &amp; Learning Guides</div>
@@ -2522,9 +2539,7 @@
                     <div class="footer-col-title">Hindi &amp; Regional</div>
                     <ul>
                         <li><a href="hindi-typing-test/" title="Hindi Typing Test (Phonetic)">Hindi Typing Test</a></li>
-                        <li><a href="kruti-dev-typing-test/" title="Kruti Dev 010 Hindi Simulator">Kruti Dev 010 Test</a></li>
-                        <li><a href="mangal-inscript-typing-test/" title="Mangal InScript Hindi Arena">Mangal InScript Test</a></li>
-                        <li><a href="mangal-remington-gail-typing-test/" title="Mangal Remington Gail Simulator">Mangal Remington Gail</a></li>
+                        <li><a href="hinglish-typing-test/" title="Hinglish Typing Test">Hinglish Typing Test</a></li>
                         <li><a href="up-police-typing-test/" title="UP Police Computer Operator &amp; ASI Typing">UP Police Typing Test</a></li>
                         <li><a href="upsssc-typing-test/" title="UPSSSC Junior Assistant Typing Mock">UPSSSC Typing Test</a></li>
                         <li><a href="marathi-typing-test/" title="Marathi Typing Test">Marathi Typing Test</a></li>
@@ -2546,16 +2561,16 @@
                 <div class="footer-col">
                     <div class="footer-col-title">Calculators &amp; Info</div>
                     <ul>
-                        <li><a href="kdph-to-wpm-calculator/" title="Convert KDPH to WPM Online" style="color: #00f0ff; font-weight: 600;">KDPH to WPM Calculator</a></li>
-                        <li><a href="ssc-error-percentage-calculator/" title="Calculate SSC Typing Error Percentage" style="color: #00f0ff; font-weight: 600;">SSC Error % Calculator</a></li>
-                        <li><a href="certificate.html" title="Claim Free Typing Certificate">Free Certificate 📜</a></li>
+                        <li><a href="kdph-to-wpm-calculator/" title="Convert KDPH to WPM Online" style="color: var(--primary); font-weight: 600;">KDPH to WPM Calculator</a></li>
+                        <li><a href="ssc-error-percentage-calculator/" title="Calculate SSC Typing Error Percentage" style="color: var(--primary); font-weight: 600;">SSC Error % Calculator</a></li>
+                        <li><a href="certificate/" title="Claim Free Typing Certificate">Free Certificate 📜</a></li>
                         <li><a href="verify/" title="Verify TypingDost Certificate ID">Verify Certificate</a></li>
                         <li><a href="gear/" title="Recommended Exam Keyboards">Recommended Keyboards</a></li>
                         <li><a href="support/" title="Support TypingDost">Support Developer</a></li>
-                        <li><a href="about.html" title="About TypingDost">About TypingDost</a></li>
-                        <li><a href="contact.html" title="Contact TypingDost">Contact Us</a></li>
-                        <li><a href="privacy-policy.html" title="Privacy Policy">Privacy Policy</a></li>
-                        <li><a href="terms.html" title="Terms of Service">Terms of Service</a></li>
+                        <li><a href="about/" title="About TypingDost">About TypingDost</a></li>
+                        <li><a href="contact/" title="Contact TypingDost">Contact Us</a></li>
+                        <li><a href="privacy-policy/" title="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms/" title="Terms of Service">Terms of Service</a></li>
                         <li><a href="sitemap.xml" title="TypingDost XML Sitemap">XML Sitemap</a></li>
                     </ul>
                 </div>
@@ -2580,9 +2595,9 @@
         </div>
     </footer>
     <!-- Core Application & Multilingual Engine Scripts (Strict Load Order) -->
-    <script defer src="languageConfig.min.js?v=13.7"></script>
+    <script defer src="languageConfig.min.js?v=13.8"></script>
     <script defer src="indicTransliteration.js"></script>
-    <script defer src="fontSystem.min.js?v=13.7"></script>
-    <script defer src="script.min.js?v=13.7"></script>
+    <script defer src="fontSystem.min.js?v=13.8"></script>
+    <script defer src="script.min.js?v=14.0"></script>
 </body>
 </html>

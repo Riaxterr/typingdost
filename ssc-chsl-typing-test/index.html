@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("typingDostTheme")||"matrix";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     <title>SSC CHSL Typing Test Online — 1750 Keystrokes Mock</title>
     
     <!-- SEO Meta Tags -->
@@ -56,13 +57,13 @@
     <meta name="application-name" content="TypingDost">
 
     <!-- Preload Critical Resources for Fast LCP -->
-    <link rel="preload" href="../style.min.css?v=13.7" as="style">
-    <link rel="preload" href="../languageConfig.min.js?v=13.7" as="script">
-    <link rel="preload" href="../fontSystem.min.js?v=13.7" as="script">
-    <link rel="preload" href="../script.min.js?v=13.7" as="script">
+    <link rel="preload" href="../style.min.css?v=14.0" as="style">
+    <link rel="preload" href="../languageConfig.min.js?v=13.8" as="script">
+    <link rel="preload" href="../fontSystem.min.js?v=13.8" as="script">
+    <link rel="preload" href="../script.min.js?v=14.0" as="script">
 
     <link rel="manifest" href="../manifest.json">
-    <link rel="stylesheet" href="../style.min.css?v=13.7">
+    <link rel="stylesheet" href="../style.min.css?v=14.0">
     <!-- Inline Guaranteed Header Button Full Names & Textbox FX Overrides (bypasses browser cache) -->
     <style id="header-button-fullnames">
         #current-sound-name,
@@ -94,9 +95,9 @@
             top: calc(100% + 8px) !important;
             padding: 0.85rem !important;
             border-radius: 14px !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), 0 0 20px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.72), 0 0 20px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             backdrop-filter: blur(24px) !important;
             -webkit-backdrop-filter: blur(24px) !important;
             z-index: 10005 !important;
@@ -118,7 +119,7 @@
             font-size: 0.68rem !important;
             text-transform: uppercase !important;
             font-family: var(--font-mono, monospace) !important;
-            color: var(--primary, #00f0ff) !important;
+            color: var(--primary) !important;
             letter-spacing: 0.8px !important;
             margin: 0.25rem 0 0.3rem 0 !important;
             font-weight: 700 !important;
@@ -150,7 +151,7 @@
             background: rgba(255, 255, 255, 0.04) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
             border-radius: 8px !important;
-            color: rgba(255, 255, 255, 0.75) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.85)) !important;
             cursor: pointer !important;
             transition: all 0.18s ease !important;
             user-select: none !important;
@@ -162,16 +163,16 @@
         .textbox-fx-dropdown .fx-option:hover {
             background: rgba(255, 255, 255, 0.1) !important;
             color: #ffffff !important;
-            border-color: var(--primary, #00f0ff) !important;
+            border-color: var(--primary) !important;
             transform: translateY(-1px) !important;
         }
 
         .textbox-fx-dropdown .fx-option.active {
-            background: rgba(0, 240, 255, 0.16) !important;
-            border-color: var(--primary, #00f0ff) !important;
-            color: var(--primary, #00f0ff) !important;
+            background: color-mix(in srgb, var(--primary) 16%, transparent) !important;
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
             font-weight: 700 !important;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25) !important;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 28%, transparent) !important;
         }
 
         .textbox-fx-dropdown .fx-dropdown-divider {
@@ -189,7 +190,7 @@
             align-items: center !important;
             justify-content: space-between !important;
             font-size: 0.74rem !important;
-            color: rgba(255, 255, 255, 0.85) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.88)) !important;
             font-family: var(--font-ui, 'Space Grotesk', sans-serif) !important;
             font-weight: 500 !important;
             padding: 0.25rem 0 !important;
@@ -204,11 +205,11 @@
             top: calc(100% + 8px) !important;
             right: 0 !important;
             left: auto !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
             border-radius: 12px !important;
             padding: 0.45rem !important;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 16px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72), 0 0 16px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             min-width: 190px !important;
             width: max-content !important;
             box-sizing: border-box !important;
@@ -231,7 +232,7 @@
     <!-- Premium Fonts: Outfit (Display) + Space Grotesk (UI) + existing Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 
@@ -305,7 +306,7 @@
           "name": "Which Hindi layout does SSC CHSL accept?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SSC CHSL supports both Kruti Dev (Remington) and Mangal (InScript / Remington Gail) layouts depending on your exam hall selection at the time of test launch."
+            "text": "TypingDost helps you benchmark English (35 WPM / 10,500 KDPH) and Smart Phonetic Hindi (30 WPM / 9,000 KDPH) speed smoothly in browser."
           }
         }
       ]
@@ -898,7 +899,7 @@
             <!-- Focus Blur Overlay -->
             <div id="focus-overlay" class="focus-overlay hidden">
                 <div class="focus-message">
-                    <img src="../typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="lazy" width="120" height="120">
+                    <img src="../typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="eager" decoding="async" width="120" height="120">
                     <div class="focus-mascot-bubble">"Hey, where did you go? Don't leave me alone!"</div>
                     <span class="focus-title">OUT OF FOCUS</span>
                     <span class="focus-sub">Click here or press any key to resume</span>
@@ -1075,7 +1076,7 @@
 
         <!-- Game Mode Container -->
         <div id="game-mode-container" class="hidden">
-            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
+            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
             <!-- Game Play Screen -->
             <div id="game-play-screen">
                 <div class="game-header-bar" style="justify-content: center;">
@@ -1126,7 +1127,7 @@
 
     <!-- ========== BUBBLE SHOOTER GAME CONTAINER ========== -->
     <div id="bubble-shooter-container" class="hidden">
-        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
+        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
         <div class="bs-header-bar">
             <button id="bs-back-btn" class="cyber-btn small-btn">⬅ Exit Game</button>
             <span class="active-game-title">🫧 Bubble Shooter</span>
@@ -1381,11 +1382,11 @@
                     <div class="result-mascot-section" id="result-mascot-section" style="margin: 1rem 0; padding: 0.75rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; width: 100%; box-sizing: border-box;">
                         <div class="result-mascot-layout" style="display: flex; align-items: center; gap: 1rem; justify-content: center;">
                             <div style="display: flex; align-items: center; justify-content: center;">
-                                <img id="result-mascot-img" src="../typingdost_determined.webp" alt="Mascot Performance" width="65" height="65" style="width: 65px; height: 65px; object-fit: contain;" loading="lazy">
+                                <img id="result-mascot-img" src="../typingdost_determined.webp" alt="Mascot Performance" width="65" height="65" style="width: 65px; height: 65px; object-fit: contain;" loading="eager" decoding="async">
                             </div>
-                            <div class="result-mascot-bubble" style="position: relative; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);">
-                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: rgba(0, 240, 255, 0.05); border-left: 1px solid rgba(0, 240, 255, 0.2); border-bottom: 1px solid rgba(0, 240, 255, 0.2);"></span>
-                                <p id="result-mascot-text" style="margin: 0; font-family: 'JetBrains Mono', monospace;">Awesome stats, friend! Let's level up together! 🚀🔥</p>
+                            <div class="result-mascot-bubble" style="position: relative; background: color-mix(in srgb, var(--primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 8%, transparent);">
+                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: color-mix(in srgb, var(--primary) 6%, transparent); border-left: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);"></span>
+                                <p id="result-mascot-text" style="margin: 0; font-family: var(--font-mono);">Awesome stats, friend! Let's level up together! 🚀🔥</p>
                             </div>
                         </div>
                     </div>
@@ -1422,7 +1423,7 @@
         <div class="modal-content glass-card mascot-modal-card">
             <div class="mascot-layout">
                 <div class="mascot-avatar-container">
-                    <img id="mascot-popup-img" src="../typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" width="120" height="120" loading="lazy">
+                    <img id="mascot-popup-img" src="../typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" width="120" height="120" loading="eager" decoding="async">
                 </div>
                 <div class="mascot-content-container">
                     <div class="mascot-bubble">
@@ -1638,7 +1639,7 @@
         <details class="seo-faq-item"><summary>Is 35 WPM enough to pass SSC CHSL LDC/JSA Typing Test?</summary><p>35 WPM (1,750 keystrokes in 10 minutes) is the bare cutoff. Aim for 42–45 WPM with 97%+ accuracy at home to absorb exam center keyboard stiffness and hall noise safely.</p></details>
         <details class="seo-faq-item"><summary>Is Backspace allowed during SSC CHSL Tier-II typing test?</summary><p>Yes, Backspace and arrow keys remain enabled in the SSC TCS iON typing test, though heavy backspacing wastes valuable seconds and lowers net keystrokes.</p></details>
         <details class="seo-faq-item"><summary>What happens if I type more than 1,750 keystrokes in SSC CHSL?</summary><p>Once you finish typing the given 1,750-keystroke passage accurately before 10 minutes expire, do not repeat the paragraph — use remaining time purely to proofread typed words for missing spaces or punctuation.</p></details>
-        <details class="seo-faq-item"><summary>Which Hindi layout does SSC CHSL accept?</summary><p>SSC CHSL supports both Kruti Dev (Remington) and Mangal (InScript / Remington Gail) layouts depending on your exam hall selection at the time of registration/test window. Practice Kruti Dev on our <a href="../kruti-dev-typing-test/">Kruti Dev 010 Simulator</a>.</p></details>
+        <details class="seo-faq-item"><summary>Which Hindi layout does SSC CHSL accept?</summary><p>Practice 35 WPM English and 30 WPM <a href="../hindi-typing-test/">Smart Phonetic Hindi</a> passages in our 10-minute exam arena.</p></details>
       </div>
         </article>
 
@@ -1754,14 +1755,14 @@
                 <div class="footer-col">
                     <div class="footer-col-title">Tools &amp; Company</div>
                     <ul>
-                        <li><a href="../certificate.html" title="Claim Free Typing Certificate" style="color: #00f0ff; font-weight: 600;">Free Certificate 📜</a></li>
+                        <li><a href="../certificate/" title="Claim Free Typing Certificate" style="color: var(--primary); font-weight: 600;">Free Certificate 📜</a></li>
                         <li><a href="../verify/" title="Verify TypingDost Certificate">Verify Certificate 🔍</a></li>
                         <li><a href="../support/" title="Support TypingDost">Support Developer</a></li>
                         <li><a href="../gear/" title="Recommended Typing Gears">Typing Gear Picks</a></li>
-                        <li><a href="../about.html" title="About TypingDost">About TypingDost</a></li>
-                        <li><a href="../contact.html" title="Contact Us — TypingDost">Contact Us</a></li>
-                        <li><a href="../privacy-policy.html" title="Privacy Policy — TypingDost">Privacy Policy</a></li>
-                        <li><a href="../terms.html" title="Terms of Service — TypingDost">Terms of Service</a></li>
+                        <li><a href="../about/" title="About TypingDost">About TypingDost</a></li>
+                        <li><a href="../contact/" title="Contact Us — TypingDost">Contact Us</a></li>
+                        <li><a href="../privacy-policy/" title="Privacy Policy — TypingDost">Privacy Policy</a></li>
+                        <li><a href="../terms/" title="Terms of Service — TypingDost">Terms of Service</a></li>
                         <li><a href="../sitemap.xml" title="TypingDost Sitemap">XML Sitemap</a></li>
                     </ul>
                 </div>
@@ -1818,10 +1819,10 @@
 
     <!-- Core Application & Multilingual Engine Scripts (Strict Load Order) -->
     <script>window.TYPINGDOST_PAGE_CONFIG = {"lang":"english","testMode":"time","maxTime":600,"lesson":"govtexam","examBadge":"SSC CHSL Tier-II Pattern — 1,750 Key Depressions (35 WPM) — 10 Min Standard"};</script>
-    <script defer src="../languageConfig.min.js?v=13.7"></script>
+    <script defer src="../languageConfig.min.js?v=13.8"></script>
     <script defer src="../indicTransliteration.min.js?v=6.2"></script>
-    <script defer src="../fontSystem.min.js?v=13.7"></script>
-    <script defer src="../script.min.js?v=13.7"></script>
+    <script defer src="../fontSystem.min.js?v=13.8"></script>
+    <script defer src="../script.min.js?v=14.0"></script>
 </body>
 
 </html>

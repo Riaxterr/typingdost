@@ -14,7 +14,7 @@ const SUPPORTED_LANGUAGES = {
         direction: 'ltr',
         requiresComplexLineHeight: false,
         lineHeight: 1.6,
-        layouts: ['phonetic', 'kruti-dev', 'remington-gail', 'inscript', 'direct'],
+        layouts: ['phonetic'],
         defaultLayout: 'phonetic',
         seoTitle: 'Hindi Phonetic Typing Test Online — English QWERTY Typing Speed Test | TypingDost',
         seoDescription: 'Free online Hindi phonetic typing test. Type in English/Roman QWERTY alphabets (Hinglish) to test your typing speed and accuracy. Instant WPM certificate, zero install.',

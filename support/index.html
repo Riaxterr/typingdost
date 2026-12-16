@@ -33,7 +33,7 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1661683734652344" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-1661683734652344">
-    <link rel="stylesheet" href="../blog/blog.css?v=8.8">
+    <link rel="stylesheet" href="../blog/blog.css?v=9.0">
     <style>
         .wallet-grid {
             display: grid;
@@ -42,7 +42,7 @@
             margin-top: 2rem;
         }
         .wallet-card {
-            background: rgba(13, 20, 36, 0.9);
+            background: var(--bg-card);
             border: 1px solid rgba(0, 240, 255, 0.22);
             border-radius: 16px;
             padding: 1.4rem;
@@ -59,7 +59,7 @@
             font-family: 'Orbitron', sans-serif;
             font-size: 1rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text-heading, #fff);
             margin-bottom: 0.25rem;
         }
         .wallet-sub {
@@ -91,15 +91,15 @@
             flex: 1;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
-            color: #cbd5e1;
+            color: var(--text);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
             text-align: left;
         }
         .copy-btn {
-            background: rgba(0, 240, 255, 0.16);
-            border: 1px solid rgba(0, 240, 255, 0.45);
+            background: color-mix(in srgb, var(--primary) 16%, transparent);
+            border: 1px solid var(--border-hover);
             color: var(--primary);
             border-radius: 7px;
             padding: 0.32rem 0.65rem;
@@ -128,7 +128,7 @@
                 <a href="../ssc-chsl-typing-test/">Govt Exams</a>
                 <a href="../hindi-typing-test/">Hindi Typing</a>
                 <a href="../blog/">Guides</a>
-                <a href="../certificate.html">Certificate</a>
+                <a href="../certificate/">Certificate</a>
                 <a href="../verify/">Verify</a>
                 <a href="../gear/">Gear</a>
             </nav>
@@ -226,7 +226,7 @@
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 TypingDost by Rizwan Khan &mdash; <a href="../">Back to Typing Arena</a> | <a href="../gear/">Typing Gear</a> | <a href="../about.html">About</a> | <a href="../contact.html">Contact</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../terms.html">Terms</a> | <a href="../sitemap.xml">Sitemap</a></p>
+        <p>&copy; 2026 TypingDost by Rizwan Khan &mdash; <a href="../">Back to Typing Arena</a> | <a href="../gear/">Typing Gear</a> | <a href="../about/">About</a> | <a href="../contact/">Contact</a> | <a href="../privacy-policy/">Privacy Policy</a> | <a href="../terms/">Terms</a> | <a href="../sitemap.xml">Sitemap</a></p>
     </footer>
 
     <script>

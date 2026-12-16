@@ -33,20 +33,9 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1661683734652344" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-1661683734652344">
-    <link rel="stylesheet" href="../blog/blog.css?v=8.8">
+    <link rel="stylesheet" href="../blog/blog.css?v=9.0">
     <style>
-        :root {
-            --bg-primary: #080c14;
-            --bg-card: rgba(13, 20, 36, 0.88);
-            --bg-card-hover: rgba(18, 28, 52, 0.96);
-            --primary: #00f0ff;
-            --primary-glow: rgba(0, 240, 255, 0.35);
-            --accent: #ff3c64;
-            --text: #e2e8f0;
-            --text-sub: #94a3b8;
-            --border: rgba(0, 240, 255, 0.16);
-            --border-hover: rgba(0, 240, 255, 0.45);
-        }
+        
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -61,7 +50,7 @@
             max-width: 760px;
             margin: 0 auto;
             background: var(--bg-card);
-            border: 1.5px solid rgba(0, 240, 255, 0.28);
+            border: 1.5px solid var(--border);
             border-radius: 20px;
             padding: 2rem clamp(1.2rem, 3vw, 2.4rem);
         }
@@ -76,9 +65,9 @@
             min-width: 220px;
             padding: 0.78rem 1rem;
             border-radius: 10px;
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            background: rgba(8, 12, 22, 0.9);
-            color: #fff;
+            border: 1px solid var(--border-hover);
+            background: var(--dropdown-bg, rgba(8, 12, 22, 0.9));
+            color: var(--text-heading, #fff);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.92rem;
         }
@@ -125,7 +114,7 @@
             margin: 1.25rem 0;
         }
         .cert-metric-cell {
-            background: rgba(8, 12, 24, 0.72);
+            background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 10px;
             padding: 0.85rem;
@@ -160,7 +149,7 @@
             font-size: 0.85rem;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.05);
-            color: #fff;
+            color: var(--text-heading, #fff);
             cursor: pointer;
         }
         .share-pill.li { border-color: #0A66C2; color: #70b5f9; }
@@ -200,7 +189,7 @@
                 <a href="../ssc-chsl-typing-test/">Govt Exams</a>
                 <a href="../hindi-typing-test/">Hindi Typing</a>
                 <a href="../blog/">Guides</a>
-                <a href="../certificate.html">Certificate</a>
+                <a href="../certificate/">Certificate</a>
                 <a href="../verify/" class="active" style="color:var(--primary); font-weight:700;">Verify</a>
                 <a href="../gear/">Gear</a>
             </nav>
@@ -241,7 +230,7 @@
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 TypingDost by Rizwan Khan &mdash; <a href="../">Home</a> | <a href="../certificate.html">Claim Certificate</a> | <a href="../1-minute-typing-test/">1-Min Test</a> | <a href="../ssc-chsl-typing-test/">SSC CHSL Mock</a> | <a href="../blog/">Blog</a> | <a href="../about.html">About</a> | <a href="../contact.html">Contact</a> | <a href="../privacy-policy.html">Privacy Policy</a> | <a href="../terms.html">Terms</a></p>
+        <p>&copy; 2026 TypingDost by Rizwan Khan &mdash; <a href="../">Home</a> | <a href="../certificate/">Claim Certificate</a> | <a href="../1-minute-typing-test/">1-Min Test</a> | <a href="../ssc-chsl-typing-test/">SSC CHSL Mock</a> | <a href="../blog/">Blog</a> | <a href="../about/">About</a> | <a href="../contact/">Contact</a> | <a href="../privacy-policy/">Privacy Policy</a> | <a href="../terms/">Terms</a></p>
     </footer>
 
     <script src="../certVerify.min.js?v=13.1"></script>

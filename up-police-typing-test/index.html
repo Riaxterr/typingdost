@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem("typingDostTheme")||"matrix";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     <title>UP Police Typing Test Online — 30/25 WPM ASI Mock</title>
     
     <!-- SEO Meta Tags -->
@@ -20,7 +21,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1661683734652344"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-1661683734652344">
-    <meta name="description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Mangal InScript, 85% minimum accuracy)." />
+    <meta name="description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Phonetic, 85% minimum accuracy)." />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="theme-color" content="#00f0ff" />
     <link rel="canonical" href="https://typingdost.com/up-police-typing-test/" />
@@ -28,12 +29,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TypingDost" />
     <meta property="og:title" content="UP Police Typing Test Online — 30/25 WPM ASI Mock" />
-    <meta property="og:description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Mangal InScript, 85% minimum accuracy)." />
+    <meta property="og:description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Phonetic, 85% minimum accuracy)." />
     <meta property="og:url" content="https://typingdost.com/up-police-typing-test/" />
     <meta property="og:image" content="https://typingdost.com/typingdost_brand.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="UP Police Typing Test Online — 30/25 WPM ASI Mock" />
-    <meta name="twitter:description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Mangal InScript, 85% minimum accuracy)." />
+    <meta name="twitter:description" content="Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Phonetic, 85% minimum accuracy)." />
     <meta name="twitter:image" content="https://typingdost.com/typingdost_brand.png" />
 
     <!-- AI Search & LLM Discovery -->
@@ -56,13 +57,13 @@
     <meta name="application-name" content="TypingDost">
 
     <!-- Preload Critical Resources for Fast LCP -->
-    <link rel="preload" href="../style.min.css?v=13.7" as="style">
-    <link rel="preload" href="../languageConfig.min.js?v=13.7" as="script">
-    <link rel="preload" href="../fontSystem.min.js?v=13.7" as="script">
-    <link rel="preload" href="../script.min.js?v=13.7" as="script">
+    <link rel="preload" href="../style.min.css?v=14.0" as="style">
+    <link rel="preload" href="../languageConfig.min.js?v=13.8" as="script">
+    <link rel="preload" href="../fontSystem.min.js?v=13.8" as="script">
+    <link rel="preload" href="../script.min.js?v=14.0" as="script">
 
     <link rel="manifest" href="../manifest.json">
-    <link rel="stylesheet" href="../style.min.css?v=13.7">
+    <link rel="stylesheet" href="../style.min.css?v=14.0">
     <!-- Inline Guaranteed Header Button Full Names & Textbox FX Overrides (bypasses browser cache) -->
     <style id="header-button-fullnames">
         #current-sound-name,
@@ -94,9 +95,9 @@
             top: calc(100% + 8px) !important;
             padding: 0.85rem !important;
             border-radius: 14px !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), 0 0 20px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.72), 0 0 20px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             backdrop-filter: blur(24px) !important;
             -webkit-backdrop-filter: blur(24px) !important;
             z-index: 10005 !important;
@@ -118,7 +119,7 @@
             font-size: 0.68rem !important;
             text-transform: uppercase !important;
             font-family: var(--font-mono, monospace) !important;
-            color: var(--primary, #00f0ff) !important;
+            color: var(--primary) !important;
             letter-spacing: 0.8px !important;
             margin: 0.25rem 0 0.3rem 0 !important;
             font-weight: 700 !important;
@@ -150,7 +151,7 @@
             background: rgba(255, 255, 255, 0.04) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
             border-radius: 8px !important;
-            color: rgba(255, 255, 255, 0.75) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.85)) !important;
             cursor: pointer !important;
             transition: all 0.18s ease !important;
             user-select: none !important;
@@ -162,16 +163,16 @@
         .textbox-fx-dropdown .fx-option:hover {
             background: rgba(255, 255, 255, 0.1) !important;
             color: #ffffff !important;
-            border-color: var(--primary, #00f0ff) !important;
+            border-color: var(--primary) !important;
             transform: translateY(-1px) !important;
         }
 
         .textbox-fx-dropdown .fx-option.active {
-            background: rgba(0, 240, 255, 0.16) !important;
-            border-color: var(--primary, #00f0ff) !important;
-            color: var(--primary, #00f0ff) !important;
+            background: color-mix(in srgb, var(--primary) 16%, transparent) !important;
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
             font-weight: 700 !important;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25) !important;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 28%, transparent) !important;
         }
 
         .textbox-fx-dropdown .fx-dropdown-divider {
@@ -189,7 +190,7 @@
             align-items: center !important;
             justify-content: space-between !important;
             font-size: 0.74rem !important;
-            color: rgba(255, 255, 255, 0.85) !important;
+            color: var(--dropdown-text, rgba(255, 255, 255, 0.88)) !important;
             font-family: var(--font-ui, 'Space Grotesk', sans-serif) !important;
             font-weight: 500 !important;
             padding: 0.25rem 0 !important;
@@ -204,11 +205,11 @@
             top: calc(100% + 8px) !important;
             right: 0 !important;
             left: auto !important;
-            background: var(--dropdown-bg, #0c1427) !important;
-            border: 1px solid var(--primary, rgba(0, 240, 255, 0.35)) !important;
+            background: var(--dropdown-bg, var(--glass-bg)) !important;
+            border: 1px solid var(--glass-border, color-mix(in srgb, var(--primary) 35%, transparent)) !important;
             border-radius: 12px !important;
             padding: 0.45rem !important;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 16px var(--primary-glow, rgba(0, 240, 255, 0.15)) !important;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72), 0 0 16px color-mix(in srgb, var(--primary) 18%, transparent) !important;
             min-width: 190px !important;
             width: max-content !important;
             box-sizing: border-box !important;
@@ -231,7 +232,7 @@
     <!-- Premium Fonts: Outfit (Display) + Space Grotesk (UI) + existing Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 
@@ -246,7 +247,7 @@
       "url": "https://typingdost.com/up-police-typing-test/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
-      "description": "Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Mangal InScript, 85% minimum accuracy).",
+      "description": "Simulate UP Police Computer Operator, SI Confidential & ASI Clerk typing tests (15 min, 30 WPM English / 25 WPM Hindi Phonetic, 85% minimum accuracy).",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -289,7 +290,7 @@
           "name": "Which Hindi keyboard layout is tested in UP Police exams?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "UPPRPB specifies Unicode Mangal InScript layout for Computer Operator and ministerial Hindi typing tests."
+            "text": "UPPRPB evaluates 30 WPM English and 25 WPM Hindi with 85%+ minimum accuracy; practice Smart Phonetic Hindi and bilingual stamina on TypingDost."
           }
         },
         {
@@ -297,7 +298,7 @@
           "name": "What is the typing speed rule for UP Police ASI Accounts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "UP Police ASI (Accounts) tests Hindi Mangal typing at a minimum qualifying benchmark of 15 WPM."
+            "text": "UP Police ASI (Accounts) tests Hindi typing at a minimum qualifying benchmark of 15 WPM with 85%+ accuracy."
           }
         },
         {
@@ -389,8 +390,6 @@
             </div>
             <nav class="arena-quick-links" aria-label="Related Modes">
                 <a href="../" class="arena-quick-pill">Home</a>
-                <a href="../mangal-inscript-typing-test/" class="arena-quick-pill">Mangal InScript 25 WPM</a>
-                <a href="../kruti-dev-typing-test/" class="arena-quick-pill">Kruti Dev 010</a>
                 <a href="../upsssc-typing-test/" class="arena-quick-pill">UPSSSC Mock</a>
             </nav>
         </div>
@@ -898,7 +897,7 @@
             <!-- Focus Blur Overlay -->
             <div id="focus-overlay" class="focus-overlay hidden">
                 <div class="focus-message">
-                    <img src="../typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="lazy" width="120" height="120">
+                    <img src="../typingdost_sleeping.webp" alt="Sleeping Mascot" class="focus-mascot-img" loading="eager" decoding="async" width="120" height="120">
                     <div class="focus-mascot-bubble">"Hey, where did you go? Don't leave me alone!"</div>
                     <span class="focus-title">OUT OF FOCUS</span>
                     <span class="focus-sub">Click here or press any key to resume</span>
@@ -1075,7 +1074,7 @@
 
         <!-- Game Mode Container -->
         <div id="game-mode-container" class="hidden">
-            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
+            <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Play Cyberpunk Word Defend & Typing Arcade Games</h3>
             <!-- Game Play Screen -->
             <div id="game-play-screen">
                 <div class="game-header-bar" style="justify-content: center;">
@@ -1126,7 +1125,7 @@
 
     <!-- ========== BUBBLE SHOOTER GAME CONTAINER ========== -->
     <div id="bubble-shooter-container" class="hidden">
-        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary,#00f0ff); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
+        <h3 class="section-heading" style="text-align:center; font-family:'Orbitron',sans-serif; color:var(--primary); font-size:1.2rem; margin:0.5rem 0; text-transform:uppercase; letter-spacing:0.05em;">Classic Bubble Shooter Typing Game Mode</h3>
         <div class="bs-header-bar">
             <button id="bs-back-btn" class="cyber-btn small-btn">⬅ Exit Game</button>
             <span class="active-game-title">🫧 Bubble Shooter</span>
@@ -1381,11 +1380,11 @@
                     <div class="result-mascot-section" id="result-mascot-section" style="margin: 1rem 0; padding: 0.75rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; width: 100%; box-sizing: border-box;">
                         <div class="result-mascot-layout" style="display: flex; align-items: center; gap: 1rem; justify-content: center;">
                             <div style="display: flex; align-items: center; justify-content: center;">
-                                <img id="result-mascot-img" src="../typingdost_determined.webp" alt="Mascot Performance" width="65" height="65" style="width: 65px; height: 65px; object-fit: contain;" loading="lazy">
+                                <img id="result-mascot-img" src="../typingdost_determined.webp" alt="Mascot Performance" width="65" height="65" style="width: 65px; height: 65px; object-fit: contain;" loading="eager" decoding="async">
                             </div>
-                            <div class="result-mascot-bubble" style="position: relative; background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);">
-                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: rgba(0, 240, 255, 0.05); border-left: 1px solid rgba(0, 240, 255, 0.2); border-bottom: 1px solid rgba(0, 240, 255, 0.2);"></span>
-                                <p id="result-mascot-text" style="margin: 0; font-family: 'JetBrains Mono', monospace;">Awesome stats, friend! Let's level up together! 🚀🔥</p>
+                            <div class="result-mascot-bubble" style="position: relative; background: color-mix(in srgb, var(--primary) 6%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-radius: 8px; padding: 0.5rem 1rem; max-width: 80%; color: var(--text); font-size: 0.9rem; line-height: 1.4; text-align: left; box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 8%, transparent);">
+                                <span style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: color-mix(in srgb, var(--primary) 6%, transparent); border-left: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);"></span>
+                                <p id="result-mascot-text" style="margin: 0; font-family: var(--font-mono);">Awesome stats, friend! Let's level up together! 🚀🔥</p>
                             </div>
                         </div>
                     </div>
@@ -1422,7 +1421,7 @@
         <div class="modal-content glass-card mascot-modal-card">
             <div class="mascot-layout">
                 <div class="mascot-avatar-container">
-                    <img id="mascot-popup-img" src="../typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" width="120" height="120" loading="lazy">
+                    <img id="mascot-popup-img" src="../typingdost_happy.webp" alt="TypingDost" class="mascot-popup-img" width="120" height="120" loading="eager" decoding="async">
                 </div>
                 <div class="mascot-content-container">
                     <div class="mascot-bubble">
@@ -1602,9 +1601,9 @@
         <table class="td-benchmark-table">
           <thead><tr><th>UP Police Cadre</th><th>English Speed</th><th>Hindi Speed</th><th>Duration &amp; Mandatory Floor</th></tr></thead>
           <tbody>
-            <tr><td>UP Police Computer Operator</td><td><strong>30 WPM</strong></td><td><strong>25 WPM</strong> (Mangal InScript)</td><td>15 Min each • <strong>Min 85% Accuracy Required</strong></td></tr>
-            <tr><td>SI (Confidential) &amp; ASI (Clerk)</td><td><strong>30 WPM</strong></td><td><strong>25 WPM</strong> (Mangal InScript)</td><td>15 Min • Both sections mandatory</td></tr>
-            <tr><td>ASI (Accounts / Clerk Accountant)</td><td>Optional by notice</td><td><strong>15 WPM</strong> (Mangal InScript)</td><td>15 Min • 85%+ Accuracy compulsory</td></tr>
+            <tr><td>UP Police Computer Operator</td><td><strong>30 WPM</strong></td><td><strong>25 WPM</strong> (Hindi Phonetic)</td><td>15 Min each • <strong>Min 85% Accuracy Required</strong></td></tr>
+            <tr><td>SI (Confidential) &amp; ASI (Clerk)</td><td><strong>30 WPM</strong></td><td><strong>25 WPM</strong> (Hindi Phonetic)</td><td>15 Min • Both sections mandatory</td></tr>
+            <tr><td>ASI (Accounts / Clerk Accountant)</td><td>Optional by notice</td><td><strong>15 WPM</strong> (Hindi Phonetic)</td><td>15 Min • 85%+ Accuracy compulsory</td></tr>
           </tbody>
         </table>
       </div>
@@ -1612,15 +1611,15 @@
       <ul>
         <li><strong>No Word Highlight or Error Redline Inside Center Labs:</strong> Train reading ahead calmly with strict discipline rather than leaning on bright error flashes. Try toggling <strong>Blind Mode</strong> or finishing a 15-minute run without Backspace to build real composure!</li>
         <li><strong>Mandatory 85% Accuracy Threshold:</strong> Even if you type 45 WPM English, dropping below 85% accuracy fails the test outright. Aim for <strong>96%+ accuracy at 35+ WPM</strong> in home practice.</li>
-        <li><strong>Both InScript &amp; Speed Conditioning:</strong> Switch smoothly to our <a href="../mangal-inscript-typing-test/">Mangal InScript 25 WPM Hindi Arena</a> to sharpen UP Police Hindi proficiency on the exact official layout.</li>
+        <li><strong>Smart Phonetic &amp; Speed Conditioning:</strong> Switch smoothly to our <a href="../hindi-typing-test/">Smart Phonetic Hindi Arena</a> to sharpen 25+ WPM Hindi rhythm.</li>
       </ul>
 
       <h2>Dual-Layout Strategy for UP Police Computer Operator &amp; ASI</h2>
-      <p>UPPRPB skill examinations demand strict <strong>85% minimum accuracy</strong> alongside 30 WPM English and 25 WPM Hindi (Mangal InScript or Kruti Dev) over 15 minutes. Many fast typists fail solely because they drop below 85% accuracy during tricky numeric dates or unfamiliar Hindi half-letters inside official passages.</p>
+      <p>UPPRPB skill examinations demand strict <strong>85% minimum accuracy</strong> alongside 30 WPM English and 25 WPM Hindi (Phonetic Hindi) over 15 minutes. Many fast typists fail solely because they drop below 85% accuracy during tricky numeric dates or unfamiliar Hindi half-letters inside official passages.</p>
       <div class="td-action-box">
         <h3>Safe UP Police Clearance Targets</h3>
         <ol>
-          <li>Maintain 93%+ home practice accuracy across full 15-minute sessions before testing on <a href="../kruti-dev-typing-test/">Kruti Dev 010</a> or <a href="../mangal-inscript-typing-test/">Mangal InScript</a>.</li>
+          <li>Maintain 93%+ home practice accuracy across full 15-minute sessions across bilingual English and <a href="../hindi-typing-test/">Smart Phonetic Hindi</a> passages.</li>
           <li>Enable the strict <strong>No Backspace</strong> toggle once per week to break excessive backspace dependency.</li>
           <li>Check physical wired keyboard ergonomics on our <a href="../gear/">Recommended Exam Keyboards</a> page.</li>
         </ol>
@@ -1629,8 +1628,8 @@
       <h2>Frequently Asked Questions — UP Police Typing Test</h2>
       <div class="td-faq-list">
         <details class="seo-faq-item"><summary>What typing speed and accuracy does UP Police Computer Operator require?</summary><p>Candidates must clear 30 WPM in English AND 25 WPM in Hindi over 15-minute tests while maintaining at least 85% accuracy.</p></details>
-        <details class="seo-faq-item"><summary>Which Hindi layout is used in UP Police ASI and Computer Operator typing?</summary><p>UPPRPB typically mandates Unicode Mangal InScript layout for Hindi typing tests (check your current recruitment brochure for any Kruti Dev update).</p></details>
-        <details class="seo-faq-item"><summary>What is the Hindi typing speed for UP Police ASI Accounts post?</summary><p>ASI (Accounts) specifies a minimum qualifying speed of 15 WPM in Hindi Unicode Mangal typing.</p></details>
+        <details class="seo-faq-item"><summary>Which Hindi layout is used in UP Police ASI and Computer Operator typing?</summary><p>TypingDost provides Smart Phonetic Hindi practice to build your 25 WPM Hindi fluency alongside 30 WPM English and 85%+ accuracy targets.</p></details>
+        <details class="seo-faq-item"><summary>What is the Hindi typing speed for UP Police ASI Accounts post?</summary><p>ASI (Accounts) specifies a minimum qualifying speed of 15 WPM in Hindi typing with 85%+ accuracy.</p></details>
         <details class="seo-faq-item"><summary>How can I ensure I stay comfortably above the 85% accuracy cutoff?</summary><p>Practice 15-minute sessions at 85% of your maximum pace—never chase burst speed—and monitor your live Error % counter in our exam telemetry bar.</p></details>
       </div>
         </article>
@@ -1747,14 +1746,14 @@
                 <div class="footer-col">
                     <div class="footer-col-title">Tools &amp; Company</div>
                     <ul>
-                        <li><a href="../certificate.html" title="Claim Free Typing Certificate" style="color: #00f0ff; font-weight: 600;">Free Certificate 📜</a></li>
+                        <li><a href="../certificate/" title="Claim Free Typing Certificate" style="color: var(--primary); font-weight: 600;">Free Certificate 📜</a></li>
                         <li><a href="../verify/" title="Verify TypingDost Certificate">Verify Certificate 🔍</a></li>
                         <li><a href="../support/" title="Support TypingDost">Support Developer</a></li>
                         <li><a href="../gear/" title="Recommended Typing Gears">Typing Gear Picks</a></li>
-                        <li><a href="../about.html" title="About TypingDost">About TypingDost</a></li>
-                        <li><a href="../contact.html" title="Contact Us — TypingDost">Contact Us</a></li>
-                        <li><a href="../privacy-policy.html" title="Privacy Policy — TypingDost">Privacy Policy</a></li>
-                        <li><a href="../terms.html" title="Terms of Service — TypingDost">Terms of Service</a></li>
+                        <li><a href="../about/" title="About TypingDost">About TypingDost</a></li>
+                        <li><a href="../contact/" title="Contact Us — TypingDost">Contact Us</a></li>
+                        <li><a href="../privacy-policy/" title="Privacy Policy — TypingDost">Privacy Policy</a></li>
+                        <li><a href="../terms/" title="Terms of Service — TypingDost">Terms of Service</a></li>
                         <li><a href="../sitemap.xml" title="TypingDost Sitemap">XML Sitemap</a></li>
                     </ul>
                 </div>
@@ -1811,10 +1810,10 @@
 
     <!-- Core Application & Multilingual Engine Scripts (Strict Load Order) -->
     <script>window.TYPINGDOST_PAGE_CONFIG = {"lang":"english","testMode":"time","maxTime":900,"lesson":"govtexam","examBadge":"UP Police Pattern — 15 Min • Min 85% Accuracy • 30 Eng / 25 Hin WPM"};</script>
-    <script defer src="../languageConfig.min.js?v=13.7"></script>
+    <script defer src="../languageConfig.min.js?v=13.8"></script>
     <script defer src="../indicTransliteration.min.js?v=6.2"></script>
-    <script defer src="../fontSystem.min.js?v=13.7"></script>
-    <script defer src="../script.min.js?v=13.7"></script>
+    <script defer src="../fontSystem.min.js?v=13.8"></script>
+    <script defer src="../script.min.js?v=14.0"></script>
 </body>
 
 </html>
