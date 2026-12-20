@@ -70,7 +70,7 @@
     init() {
       // Restore persisted Meme SFX preference if available (default OFF for first-time visitors)
       try {
-        const savedSFX = localStorage.getItem("typingDostMemeSFX");
+        const savedSFX = localStorage.getItem("typingDostMemeSFX_v2");
         if (savedSFX === "on") {
           this.memeAudioEnabled = true;
         } else if (savedSFX === "off") {
@@ -239,7 +239,7 @@
         toggleMemesBtn.addEventListener("click", (e) => {
           this.memeAudioEnabled = !this.memeAudioEnabled;
           try {
-            localStorage.setItem("typingDostMemeSFX", this.memeAudioEnabled ? "on" : "off");
+            localStorage.setItem("typingDostMemeSFX_v2", this.memeAudioEnabled ? "on" : "off");
           } catch (err) {}
           e.currentTarget.classList.toggle("active", this.memeAudioEnabled);
           e.currentTarget.textContent = this.memeAudioEnabled ? "🔊 Meme SFX: ON" : "🔇 Meme SFX: OFF";
