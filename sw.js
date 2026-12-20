@@ -1,4 +1,4 @@
-const CACHE_NAME = "typingdost-v67";
+const CACHE_NAME = "typingdost-v68";
 const ASSETS_TO_CACHE = [
   "/",
   "/style.min.css?v=14.0",

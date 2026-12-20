@@ -13439,7 +13439,7 @@ if (openContactBtn && closeContactBtn && contactModal) {
 
   const TD_ARCADE = {
     enabled: false,
-    memeAudioEnabled: true,
+    memeAudioEnabled: false,
     zenModeEnabled: true,
     maxLives: 3,
     lives: 3,
@@ -13486,10 +13486,12 @@ if (openContactBtn && closeContactBtn && contactModal) {
     },
 
     init() {
-      // Restore persisted Meme SFX preference if available
+      // Restore persisted Meme SFX preference if available (default OFF for first-time visitors)
       try {
         const savedSFX = localStorage.getItem("typingDostMemeSFX");
-        if (savedSFX === "off") {
+        if (savedSFX === "on") {
+          this.memeAudioEnabled = true;
+        } else if (savedSFX === "off") {
           this.memeAudioEnabled = false;
         }
       } catch (e) {}
