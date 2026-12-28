@@ -3447,7 +3447,7 @@ body.gray-mode,
 /* ---- CARET: Smooth Monkeytype sliding & customizable styles ---- */
 #caret {
     position: absolute;
-    width: 2.5px;
+    width: 2px;
     height: 1.2em;
     background: var(--primary);
     box-shadow: 0 0 4px var(--primary);
@@ -3461,8 +3461,9 @@ body.gray-mode,
         background-color 300ms ease,
         box-shadow 300ms ease;
     z-index: 10;
-    top: 0.15em;
+    top: 0;
     left: 0;
+    right: auto;
     pointer-events: none;
     will-change: transform;
 }
@@ -3519,7 +3520,7 @@ body.gray-mode,
 
 #caret.caret-style-underline {
     height: 3px;
-    top: 1.18em !important;
+    top: 0 !important;
     background: var(--primary);
     box-shadow: 0 0 6px var(--primary);
     border-radius: 2px;
@@ -3688,11 +3689,8 @@ body.gray-mode,
 
 /* ---- ACTIVE CHARACTER — Clean static high-contrast highlight ---- */
 .text-display span.active {
-    color: var(--text-active);
-    text-shadow:
-        0 0 8px rgba(255,255,255,0.9),
-        0 0 16px color-mix(in srgb, var(--primary) 70%, transparent),
-        0 0 30px color-mix(in srgb, var(--primary) 40%, transparent);
+    color: var(--td-active-ink, var(--text-active));
+    text-shadow: none;
     animation: none !important;
 }
 
@@ -12355,16 +12353,20 @@ body.td-premium-dark #ghost-caret {
 
 #caret {
   position: absolute;
-  width: 2.5px;
-  height: 1.25em;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  margin: 0 !important;
+  width: 2px;
+  height: 1.18em;
   background-color: var(--primary);
-  border-radius: 3px;
-  box-shadow: 0 0 10px var(--primary);
+  border-radius: 2px;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 55%, transparent);
   pointer-events: none;
   z-index: 20;
-  will-change: transform, width, height;
-  transition: transform 75ms cubic-bezier(0.16, 1, 0.3, 1), width 90ms ease, height 90ms ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  animation: tdCaretPulse 1.2s infinite ease-in-out;
+  will-change: transform;
+  transition: transform 70ms cubic-bezier(0.16, 1, 0.3, 1), width 80ms ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  animation: blinkCaret 1.05s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 #caret.caret-smooth-snappy {
@@ -12378,15 +12380,14 @@ body.td-premium-dark #ghost-caret {
 }
 
 #caret.caret-style-line {
-  width: 2.5px !important;
-  height: 1.25em !important;
-  background-color: var(--primary) !important;
-  box-shadow: 0 0 10px var(--primary) !important;
-  border-radius: 3px !important;
+  width: 2px !important;
+  border-radius: 2px !important;
+  /* NO !important on background-color/box-shadow so .streak-1..streak-max keep working! */
+  background-color: var(--primary);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 55%, transparent);
 }
 
 #caret.caret-style-block {
-  height: 1.25em !important;
   background: color-mix(in srgb, var(--primary) 28%, transparent) !important;
   border-bottom: 2.5px solid var(--primary) !important;
   border-radius: 3px !important;
@@ -12394,7 +12395,6 @@ body.td-premium-dark #ghost-caret {
 }
 
 #caret.caret-style-outline {
-  height: 1.25em !important;
   background: transparent !important;
   border: 1.5px solid var(--primary) !important;
   border-radius: 3px !important;
@@ -12403,7 +12403,7 @@ body.td-premium-dark #ghost-caret {
 
 #caret.caret-style-underline {
   height: 3.5px !important;
-  top: 1.18em !important;
+  top: 0 !important;
   background-color: var(--primary) !important;
   box-shadow: 0 0 8px var(--primary) !important;
   border-radius: 2px !important;
@@ -12465,7 +12465,10 @@ body.td-premium-dark #ghost-caret {
    ========================================================================== */
 #td-smooth-caret {
   position: absolute;
-  width: 2.5px;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: 2px;
   height: 1.4em;
   background-color: var(--primary);
   border-radius: 4px;
@@ -12473,7 +12476,7 @@ body.td-premium-dark #ghost-caret {
   pointer-events: none;
   z-index: 20;
   transition: transform 0.075s cubic-bezier(0.22, 1, 0.36, 1), height 0.1s ease;
-  animation: tdCaretPulse 1.2s infinite ease-in-out;
+  animation: blinkCaret 1.05s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 @keyframes tdCaretPulse {
@@ -16907,8 +16910,8 @@ html[data-theme="onedark"] #text-display,
 html[data-theme="dracula"] #text-display,
 html[data-theme="tokyonight"] #text-display,
 html[data-theme="retroslate"] #text-display {
-  border-left: 4px solid var(--primary) !important;
-  border-radius: 4px !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent) !important;
+  border-radius: 12px !important;
   letter-spacing: 0.01em;
 }
 html[data-theme="matrix"] .layout-switch-bar,
@@ -17634,3 +17637,579 @@ html[data-theme="metathreads"] .layout-switch-pill.active {
   }
 }
 /* === TD_THEME_MORPH_V16_END === */
+
+/* === TD_DESIGN_POLISH_V17_START === */
+
+/* 1. Unified Design Tokens & WCAG AA-Verified Contrast Palette */
+html[data-theme] {
+  --td-radius-sm: 8px;
+  --td-radius-md: 12px;
+  --td-radius-pill: 999px;
+  --td-primary-ink: var(--primary);
+  --td-primary-cta-bg: var(--primary);
+  --td-primary-cta-fg: #0b1120;
+  --td-warn-ink: color-mix(in srgb, var(--accent) 55%, #ffffff);
+  --td-warn-bg: color-mix(in srgb, var(--accent) 12%, transparent);
+  --td-info-ink: color-mix(in srgb, var(--primary) 82%, #ffffff);
+  --td-info-bg: color-mix(in srgb, var(--primary) 10%, transparent);
+  --td-badge-ink: color-mix(in srgb, var(--primary) 82%, #ffffff);
+  --td-badge-bg: color-mix(in srgb, var(--primary) 12%, transparent);
+  --td-label-ink: color-mix(in srgb, var(--td-ink, #e2e8f0) 78%, transparent);
+  --td-tray-bg: rgba(255, 255, 255, 0.04);
+  --td-tray-border: rgba(255, 255, 255, 0.09);
+  --td-surface-soft: rgba(255, 255, 255, 0.035);
+  --td-ghost-bg: rgba(255, 255, 255, 0.05);
+  --td-card-shadow: none;
+  --td-active-ink: var(--td-primary-ink);
+}
+
+/* Light / Daylight Themes — Complete Explicit Light Tokens (zero white-on-white!) */
+html[data-theme="light"] {
+  --td-primary-ink: #0369a1;
+  --td-primary-cta-bg: #0369a1;
+  --td-primary-cta-fg: #ffffff;
+  --td-warn-ink: #9f1239;
+  --td-warn-bg: rgba(159, 18, 57, 0.08);
+  --td-info-ink: #075985;
+  --td-info-bg: rgba(7, 89, 133, 0.08);
+  --td-badge-ink: #075985;
+  --td-badge-bg: rgba(7, 89, 133, 0.08);
+  --td-label-ink: #475569;
+  --td-tray-bg: rgba(15, 23, 42, 0.045);
+  --td-tray-border: rgba(15, 23, 42, 0.10);
+  --td-surface-soft: #ffffff;
+  --td-ghost-bg: rgba(15, 23, 42, 0.05);
+  --td-card-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --td-active-ink: #0369a1;
+}
+html[data-theme="solarizedlight"] {
+  --td-primary-ink: #1d6da5;
+  --td-primary-cta-bg: #1d6da5;
+  --td-primary-cta-fg: #ffffff;
+  --td-warn-ink: #9d174d;
+  --td-warn-bg: rgba(157, 23, 77, 0.08);
+  --td-info-ink: #165a8a;
+  --td-info-bg: rgba(22, 90, 138, 0.08);
+  --td-badge-ink: #165a8a;
+  --td-badge-bg: rgba(22, 90, 138, 0.08);
+  --td-label-ink: #40555c;
+  --td-tray-bg: rgba(7, 54, 66, 0.05);
+  --td-tray-border: rgba(7, 54, 66, 0.12);
+  --td-surface-soft: #fffdf8;
+  --td-ghost-bg: rgba(7, 54, 66, 0.06);
+  --td-card-shadow: 0 2px 10px rgba(7, 54, 66, 0.06);
+  --td-active-ink: #1d6da5;
+}
+html[data-theme="frozen"] {
+  --td-primary-ink: #0369a1;
+  --td-primary-cta-bg: #0369a1;
+  --td-primary-cta-fg: #ffffff;
+  --td-warn-ink: #0c4a6e;
+  --td-warn-bg: rgba(12, 74, 110, 0.08);
+  --td-info-ink: #075985;
+  --td-info-bg: rgba(7, 89, 133, 0.08);
+  --td-badge-ink: #075985;
+  --td-badge-bg: rgba(7, 89, 133, 0.08);
+  --td-label-ink: #335c6e;
+  --td-tray-bg: rgba(12, 74, 110, 0.05);
+  --td-tray-border: rgba(12, 74, 110, 0.12);
+  --td-surface-soft: #f0f9ff;
+  --td-ghost-bg: rgba(12, 74, 110, 0.06);
+  --td-card-shadow: 0 2px 10px rgba(12, 74, 110, 0.07);
+  --td-active-ink: #0369a1;
+}
+
+/* Key Dark Themes — Self-Tinted Matching Badge BGs (zero red-behind-green clash!) */
+html[data-theme="coffee"] {
+  --td-primary-ink: #e4bc96;
+  --td-primary-cta-bg: #d7aa82;
+  --td-primary-cta-fg: #18110b;
+  --td-warn-ink: #f0b98e;
+  --td-warn-bg: rgba(240, 185, 142, 0.12);
+  --td-info-ink: #e4bc96;
+  --td-info-bg: rgba(228, 188, 150, 0.10);
+  --td-badge-ink: #e4bc96;
+  --td-badge-bg: rgba(228, 188, 150, 0.12);
+  --td-label-ink: #b8a491;
+  --td-active-ink: #e4bc96;
+}
+html[data-theme="nord"] {
+  --td-primary-ink: #88c0d0;
+  --td-primary-cta-bg: #88c0d0;
+  --td-primary-cta-fg: #1e2430;
+  --td-warn-ink: #f5b5bc;
+  --td-warn-bg: rgba(245, 181, 188, 0.12);
+  --td-info-ink: #a3d2df;
+  --td-info-bg: rgba(163, 210, 223, 0.10);
+  --td-badge-ink: #a3d2df;
+  --td-badge-bg: rgba(163, 210, 223, 0.12);
+  --td-label-ink: #c0c8d6;
+  --td-active-ink: #88c0d0;
+}
+html[data-theme="cyberpunk"] {
+  --td-primary-ink: #00f0ff;
+  --td-primary-cta-bg: #00f0ff;
+  --td-primary-cta-fg: #050b14;
+  --td-warn-ink: #ff7aa2;
+  --td-warn-bg: rgba(255, 122, 162, 0.12);
+  --td-info-ink: #67f5ff;
+  --td-info-bg: rgba(0, 240, 255, 0.10);
+  --td-badge-ink: #67f5ff;
+  --td-badge-bg: rgba(0, 240, 255, 0.12);
+  --td-label-ink: #9fb0c8;
+  --td-active-ink: #00f0ff;
+}
+html[data-theme="matrix"] {
+  --td-primary-ink: #22ff55;
+  --td-primary-cta-bg: #16c940;
+  --td-primary-cta-fg: #031407;
+  --td-warn-ink: #86efac;
+  --td-warn-bg: rgba(134, 239, 172, 0.12);
+  --td-info-ink: #86efac;
+  --td-info-bg: rgba(34, 255, 85, 0.10);
+  --td-badge-ink: #86efac;
+  --td-badge-bg: rgba(34, 255, 85, 0.12);
+  --td-label-ink: #7fbf8d;
+  --td-active-ink: #22ff55;
+}
+html[data-theme="india"] {
+  --td-primary-ink: #ffa94d;
+  --td-primary-cta-bg: #ff9933;
+  --td-primary-cta-fg: #0b120d;
+  --td-warn-ink: #6ee7b7;
+  --td-warn-bg: rgba(110, 231, 183, 0.12);
+  --td-info-ink: #ffd199;
+  --td-info-bg: rgba(255, 153, 51, 0.10);
+  --td-badge-ink: #ffd199;
+  --td-badge-bg: rgba(255, 153, 51, 0.12);
+  --td-label-ink: #b4c9b9;
+  --td-active-ink: #ffa94d;
+}
+
+/* 2. #text-display — Padding-Box Safe Height (Zero Line-3 Clipping!) & Clean Caret Gap */
+html[data-theme] #text-display,
+html[data-theme] .text-display {
+  --td-lh: 1.85;
+  --td-pad-y: 0.75rem;
+  --td-pad-x: clamp(1rem, 2.2vw, 1.5rem);
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: var(--td-pad-y) var(--td-pad-x) !important;
+  line-height: var(--td-lh) !important;
+  height: calc(var(--td-lh) * 1em * 3 + var(--td-pad-y) * 2 + 4px) !important;
+  letter-spacing: 0.04em !important;
+  border-radius: var(--td-radius-md) !important;
+}
+html[data-theme] #text-display.td-indic-text,
+html[data-theme][data-lang]:not([data-lang="english"]) #text-display {
+  --td-lh: 2.15;
+  letter-spacing: 0 !important;
+}
+html[data-theme][data-lang="urdu"] #text-display {
+  --td-lh: 2.25;
+  letter-spacing: 0 !important;
+}
+html[data-theme] #text-display.style-medium { --td-lh: 1.75; }
+html[data-theme] #text-display.style-large { --td-lh: 1.65; }
+html[data-theme] #text-display.style-meganitro { --td-lh: 1.5; }
+html[data-theme] .text-display span.active {
+  color: var(--td-active-ink) !important;
+  text-shadow: none !important;
+}
+
+/* 3. De-Box Nested 3-Layer "Box Soup" (51 -> ~14 calm surfaces) — High Specificity! */
+html[data-theme] section.lesson-selector {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 0.55rem !important;
+}
+html[data-theme] .lesson-tabs {
+  background: var(--td-tray-bg) !important;
+  border: 1px solid var(--td-tray-border) !important;
+  border-radius: var(--td-radius-md) !important;
+  padding: 0.3rem !important;
+  gap: 0.25rem !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn,
+html[data-theme] .lesson-tabs .practice-trigger {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--td-radius-sm) !important;
+  color: var(--td-ink-soft) !important;
+  font-family: var(--td-ui-font, 'Space Grotesk', sans-serif) !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn:hover,
+html[data-theme] .lesson-tabs .practice-trigger:hover {
+  background: var(--td-ghost-bg) !important;
+  color: var(--td-primary-ink) !important;
+  border-color: transparent !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn.active,
+html[data-theme] .lesson-tabs .practice-trigger.active-sub {
+  background: var(--td-primary-cta-bg) !important;
+  color: var(--td-primary-cta-fg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn.warning-glow {
+  color: var(--td-warn-ink) !important;
+  background: var(--td-warn-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn.warning-glow:hover {
+  border-color: color-mix(in srgb, var(--td-warn-ink) 35%, transparent) !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn.info-glow {
+  color: var(--td-info-ink) !important;
+  background: var(--td-info-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme] .lesson-tabs .lesson-btn.info-glow:hover {
+  border-color: color-mix(in srgb, var(--td-info-ink) 35%, transparent) !important;
+}
+
+/* Stat Boxes — Remove 2005 bevels & L-bracket pseudos */
+html[data-theme] .stats-board {
+  gap: 0.6rem !important;
+  margin-bottom: 0.55rem !important;
+}
+html[data-theme] .stats-board .stat-box,
+html[data-theme] .stat-box {
+  background: var(--td-surface-soft) !important;
+  border: none !important;
+  border-top: none !important;
+  box-shadow: var(--td-card-shadow) !important;
+  border-radius: var(--td-radius-md) !important;
+}
+html[data-theme] .stat-box::before,
+html[data-theme] .stat-box::after {
+  display: none !important;
+}
+html[data-theme] .stat-box .stat-label {
+  color: var(--td-label-ink) !important;
+  opacity: 1 !important;
+  font-family: var(--td-ui-font, 'Space Grotesk', sans-serif) !important;
+}
+html[data-theme] .stat-box .stat-value {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Frameless typing wrapper so #text-display is the single crisp focus canvas */
+html[data-theme] #typing-section-wrapper,
+html[data-theme] .typing-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html[data-theme] #typing-section-wrapper:focus-within,
+html[data-theme] .typing-section:focus-within {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Inline Mascot Status Strip — zero box inside box */
+html[data-theme] .live-mascot-panel,
+html[data-theme] #live-mascot-panel,
+html[data-theme] .live-mascot-bubble {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  box-shadow: none !important;
+}
+html[data-theme] .live-mascot-panel { padding: 0.2rem 0 !important; }
+
+/* Ghost Textbox Toolbar Buttons */
+html[data-theme] .textbox-controls-container button {
+  background: var(--td-ghost-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--td-radius-sm) !important;
+  color: var(--td-ink-soft) !important;
+}
+html[data-theme] .textbox-controls-container button:hover {
+  border-color: var(--td-tray-border) !important;
+  color: var(--td-primary-ink) !important;
+}
+
+/* Arcade HUD & Streak Badge */
+html[data-theme] .td-arcade-hud {
+  background: var(--td-tray-bg) !important;
+  border: 1px solid var(--td-tray-border) !important;
+  border-radius: var(--td-radius-md) !important;
+  box-shadow: none !important;
+  padding: 0.42rem 0.85rem !important;
+  margin-bottom: 0.55rem !important;
+  font-family: var(--td-ui-font, 'Space Grotesk', sans-serif) !important;
+}
+html[data-theme] .td-combo-badge:not(.on-fire) {
+  color: var(--td-badge-ink) !important;
+  background: var(--td-badge-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--td-badge-ink) 26%, transparent) !important;
+  border-radius: var(--td-radius-pill) !important;
+}
+html[data-theme] .td-arcade-btn {
+  border-color: transparent !important;
+  border-radius: var(--td-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+/* Header Calm Chrome & Unified Theme-Matched SUPPORT CTA (homepage + subpages!) */
+html[data-theme] header.main-header .header-controls .header-btn:not(.open):not(.active),
+html[data-theme] header.main-header .header-controls .sound-trigger:not(.open),
+html[data-theme] header.main-header .header-controls .theme-trigger:not(.open),
+html[data-theme] header.main-header .header-controls #lang-trigger:not(.open),
+html[data-theme] header.main-header .header-controls .header-about-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--td-radius-sm) !important;
+}
+html[data-theme] header.main-header .header-controls .header-btn:hover,
+html[data-theme] header.main-header .header-controls .sound-trigger:hover,
+html[data-theme] header.main-header .header-controls .theme-trigger:hover,
+html[data-theme] header.main-header .header-controls #lang-trigger:hover,
+html[data-theme] header.main-header .header-controls .header-about-btn:hover {
+  background: var(--td-ghost-bg) !important;
+  border-color: var(--td-tray-border) !important;
+  color: var(--td-primary-ink) !important;
+  box-shadow: none !important;
+}
+html[data-theme] header.main-header #header-donate-btn,
+html[data-theme] header.main-header .header-donate-btn,
+html[data-theme] header.main-header .header-cta-btn {
+  background: var(--td-primary-cta-bg) !important;
+  color: var(--td-primary-cta-fg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--td-radius-sm) !important;
+  font-family: var(--td-ui-font, 'Space Grotesk', sans-serif) !important;
+}
+
+/* Balanced Orphan-Free H1 & Compact Subtitle */
+h1#seo-main-heading,
+.seo-main-heading {
+  text-wrap: balance !important;
+  max-width: 28ch !important;
+  margin-inline: auto !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 0.4rem !important;
+}
+.seo-hero-desc {
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  max-width: 68ch !important;
+  margin: 0 auto 0.6rem !important;
+  font-family: var(--td-ui-font, 'Space Grotesk', sans-serif) !important;
+}
+
+/* Theme-Synced Calm Scrollbar Thumb (kills bright red/pink bleed on matrix/light/cyberpunk) */
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--td-primary-ink) 36%, transparent) !important;
+  border-radius: var(--td-radius-pill) !important;
+  border: 2px solid var(--bg-color) !important;
+  box-shadow: none !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--td-primary-ink) 62%, transparent) !important;
+  box-shadow: none !important;
+}
+
+/* 4. Desktop 1280px Subpage Header Fit (Overrides coffee 1160px clamp & prevents SUPPORT clip!) */
+@media (max-width: 1400px) and (min-width: 1121px) {
+  html[data-theme] header.main-header {
+    width: min(98%, 1380px) !important;
+    max-width: 1380px !important;
+    padding: 0.42rem 0.65rem !important;
+    padding-inline: 0.65rem !important;
+    gap: 0.3rem !important;
+    flex-wrap: nowrap !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html[data-theme] header.main-header .logo-text-typing,
+  html[data-theme] header.main-header .logo-text-dost {
+    font-size: 1.04rem !important;
+  }
+  html[data-theme] header.main-header .brand-logo-img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  html[data-theme] header.main-header .header-quick-nav {
+    position: static !important;
+    transform: none !important;
+    margin-left: 0.12rem !important;
+    gap: 0.06rem !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  html[data-theme] header.main-header .quick-nav-link {
+    padding: 0.22rem 0.32rem !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+  html[data-theme] header.main-header .header-controls {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    margin-left: auto !important;
+    gap: 0.2rem !important;
+  }
+  html[data-theme] header.main-header .header-separator { display: none !important; }
+  html[data-theme] header.main-header .header-btn,
+  html[data-theme] header.main-header .header-cta-btn,
+  html[data-theme] header.main-header .header-donate-btn,
+  html[data-theme] header.main-header .header-nav-btn,
+  html[data-theme] header.main-header .sound-trigger,
+  html[data-theme] header.main-header .theme-trigger,
+  html[data-theme] header.main-header #lang-trigger {
+    padding: 0 0.36rem !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    font-size: 0.66rem !important;
+    gap: 0.2rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* 5. Mascot Greeting Widget — Zero Overlap on Laptops (1280x820), Hindi, Urdu & Mobile */
+html body #mascot-greeting-widget {
+  bottom: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  max-width: 295px !important;
+  width: auto !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+html body #mascot-greeting-widget .mascot-greeting-avatar {
+  width: 34px !important;
+  height: 34px !important;
+}
+html body #mascot-greeting-widget .mascot-greeting-bubble {
+  padding: 0.46rem 1.75rem 0.46rem 0.7rem !important;
+  border-radius: var(--td-radius-md) !important;
+  border: 1px solid var(--td-tray-border) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
+}
+html body #mascot-greeting-widget .mascot-greeting-title {
+  font-size: 0.72rem !important;
+  line-height: 1.2 !important;
+  margin-bottom: 0.08rem !important;
+}
+html body #mascot-greeting-widget .mascot-greeting-text {
+  font-size: 0.72rem !important;
+  line-height: 1.3 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+@media (max-width: 900px), (max-height: 860px) {
+  html body #mascot-greeting-widget {
+    display: none !important;
+  }
+}
+
+/* 6. Mobile Ergonomics & Safe Unclipped Dropdowns (Kills backdrop-filter containing-block trap!) */
+@media (max-width: 768px) {
+  html[data-theme] .lesson-selector,
+  html[data-theme] .lesson-tabs {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 640px) {
+  html[data-theme] header.main-header {
+    padding: 0.4rem 0.6rem !important;
+    gap: 0.28rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  html[data-theme] header.main-header .header-controls {
+    gap: 0.2rem !important;
+  }
+  html[data-theme] header.main-header .header-btn,
+  html[data-theme] header.main-header .header-cta-btn,
+  html[data-theme] header.main-header .header-donate-btn {
+    height: 27px !important;
+    min-height: 27px !important;
+    padding: 0 0.4rem !important;
+    font-size: 0.64rem !important;
+  }
+  h1#seo-main-heading,
+  .seo-main-heading {
+    font-size: 1.05rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.28rem !important;
+  }
+  .seo-hero-desc {
+    display: none !important;
+  }
+  /* Compact 2-row flex-wrap tabs — ZERO clipping of position:fixed modal dropdowns! */
+  html[data-theme] .lesson-tabs {
+    padding: 0.22rem !important;
+    gap: 0.2rem !important;
+    justify-content: center !important;
+  }
+  html[data-theme] .lesson-tabs .lesson-btn,
+  html[data-theme] .lesson-tabs .practice-trigger {
+    min-height: 30px !important;
+    padding: 0.22rem 0.48rem !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+  html[data-theme] .stats-board {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 0.3rem !important;
+    margin-bottom: 0.38rem !important;
+  }
+  html[data-theme] .stat-box {
+    padding: 0.32rem 0.2rem !important;
+    min-width: 0 !important;
+  }
+  html[data-theme] .stat-value { font-size: 1.15rem !important; }
+  html[data-theme] .stat-label { font-size: 0.54rem !important; letter-spacing: 0.05em !important; }
+  html[data-theme] .td-arcade-hud {
+    padding: 0.32rem 0.52rem !important;
+    gap: 0.35rem !important;
+    margin-bottom: 0.38rem !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+  html[data-theme] .td-avatar-frame { width: 28px !important; height: 28px !important; }
+  html[data-theme] .td-rank-title { display: none !important; }
+  html[data-theme] #text-display,
+  html[data-theme] .text-display {
+    --td-pad-y: 0.55rem;
+    --td-pad-x: 0.85rem;
+    font-size: 1.15rem !important;
+  }
+  /* Prevent 640px tables below fold from overflowing 375px viewport */
+  #seo-about-section table,
+  .landing-guide-section table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* === TD_DESIGN_POLISH_V17_END === */

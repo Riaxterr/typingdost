@@ -1914,12 +1914,11 @@ let gameCanvasRect = null;
 let centerMainframeRect = null;
 let cachedPlayerCar = null;
 
-// Performance helper to retrieve character coordinates lazily on demand
+// Performance helper to retrieve character coordinates lazily on demand (padding-box origin)
 function getSpanCoords(idx) {
     if (!textDisplay || !activeSpansList || idx < 0 || idx >= activeSpansList.length) {
         return null;
     }
-    // Check if we need to initialize activeSpansCoords length or if it's empty
     if (activeSpansCoords.length === 0) {
         activeSpansCoords = new Array(activeSpansList.length);
     }
@@ -1928,15 +1927,43 @@ function getSpanCoords(idx) {
         if (!span) return null;
         const rect = span.getBoundingClientRect();
         const displayRect = textDisplay.getBoundingClientRect();
+        // Padding-box scroll-content origin (matches position:absolute children inside #text-display)
+        const originX = displayRect.left + textDisplay.clientLeft - textDisplay.scrollLeft;
+        const originY = displayRect.top + textDisplay.clientTop - textDisplay.scrollTop;
         activeSpansCoords[idx] = {
-            left: rect.left - displayRect.left,
-            right: rect.right - displayRect.left,
-            top: rect.top - displayRect.top + textDisplay.scrollTop,
+            left: rect.left - originX,
+            right: rect.right - originX,
+            top: rect.top - originY,
             width: rect.width,
             height: rect.height
         };
     }
     return activeSpansCoords[idx];
+}
+
+// Safely invalidate cached span coordinates, line height & snap caret after layout/theme/font shifts
+let _tdCaretSyncRaf = 0;
+function invalidateCaretCoords(reposition = false) {
+    activeSpansCoords = [];
+    if (typeof cachedLineHeight !== 'undefined') cachedLineHeight = null;
+    try { if (typeof cachedSparkColor !== 'undefined') cachedSparkColor = null; } catch (e) {}
+    if (reposition) {
+        if (_tdCaretSyncRaf) cancelAnimationFrame(_tdCaretSyncRaf);
+        _tdCaretSyncRaf = requestAnimationFrame(() => {
+            _tdCaretSyncRaf = requestAnimationFrame(() => {
+                _tdCaretSyncRaf = 0;
+                if (document.hidden || !activeSpansList || activeSpansList.length === 0) return;
+                activeSpansCoords = [];
+                if (typeof cachedLineHeight !== 'undefined') cachedLineHeight = null;
+                if (typeof caret !== 'undefined' && caret) caret.classList.add('no-transition');
+                if (typeof updateCaretPosition === 'function') updateCaretPosition();
+                if (typeof caret !== 'undefined' && caret) {
+                    void caret.offsetHeight;
+                    caret.classList.remove('no-transition');
+                }
+            });
+        });
+    }
 }
 
 // Deprecated fallback helper
@@ -1946,7 +1973,7 @@ function cacheActiveSpansCoords() {
 
 // Invalidate cache on resize so positions are recalculated accurately
 window.addEventListener('resize', () => {
-    activeSpansCoords = [];
+    invalidateCaretCoords(true);
     gameCanvasRect = null;
     centerMainframeRect = null;
     cachedPlayerCar = null;
@@ -3041,6 +3068,7 @@ function updateCaretPosition() {
     let spanRight = cachedSpan.right;
     let spanTop = cachedSpan.top;
     let spanWidth = cachedSpan.width;
+    let spanHeight = cachedSpan.height || 0;
 
     // Per-alphabet exact caret placement inside unbroken Urdu/Arabic words & multi-codepoint Indic akshars
     const activeDomSpan = chars[activeSpanIdx];
@@ -3055,32 +3083,50 @@ function updateCaretPosition() {
                 const rRect = rng.getBoundingClientRect();
                 const tdRect = textDisplay.getBoundingClientRect();
                 if (rRect && rRect.width > 0) {
-                    spanLeft = rRect.left - tdRect.left + textDisplay.scrollLeft;
-                    spanRight = rRect.right - tdRect.left + textDisplay.scrollLeft;
-                    spanTop = rRect.top - tdRect.top + textDisplay.scrollTop;
+                    const originX = tdRect.left + textDisplay.clientLeft - textDisplay.scrollLeft;
+                    const originY = tdRect.top + textDisplay.clientTop - textDisplay.scrollTop;
+                    spanLeft = rRect.left - originX;
+                    spanRight = rRect.right - originX;
+                    spanTop = rRect.top - originY;
                     spanWidth = rRect.width;
+                    spanHeight = rRect.height || spanHeight;
                 }
             } catch (e) {}
         }
     }
 
-    const x = isRTL 
-        ? (isAtEnd ? spanLeft : spanRight)
-        : (isAtEnd ? spanRight : spanLeft);
-    const y = spanTop;
-
     const fxConfig = (typeof getTypingFxSettings === 'function') ? getTypingFxSettings() : null;
-    const isBoxStyle = fxConfig && (fxConfig.caretStyle === 'block' || fxConfig.caretStyle === 'outline' || fxConfig.caretStyle === 'underline');
+    const caretStyle = fxConfig ? fxConfig.caretStyle : 'line';
+    const isBoxStyle = (caretStyle === 'block' || caretStyle === 'outline' || caretStyle === 'underline');
 
-    let caretPosX = x;
+    // Line caret width = 2px (matches CSS). Always flush OUTSIDE active glyph edge:
+    //   LTR: [spanLeft - 2.5px, spanLeft - 0.5px]
+    //   RTL: [spanRight + 0.5px, spanRight + 2.5px]
+    const caretGap = 0.5;
+    const caretW = 2;
+    let caretPosX;
     if (isBoxStyle && !isAtEnd) {
         const charW = Math.max(10, spanWidth || 14);
         caret.style.width = `${charW}px`;
         caretPosX = isRTL ? (spanRight - charW) : spanLeft;
     } else {
-        if (!isBoxStyle) {
-            caret.style.width = '';
-        }
+        caret.style.width = ''; // Always clear box width at isAtEnd or line style
+        caretPosX = isRTL
+            ? (isAtEnd ? (spanLeft - caretW - caretGap) : (spanRight + caretGap))
+            : (isAtEnd ? (spanRight + caretGap) : (spanLeft - caretW - caretGap));
+    }
+
+    // Dynamic vertical alignment inside span box (zero hardcoded top: 0.15em)
+    let y = spanTop;
+    if (caretStyle === 'underline') {
+        caret.style.height = '';
+        y = spanTop + Math.max(0, spanHeight - 2);
+    } else if (spanHeight > 0) {
+        const caretH = Math.max(18, Math.round(spanHeight * 0.92));
+        caret.style.height = `${caretH}px`;
+        y = spanTop + (spanHeight - caretH) / 2;
+    } else {
+        caret.style.height = '';
     }
 
     // Detect line wrap / jump (y coordinate changed significantly)
@@ -3119,7 +3165,8 @@ function updateCaretPosition() {
         cachedLineHeight = parseFloat(getComputedStyle(textDisplay).lineHeight) || (textDisplay.clientHeight / 3);
     }
     const lineH = cachedLineHeight;
-    const rawY  = cachedSpan.top - textDisplay.scrollTop; // visible Y relative to container top (without scroll)
+    const tdPadTop = parseFloat(getComputedStyle(textDisplay).paddingTop) || 0;
+    const rawY = cachedSpan.top - textDisplay.scrollTop - tdPadTop; // visible Y relative to inner content top
     if (rawY > lineH * 1.2) {
         const scrollTarget = textDisplay.scrollTop + rawY - lineH * 0.15;
         const startScroll  = textDisplay.scrollTop;
@@ -6044,6 +6091,9 @@ if (themeMenu) {
         syncThemeMetaColor();
         if (typeof updateTrailColor === 'function') {
             updateTrailColor();
+        }
+        if (typeof invalidateCaretCoords === 'function') {
+            invalidateCaretCoords(true);
         }
         
         themeMenu.querySelectorAll('.theme-item').forEach(b => b.classList.remove('active'));
@@ -12957,6 +13007,7 @@ if (cursorCanvas && cursorCtx) {
 
         // 1. Initial Visit Welcome Popup Trigger
         setTimeout(() => {
+            if (window.innerWidth <= 900 || window.innerHeight <= 860) return;
             if (document.body.classList.contains('focused-typing') || (typeof isTyping !== 'undefined' && isTyping)) return;
             const hasVisited = localStorage.getItem('typingdost_visited');
             if (!hasVisited) {
@@ -13756,8 +13807,8 @@ function createSparks(spanOrIdx) {
         if (!span) return;
         const rect = span.getBoundingClientRect();
         const displayRect = textDisplay.getBoundingClientRect();
-        x = rect.left - displayRect.left + rect.width / 2;
-        y = rect.top - displayRect.top + rect.height / 2 + textDisplay.scrollTop;
+        x = rect.left - (displayRect.left + textDisplay.clientLeft - textDisplay.scrollLeft) + rect.width / 2;
+        y = rect.top - (displayRect.top + textDisplay.clientTop - textDisplay.scrollTop) + rect.height / 2;
     }
     
     const primaryColor = getCachedSparkColor();
@@ -13804,6 +13855,46 @@ if (document.fonts && document.fonts.ready) {
         }
     });
 }
+
+(function initCaretCoordObservers() {
+    if (typeof invalidateCaretCoords !== 'function') return;
+    try {
+        const themeObs = new MutationObserver(() => invalidateCaretCoords(true));
+        themeObs.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme', 'class']
+        });
+    } catch (e) {}
+
+    if (typeof textDisplay !== 'undefined' && textDisplay) {
+        try {
+            let lastStyleCls = '';
+            const getStyleCls = () => ['style-normal','style-medium','style-large','style-meganitro']
+                .filter(c => textDisplay.classList.contains(c)).join(',');
+            lastStyleCls = getStyleCls();
+            const tdObs = new MutationObserver((mutations) => {
+                const needsSync = mutations.some(m => {
+                    if (m.attributeName !== 'class') return true;
+                    const next = getStyleCls();
+                    if (next !== lastStyleCls) { lastStyleCls = next; return true; }
+                    return false; // ignore stop-error-flash & transient classes
+                });
+                if (needsSync) invalidateCaretCoords(true);
+            });
+            tdObs.observe(textDisplay, {
+                attributes: true,
+                attributeFilter: ['class', 'style', 'dir']
+            });
+        } catch (e) {}
+
+        if (typeof ResizeObserver === 'function') {
+            try {
+                const tdResizeObs = new ResizeObserver(() => invalidateCaretCoords(true));
+                tdResizeObs.observe(textDisplay);
+            } catch (e) {}
+        }
+    }
+})();
 
 // --- Policy & Contact Modals Logic ---
 const openPolicyBtn = document.getElementById('open-policy-btn');
@@ -14214,9 +14305,11 @@ if (openContactBtn && closeContactBtn && contactModal) {
         if (activeChar) {
           const boxRect = wordsBox.getBoundingClientRect();
           const charRect = activeChar.getBoundingClientRect();
+          const originX = boxRect.left + wordsBox.clientLeft - wordsBox.scrollLeft;
+          const originY = boxRect.top + wordsBox.clientTop - wordsBox.scrollTop;
           const isRTL = (getComputedStyle(wordsBox).direction === 'rtl');
-          const x = isRTL ? (charRect.right - boxRect.left) : (charRect.left - boxRect.left);
-          const y = (charRect.top - boxRect.top) + wordsBox.scrollTop;
+          const x = isRTL ? (charRect.right - originX + 0.5) : (charRect.left - originX - 2.5);
+          const y = charRect.top - originY;
           caret.style.transform = `translate3d(${x}px, ${y}px, 0)`;
           caret.style.height = `${Math.max(18, charRect.height * 0.85)}px`;
           caret.style.display = "block";
