@@ -60,21 +60,18 @@ https://www.typingdost.com/* https://typingdost.com/:splat 301!
 /support.html /support/ 301!
 /gear.html /gear/ 301!
 
-# 301 Permanent Redirects: Legacy Hindi Sub-Routes -> Smart Phonetic Hindi Typing Test
-/kruti-dev-typing-test.html /hindi-typing-test/ 301!
-/kruti-dev-typing-test/* /hindi-typing-test/ 301!
-/mangal-inscript-typing-test.html /hindi-typing-test/ 301!
-/mangal-inscript-typing-test/* /hindi-typing-test/ 301!
-/mangal-remington-gail-typing-test.html /hindi-typing-test/ 301!
-/mangal-remington-gail-typing-test/* /hindi-typing-test/ 301!
+# 301 Permanent Redirects: Legacy Hindi .html Routes -> Dedicated Live Indic Arenas
+/kruti-dev-typing-test.html /kruti-dev-typing-test/ 301!
+/mangal-inscript-typing-test.html /mangal-inscript-typing-test/ 301!
+/mangal-remington-gail-typing-test.html /mangal-remington-gail-typing-test/ 301!
 
 # 301 Permanent Redirects: Legacy Blog Articles -> New Clean SEO Guides & Tools
 /blog/court-clerk-typing-test-guide.html /blog/rrb-ntpc-high-court-typing-test-strategy/ 301!
-/blog/cpct-typing-test-guide.html /blog/hindi-typing-kaise-sikhe-phonetic-qwerty/ 301!
+/blog/cpct-typing-test-guide.html /cpct-typing-test/ 301!
 /blog/free-typing-certificate-download.html /certificate/ 301!
 /blog/hindi-typing-kaise-sikhe.html /blog/hindi-typing-kaise-sikhe-phonetic-qwerty/ 301!
-/blog/kruti-dev-typing-test.html /hindi-typing-test/ 301!
-/blog/mangal-font-typing-test.html /hindi-typing-test/ 301!
+/blog/kruti-dev-typing-test.html /kruti-dev-typing-test/ 301!
+/blog/mangal-font-typing-test.html /mangal-remington-gail-typing-test/ 301!
 /blog/rrb-ntpc-typing-test-guide.html /blog/rrb-ntpc-high-court-typing-test-strategy/ 301!
 /blog/ssc-cgl-typing-test-guide.html /blog/ssc-chsl-cgl-typing-test-rules-error-formula/ 301!
 /blog/ssc-chsl-typing-test-guide.html /blog/ssc-chsl-cgl-typing-test-rules-error-formula/ 301!

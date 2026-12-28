@@ -30,7 +30,7 @@ function tdGetActiveLayoutSafe(langOverride) {
     const stored = (typeof localStorage !== 'undefined') ? localStorage.getItem('typingDostLayout_' + lang) : null;
     const defaultLay = (lang === 'urdu' ? 'urdu-phonetic' : lang === 'arabic' ? 'arabic-101' : lang === 'tamil' ? 'tamil-99' : lang === 'japanese' ? 'romaji' : 'phonetic');
     const chosen = manualChoice || (cfg && cfg.lang && String(cfg.lang).toLowerCase() === lang && cfg.layout) || stored || defaultLay;
-    const allowed = (typeof SUPPORTED_LANGUAGES !== 'undefined' && SUPPORTED_LANGUAGES[lang] && Array.isArray(SUPPORTED_LANGUAGES[lang].layouts)) ? SUPPORTED_LANGUAGES[lang].layouts : ['phonetic', 'urdu-phonetic', 'urdu-standard', 'arabic-101', 'tamil-99', 'romaji', 'jis-kana', 'direct'];
+    const allowed = (typeof SUPPORTED_LANGUAGES !== 'undefined' && SUPPORTED_LANGUAGES[lang] && Array.isArray(SUPPORTED_LANGUAGES[lang].layouts)) ? SUPPORTED_LANGUAGES[lang].layouts : ['phonetic', 'inscript', 'remington-gail', 'krutidev', 'urdu-phonetic', 'urdu-standard', 'arabic-101', 'tamil-99', 'romaji', 'jis-kana', 'direct'];
     return allowed.includes(chosen) ? chosen : defaultLay;
 }
 if (typeof window !== 'undefined') {
@@ -80,7 +80,7 @@ if (typeof window !== 'undefined') {
             }
         }
         if (cfg && cfg.layout && detected) {
-            const safeCfgLay = (cfg.layout === 'phonetic' || cfg.layout === 'tamil-99' || cfg.layout === 'urdu-phonetic' || cfg.layout === 'arabic-101' || cfg.layout === 'romaji' || cfg.layout === 'jis-kana') ? cfg.layout : 'phonetic';
+            const safeCfgLay = (['phonetic', 'inscript', 'remington-gail', 'krutidev', 'tamil-99', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana'].includes(cfg.layout)) ? cfg.layout : 'phonetic';
             try { localStorage.setItem('typingDostLayout_' + detected, safeCfgLay); } catch(e){}
         }
         window.__TD_NATIVE_INDIC_SCRIPT__ = Boolean(
@@ -226,6 +226,56 @@ const lessons = {
         "KEY: D7F3-9K2A-88B1-L5P0-449X | Active: True | License: Corporate",
         "LOG: 2026-05-25T04:24:28Z | level=INFO | msg='Auth token generated successfully'",
         "PART# 938-201-B | Weight: 0.45kg | Materials: [Aluminum, Silicon] | Batch: 402"
+    ],
+    python: [
+        "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid",
+        "squares = {x: x ** 2 for x in range(1, 11) if x % 2 == 0}",
+        "import json\nwith open('scores.json', 'r', encoding='utf-8') as f:\n    data = json.load(f)",
+        "class TypingSession:\n    def __init__(self, wpm: float, accuracy: float = 98.5):\n        self.wpm = wpm\n        self.accuracy = accuracy",
+        "async def fetch_records(pool, limit=50):\n    return await pool.fetch('SELECT id, wpm FROM scores LIMIT $1', limit)"
+    ],
+    javascript: [
+        "const debounce = (fn, wait = 200) => { let id; return (...args) => { clearTimeout(id); id = setTimeout(() => fn(...args), wait); }; };",
+        "export async function loadProfile(userId) { const res = await fetch(`/api/users/${userId}`); if (!res.ok) throw new Error(res.statusText); return res.json(); }",
+        "const grouped = scores.reduce((acc, item) => { (acc[item.lang] ||= []).push(item.wpm); return acc; }, {});",
+        "document.querySelectorAll('.time-btn').forEach((btn) => btn.addEventListener('click', () => btn.classList.add('active')));",
+        "const memo = new Map(); function fib(n) { if (n < 2) return n; if (!memo.has(n)) memo.set(n, fib(n - 1) + fib(n - 2)); return memo.get(n); }"
+    ],
+    cpp: [
+        "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() { vector<int> v = {5, 2, 9, 1}; sort(v.begin(), v.end()); return 0; }",
+        "template <typename T>\nT clampValue(const T& val, const T& lo, const T& hi) { return max(lo, min(val, hi)); }",
+        "for (size_t i = 0; i < buffer.size(); ++i) { if (buffer[i] == target) return static_cast<int>(i); }",
+        "std::unique_ptr<Session> ptr = std::make_unique<Session>(85, 99.2);"
+    ],
+    htmlcss: [
+        "<section class=\"hero-grid\" aria-label=\"Hero Banner\"><h1 class=\"title\">Fast Responsive Layout</h1></section>",
+        ".card-shell { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; backdrop-filter: blur(16px); }",
+        "@media (max-width: 768px) { .nav-menu { position: fixed; inset: 0; z-index: 1000; padding: 1.5rem; } }",
+        "<button type=\"button\" class=\"btn-primary\" aria-pressed=\"false\">Start Sprint</button>"
+    ],
+    sql: [
+        "SELECT candidate_id, MAX(net_wpm) AS best_wpm, AVG(accuracy) AS avg_acc FROM typing_attempts WHERE exam_code = 'SSC_CHSL' GROUP BY candidate_id ORDER BY best_wpm DESC;",
+        "CREATE INDEX CONCURRENTLY idx_scores_wpm_created ON typing_results (net_wpm DESC, created_at DESC);",
+        "UPDATE exam_quotas SET min_kdph = 10500, max_error_pct = 7.0 WHERE category = 'UR' AND exam = 'CHSL';",
+        "WITH ranked AS (SELECT user_id, net_wpm, ROW_NUMBER() OVER (PARTITION BY lang ORDER BY net_wpm DESC) AS rn FROM attempts) SELECT * FROM ranked WHERE rn <= 10;"
+    ],
+    kids: [
+        "the red fox ran fast on the green grass under a bright blue sky",
+        "cats love warm sunbeams and dogs love chasing bouncy balls in the yard",
+        "sam and mia read ten fun books about rockets, planets, and friendly whales",
+        "practice makes your fingers fly across the keys like magic piano notes"
+    ],
+    numpad: [
+        "4829 1053 7741 9208 6314 5590 2187 8402 3965 7120 8493 1604",
+        "10500 9000 8000 7500 1750 2000 3500 4280 9145 6023 1984 2026",
+        "192.168.0.1 840.25 1299.00 450.75 308.50 7420.10 99.95 512.00 1024.00",
+        "0147 2580 3691 9517 7532 8524 4569 1590 3578 9630 7412 8520"
+    ],
+    punctuation: [
+        "Wait—is that true?! Yes; \"precision\" matters (98.5% accuracy), especially with brackets [a, b], {x: 10}, & symbols $100 @ 50%!",
+        "Check path: C:\\Users\\Admin\\Docs\\report_v2.csv — status: 100% ready; confirm via admin@typingdost.com.",
+        "Formula: Net_WPM = (Gross_Chars / 5 - Mistakes) / Time_Mins; verify if error_rate <= 5.0% & KDPH >= 10,500!",
+        "\"Code is read more often than it is written,\" noted Guido; keep lines <= 80 chars, avoid magic numbers #42!"
     ],
     weakspot: [], // dynamically generated
     quotes: [
@@ -3166,7 +3216,8 @@ function initTyping(e) {
 
             // --- GHOST CARET START ---
             ghostCharIndex = 0;
-            const targetWpm = Math.max(40, parseFloat(bestWpm) || 0);
+            const challengeWpmParam = (typeof window !== 'undefined') ? Number(new URLSearchParams(window.location.search).get('challenge')) : 0;
+            const targetWpm = (challengeWpmParam >= 10 && challengeWpmParam <= 300) ? challengeWpmParam : Math.max(40, parseFloat(bestWpm) || 0);
             const charsPerMs = (targetWpm * 5) / (60 * 1000);
             const ghostStartTime = Date.now();
             if (ghostInterval) clearInterval(ghostInterval);
@@ -3784,6 +3835,38 @@ function endGame(finalWpm, finalAccuracy) {
     
     if (encouragingMsgEl) {
         encouragingMsgEl.innerText = getDynamicPerformanceMessage(finalWpm, finalAccuracy, currentLearningLang);
+    }
+
+    // Viral Growth: Scorecard Copy & 1v1 Ghost Race Challenge Link
+    const modalBtnGrp = document.querySelector('#result-modal .modal-btn-group');
+    if (modalBtnGrp && !document.getElementById('modal-challenge-btn')) {
+        const copyScoreBtn = document.createElement('button');
+        copyScoreBtn.id = 'modal-copy-score-btn';
+        copyScoreBtn.type = 'button';
+        copyScoreBtn.className = 'cyber-btn';
+        copyScoreBtn.textContent = '📋 Copy Scorecard';
+        copyScoreBtn.addEventListener('click', () => {
+            const langTxt = (currentLearningLang || 'english').toUpperCase();
+            const shareSnippet = `⚡ TypingDost ${lastWpm} WPM | 🎯 ${lastAccuracy}% Acc | ⏱️ ${modeLabel} (${langTxt})\n🔥 Beat my ghost: https://typingdost.com/?challenge=${lastWpm}&challenger=Friend`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareSnippet).then(() => showToast('📋 Scorecard copied to clipboard!'));
+            }
+        });
+
+        const challengeBtn = document.createElement('button');
+        challengeBtn.id = 'modal-challenge-btn';
+        challengeBtn.type = 'button';
+        challengeBtn.className = 'cyber-btn';
+        challengeBtn.textContent = '⚔️ Challenge Friend';
+        challengeBtn.addEventListener('click', () => {
+            const url = `https://typingdost.com/?challenge=${lastWpm}&challenger=Friend`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => showToast(`⚔️ ${lastWpm} WPM Ghost Challenge link copied!`));
+            }
+        });
+
+        modalBtnGrp.appendChild(copyScoreBtn);
+        modalBtnGrp.appendChild(challengeBtn);
     }
     
     // Render Chart.js
@@ -8488,11 +8571,14 @@ function applyPageConfigToUI() {
         if (!wrapEl || !langCfg || !Array.isArray(langCfg.layouts) || langCfg.layouts.length < 2) return;
 
         const hardwareLayouts = langCfg.layouts.filter(l => [
-            'tamil-99', 'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
+            'inscript', 'remington-gail', 'krutidev', 'tamil-99', 'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
         ].includes(l));
         if (hardwareLayouts.length < 2) return;
 
         const labels = {
+            'inscript': 'Mangal InScript',
+            'remington-gail': 'Remington GAIL',
+            'krutidev': 'Kruti Dev 010',
             'tamil-99': 'Tamil 99',
             'urdu-standard': 'Urdu CRULP',
             'urdu-phonetic': 'Urdu Phonetic',
@@ -8566,6 +8652,50 @@ window.onTypingLayoutChange = function(layoutId, lang) {
 
 applyPageConfigToUI();
 loadNewText();
+
+// Page-specific preset hooks: sound profile, custom modal, auto-game, survival & ?challenge=
+(function applyExtendedPagePresets() {
+    const cfg = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
+    const params = (typeof window !== 'undefined') ? new URLSearchParams(window.location.search) : null;
+    const challengeWpm = params ? Number(params.get('challenge')) : 0;
+    const challenger = params ? (params.get('challenger') || 'Friend') : 'Friend';
+
+    if (challengeWpm >= 10 && challengeWpm <= 300) {
+        const wrapper = document.getElementById('typing-section-wrapper');
+        if (wrapper && !document.getElementById('td-challenge-banner')) {
+            const banner = document.createElement('div');
+            banner.id = 'td-challenge-banner';
+            banner.className = 'exam-rule-bar';
+            banner.innerHTML = `<span class="exam-rule-pill">⚔️ Ghost Challenge Active: Beat ${challenger.replace(/[<>&"]/g, '')}'s ${challengeWpm} WPM!</span>`;
+            wrapper.insertBefore(banner, wrapper.firstChild);
+        }
+    }
+
+    if (cfg && cfg.soundProfile && typeof selectSoundProfile === 'function') {
+        selectSoundProfile(cfg.soundProfile);
+    }
+
+    if (cfg && cfg.autoStartGame && typeof showGameStartScreen === 'function') {
+        setTimeout(() => {
+            currentLesson = 'game';
+            document.body.classList.add('game-mode-active');
+            const stdC = document.getElementById('standard-mode-container');
+            const gmC = document.getElementById('game-mode-container');
+            const gmP = document.getElementById('game-play-screen');
+            if (stdC) stdC.classList.add('hidden');
+            if (gmC) gmC.classList.remove('hidden');
+            if (gmP) gmP.classList.remove('hidden');
+            showGameStartScreen(cfg.autoStartGame);
+        }, 60);
+    }
+
+    if (cfg && cfg.survivalMode) {
+        setTimeout(() => {
+            const btn = document.getElementById('td-toggle-arcade');
+            if (btn && !btn.classList.contains('active')) btn.click();
+        }, 120);
+    }
+})();
 
 // ---- CURSOR PARTICLE TRAIL ANIMATION ----
 const cursorCanvas = document.getElementById('cursor-trail-canvas');

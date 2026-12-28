@@ -167,32 +167,17 @@
     },
     {
       "source": "/kruti-dev-typing-test.html",
-      "destination": "/hindi-typing-test/",
-      "permanent": true
-    },
-    {
-      "source": "/kruti-dev-typing-test/:path*",
-      "destination": "/hindi-typing-test/",
+      "destination": "/kruti-dev-typing-test/",
       "permanent": true
     },
     {
       "source": "/mangal-inscript-typing-test.html",
-      "destination": "/hindi-typing-test/",
-      "permanent": true
-    },
-    {
-      "source": "/mangal-inscript-typing-test/:path*",
-      "destination": "/hindi-typing-test/",
+      "destination": "/mangal-inscript-typing-test/",
       "permanent": true
     },
     {
       "source": "/mangal-remington-gail-typing-test.html",
-      "destination": "/hindi-typing-test/",
-      "permanent": true
-    },
-    {
-      "source": "/mangal-remington-gail-typing-test/:path*",
-      "destination": "/hindi-typing-test/",
+      "destination": "/mangal-remington-gail-typing-test/",
       "permanent": true
     },
     {
@@ -232,7 +217,7 @@
     },
     {
       "source": "/blog/cpct-typing-test-guide.html",
-      "destination": "/blog/hindi-typing-kaise-sikhe-phonetic-qwerty/",
+      "destination": "/cpct-typing-test/",
       "permanent": true
     },
     {
@@ -247,12 +232,12 @@
     },
     {
       "source": "/blog/kruti-dev-typing-test.html",
-      "destination": "/hindi-typing-test/",
+      "destination": "/kruti-dev-typing-test/",
       "permanent": true
     },
     {
       "source": "/blog/mangal-font-typing-test.html",
-      "destination": "/hindi-typing-test/",
+      "destination": "/mangal-remington-gail-typing-test/",
       "permanent": true
     },
     {
@@ -295,16 +280,70 @@
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/ai-context.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     }
   ]

@@ -91,21 +91,88 @@ const LANG_FONTS = {
 };
 
 const LAYOUT_META = {
-    'phonetic': { icon: '🔤', name: 'Phonetic (English QWERTY)', badge: 'Phonetic' }
+    'phonetic': { icon: '🔤', name: 'Phonetic (English QWERTY)', badge: 'Phonetic' },
+    'inscript': { icon: '🏛️', name: 'Mangal InScript (Govt)', badge: 'InScript' },
+    'remington-gail': { icon: '⌨️', name: 'Mangal Remington GAIL', badge: 'Remington' },
+    'krutidev': { icon: '📜', name: 'Kruti Dev 010 Layout', badge: 'Kruti Dev' }
 };
 
-const LANGUAGE_KEYBOARDS = {};
+const HINDI_INSCRIPT_MAP = {
+    normal: {
+        KeyQ: 'ौ', KeyW: 'ै', KeyE: 'ा', KeyR: 'ी', KeyT: 'ू', KeyY: 'ब', KeyU: 'ह', KeyI: 'ग', KeyO: 'द', KeyP: 'ज',
+        BracketLeft: 'ड', BracketRight: '़', KeyA: 'ो', KeyS: 'े', KeyD: '्', KeyF: 'ि', KeyG: 'ु', KeyH: 'प', KeyJ: 'र',
+        KeyK: 'क', KeyL: 'त', Semicolon: 'च', Quote: 'ट', KeyZ: 'ॉ', KeyX: 'ं', KeyC: 'म', KeyV: 'न', KeyB: 'व',
+        KeyN: 'ल', KeyM: 'स', Comma: ',', Period: '.', Slash: 'य', Space: ' '
+    },
+    shift: {
+        KeyQ: 'औ', KeyW: 'ऐ', KeyE: 'आ', KeyR: 'ई', KeyT: 'ऊ', KeyY: 'भ', KeyU: 'ङ', KeyI: 'घ', KeyO: 'ध', KeyP: 'झ',
+        BracketLeft: 'ढ', BracketRight: 'ञ', KeyA: 'ओ', KeyS: 'ए', KeyD: 'अ', KeyF: 'इ', KeyG: 'उ', KeyH: 'फ', KeyJ: 'ऱ',
+        KeyK: 'ख', KeyL: 'थ', Semicolon: 'छ', Quote: 'ठ', KeyZ: 'ऑ', KeyX: 'ँ', KeyC: 'ण', KeyV: 'ऩ', KeyB: 'ऴ',
+        KeyN: 'ळ', KeyM: 'श', Comma: 'ष', Period: '।', Slash: 'य़', Space: ' '
+    }
+};
+
+const HINDI_REMINGTON_MAP = {
+    normal: {
+        KeyQ: 'ु', KeyW: 'ू', KeyE: 'म', KeyR: 'त', KeyT: 'ज', KeyY: 'ल', KeyU: 'न', KeyI: 'प', KeyO: 'व', KeyP: 'च',
+        BracketLeft: 'ख', BracketRight: ',', KeyA: 'ं', KeyS: 'े', KeyD: 'क', KeyF: 'ि', KeyG: 'ह', KeyH: 'ी', KeyJ: 'र',
+        KeyK: 'ा', KeyL: 'स', Semicolon: 'य', Quote: 'श', KeyZ: '्र', KeyX: 'ग', KeyC: 'ब', KeyV: 'अ', KeyB: 'इ',
+        KeyN: 'द', KeyM: 'उ', Comma: 'ए', Period: 'ण', Slash: 'ध', Space: ' '
+    },
+    shift: {
+        KeyQ: 'फ', KeyW: 'ॅ', KeyE: 'म्', KeyR: 'त्', KeyT: 'ज्', KeyY: 'ल्', KeyU: 'न्', KeyI: 'प्', KeyO: 'व्', KeyP: 'च्',
+        BracketLeft: 'ख्', BracketRight: 'द्व', KeyA: '।', KeyS: 'ै', KeyD: 'क्', KeyF: 'थ', KeyG: 'ळ', KeyH: 'भ', KeyJ: 'श्र',
+        KeyK: 'ज्ञ', KeyL: 'स्', Semicolon: 'रू', Quote: 'ष्', KeyZ: 'र्', KeyX: 'ग्', KeyC: 'ब्', KeyV: 'ट', KeyB: 'ठ',
+        KeyN: 'छ', KeyM: 'ड', Comma: 'ढ', Period: 'झ', Slash: 'घ', Space: ' '
+    }
+};
+
+const LANGUAGE_KEYBOARDS = {
+    hindi: {
+        'inscript': HINDI_INSCRIPT_MAP,
+        'remington-gail': HINDI_REMINGTON_MAP,
+        'krutidev': HINDI_REMINGTON_MAP
+    }
+};
 
 function isHardwareIndicLayout(lang, layoutId) {
-    return false;
+    return String(lang).toLowerCase() === 'hindi' && ['inscript', 'remington-gail', 'krutidev'].includes(String(layoutId).toLowerCase());
 }
 
+const SCRIPT_FONT_QUERIES = {
+    hindi: 'Noto+Sans+Devanagari:wght@400;600;700',
+    marathi: 'Noto+Sans+Devanagari:wght@400;600;700',
+    bengali: 'Noto+Sans+Bengali:wght@400;600;700',
+    assamese: 'Noto+Sans+Bengali:wght@400;600;700',
+    tamil: 'Noto+Sans+Tamil:wght@400;600;700',
+    telugu: 'Noto+Sans+Telugu:wght@400;600;700',
+    gujarati: 'Noto+Sans+Gujarati:wght@400;600;700',
+    kannada: 'Noto+Sans+Kannada:wght@400;600;700',
+    malayalam: 'Noto+Sans+Malayalam:wght@400;600;700',
+    odia: 'Noto+Sans+Oriya:wght@400;600;700',
+    punjabi: 'Noto+Sans+Gurmukhi:wght@400;600;700',
+    urdu: 'Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600',
+    arabic: 'Noto+Sans+Arabic:wght@400;600;700',
+    japanese: 'Noto+Sans+JP:wght@400;600;700'
+};
+
 function injectIndianFonts(lang) {
-    // Indic & Latin fonts are loaded via <head> links and CSS @import with display=swap
+    if (typeof document === 'undefined' || !lang) return;
+    const key = String(lang).toLowerCase();
+    const query = SCRIPT_FONT_QUERIES[key];
+    if (!query) return;
+    const linkId = 'td-font-' + key;
+    if (document.getElementById(linkId)) return;
+    const link = document.createElement('link');
+    link.id = linkId;
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=' + query + '&display=swap';
+    document.head.appendChild(link);
 }
 
 function applyTypingFont(fontFamily, lang) {
     if (typeof document === 'undefined') return;
+    if (lang) injectIndianFonts(lang);
     let safeFamily = fontFamily || `'Space Grotesk', ${INDIC_FONT_FALLBACK}, sans-serif`;
     if (!safeFamily.includes('Noto Sans Devanagari')) {
         safeFamily = `${safeFamily}, ${INDIC_FONT_FALLBACK}`;

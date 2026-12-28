@@ -1,8 +1,101 @@
 # ==============================================================================
 # Robots.txt for TypingDost (https://typingdost.com)
+# Search Engines + Generative AI Search & LLM Crawlers Explicitly Welcomed
 # ==============================================================================
 
 User-agent: *
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# OpenAI (ChatGPT Search & GPT Crawlers)
+User-agent: GPTBot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Google AI (Gemini / AI Overviews)
+User-agent: Google-Extended
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Microsoft Bing & DuckDuckGo
+User-agent: Bingbot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: msnbot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Apple Intelligence / Siri
+User-agent: Applebot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+# Yandex, Amazon & xAI (Grok)
+User-agent: Yandex
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /_dev/
+Disallow: /sw.js
+
+User-agent: Grok
 Allow: /
 Disallow: /_dev/
 Disallow: /sw.js

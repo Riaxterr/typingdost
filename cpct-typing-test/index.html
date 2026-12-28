@@ -57,13 +57,13 @@
     <meta name="application-name" content="TypingDost">
 
     <!-- Preload Critical Resources for Fast LCP -->
-    <link rel="preload" href="../style.min.css?v=15.3" as="style">
-    <link rel="preload" href="../languageConfig.min.js?v=13.8" as="script">
-    <link rel="preload" href="../fontSystem.min.js?v=13.8" as="script">
-    <link rel="preload" href="../script.min.js?v=14.1" as="script">
+    <link rel="preload" href="../style.min.css?v=15.4" as="style">
+    <link rel="preload" href="../languageConfig.min.js?v=13.9" as="script">
+    <link rel="preload" href="../fontSystem.min.js?v=14.0" as="script">
+    <link rel="preload" href="../script.min.js?v=14.2" as="script">
 
     <link rel="manifest" href="../manifest.json">
-    <link rel="stylesheet" href="../style.min.css?v=15.3">
+    <link rel="stylesheet" href="../style.min.css?v=15.4">
     <!-- Inline Guaranteed Header Button Full Names & Textbox FX Overrides (bypasses browser cache) -->
     <style id="header-button-fullnames">
         #current-sound-name,
@@ -232,7 +232,8 @@
     <!-- Premium Fonts: Outfit (Display) + Space Grotesk (UI) + existing Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 
@@ -253,7 +254,15 @@
         "price": "0",
         "priceCurrency": "INR"
       },
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".td-bluf-box",
+          "h2"
+        ]
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -310,6 +319,44 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://typingdost.com/cpct-typing-test/#dataset",
+      "name": "MP CPCT Scorecard Criteria Dataset (2026)",
+      "description": "30 WPM English / 20 WPM Hindi net speed over 15 minutes via MAP_IT evaluation.",
+      "url": "https://typingdost.com/cpct-typing-test/",
+      "creator": {
+        "@type": "Organization",
+        "name": "TypingDost",
+        "url": "https://typingdost.com/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "DefinedTermSet",
+      "name": "TypingDost Speed & Exam Evaluation Glossary",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Words Per Minute (WPM)",
+          "termCode": "WPM",
+          "description": "Standard speed metric equal to (Total Characters / 5) / Minutes."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Key Depressions Per Hour (KDPH)",
+          "termCode": "KDPH",
+          "description": "Indian Govt exam keystroke throughput equal to WPM x 300."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Full Mistake & Half Mistake",
+          "termCode": "SSC-Error",
+          "description": "SSC evaluation units: omitted/substituted/extra words count as Full Mistakes (1.0); spacing/case/spelling slips count as Half Mistakes (0.5)."
+        }
+      ],
+      "@id": "https://typingdost.com/cpct-typing-test/#terms"
     }
   ]
 }
@@ -758,7 +805,7 @@
                 <!-- Dynamic Mascot Interaction Widget -->
                 <div class="live-mascot-panel" id="live-mascot-panel">
                     <div class="live-mascot-avatar-container">
-                        <img id="live-mascot-avatar" src="../typingdost_welcome.webp" alt="Mascot Dost" class="live-mascot-avatar" width="45" height="45">
+                        <img id="live-mascot-avatar" src="../typingdost_welcome.webp" alt="Mascot Dost" class="live-mascot-avatar" width="45" height="45" fetchpriority="high">
                     </div>
                     <div class="live-mascot-bubble">
                         <span class="live-bubble-arrow"></span>
@@ -1797,6 +1844,11 @@
                         <li><a href="../blog/wpm-cpm-kdph-conversion-calculator/" title="WPM vs CPM vs KDPH Calculator">WPM vs KDPH Calculator</a></li>
                         <li><a href="../blog/ssc-chsl-cgl-typing-test-rules-error-formula/" title="SSC CHSL &amp; CGL Rules 2026">SSC CHSL &amp; CGL Rules</a></li>
                         <li><a href="../blog/hindi-typing-kaise-sikhe-phonetic-qwerty/" title="Hindi Phonetic Typing Guide">Hindi Phonetic Typing Guide</a></li>
+                        <li><a href="../blog/rrb-ntpc-high-court-typing-test-strategy/" title="RRB NTPC &amp; High Court Strategy">RRB &amp; Court Strategy</a></li>
+                        <li><a href="../blog/10-finger-typing-vs-hunt-and-peck/" title="10-Finger Typing vs Hunt-and-Peck">10-Finger vs Hunt &amp; Peck</a></li>
+                        <li><a href="../blog/best-keyboard-for-typing-speed-mechanical-vs-membrane/" title="Best Keyboard for Typing Speed">Mechanical vs Membrane</a></li>
+                        <li><a href="../blog/typing-ergonomics-posture-wrist-pain/" title="Typing Posture &amp; Ergonomics">Posture &amp; Ergonomics</a></li>
+                        <li><a href="../blog/15-minute-daily-typing-practice-routine/" title="15-Minute Daily Typing Routine">15-Min Daily Routine</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1837,7 +1889,22 @@
             <a href="../cpct-typing-test/" style="color:inherit; margin:0 6px;">CPCT</a> ·
             <a href="../tcs-ion-typing-test-simulator/" style="color:inherit; margin:0 6px;">TCS iON</a> ·
             <a href="../kdph-to-wpm-calculator/" style="color:inherit; margin:0 6px;">KDPH Calc</a> ·
-            <a href="../ssc-error-percentage-calculator/" style="color:inherit; margin:0 6px;">SSC Error Calc</a>
+            <a href="../ssc-error-percentage-calculator/" style="color:inherit; margin:0 6px;">SSC Error Calc</a> ·
+            <a href="../kruti-dev-typing-test/" style="color:inherit; margin:0 6px;">Kruti Dev 010</a> ·
+            <a href="../mangal-remington-gail-typing-test/" style="color:inherit; margin:0 6px;">Remington GAIL</a> ·
+            <a href="../mangal-inscript-typing-test/" style="color:inherit; margin:0 6px;">Mangal InScript</a> ·
+            <a href="../keyboard-tester/" style="color:inherit; margin:0 6px;">Keyboard Tester</a> ·
+            <a href="../kruti-dev-to-unicode-converter/" style="color:inherit; margin:0 6px;">Kruti Dev Converter</a> ·
+            <a href="../cpm-to-wpm-calculator/" style="color:inherit; margin:0 6px;">CPM to WPM</a> ·
+            <a href="../keystrokes-counter/" style="color:inherit; margin:0 6px;">Keystrokes</a> ·
+            <a href="../typing-test-without-backspace/" style="color:inherit; margin:0 6px;">No-Backspace</a> ·
+            <a href="../typing-games/" style="color:inherit; margin:0 6px;">Typing Games</a> ·
+            <a href="../python-typing-test/" style="color:inherit; margin:0 6px;">Python</a> ·
+            <a href="../javascript-typing-test/" style="color:inherit; margin:0 6px;">JavaScript</a> ·
+            <a href="../spanish-typing-test/" style="color:inherit; margin:0 6px;">Spanish</a> ·
+            <a href="../japanese-typing-test/" style="color:inherit; margin:0 6px;">Japanese</a> ·
+            <a href="../badge/" style="color:inherit; margin:0 6px;">WPM Badge</a> ·
+            <a href="../free-typing-certificate/" style="color:inherit; margin:0 6px;">Free Cert Guide</a>
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-info">
@@ -1866,10 +1933,10 @@
 
     <!-- Core Application & Multilingual Engine Scripts (Strict Load Order) -->
     <script>window.TYPINGDOST_PAGE_CONFIG = {"lang":"english","testMode":"time","maxTime":900,"lesson":"govtexam","examBadge":"MP CPCT Pattern — 15 Min • 30 NWPM English / 20 NWPM Hindi"};</script>
-    <script defer src="../languageConfig.min.js?v=13.8"></script>
+    <script defer src="../languageConfig.min.js?v=13.9"></script>
     <script defer src="../indicTransliteration.min.js?v=6.2"></script>
-    <script defer src="../fontSystem.min.js?v=13.8"></script>
-    <script defer src="../script.min.js?v=14.1"></script>
+    <script defer src="../fontSystem.min.js?v=14.0"></script>
+    <script defer src="../script.min.js?v=14.2"></script>
 </body>
 
 </html>

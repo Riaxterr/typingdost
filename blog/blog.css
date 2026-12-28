@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
+/* Google Fonts loaded asynchronously via HTML <link media="print" onload="this.media='all'"> for zero CSS render-blocking */
 
 :root {
   --bg-primary: #080c14;
@@ -1686,6 +1686,8 @@ details.seo-faq-item[open] {
 
 .td-ad-wrapper.td-ad-native {
   width: min(100% - 1.5rem, 960px);
+  min-height: 160px;
+  overflow-anchor: none;
 }
 
 @media (max-width: 600px) {
@@ -1749,3 +1751,16 @@ details.seo-faq-item[open] {
     z-index: 10000000 !important;
   }
 }
+
+.td-bluf-box {
+  background: color-mix(in srgb, var(--primary) 7%, var(--bg-card));
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.td-bluf-box strong { color: var(--primary); }

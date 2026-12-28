@@ -189,37 +189,19 @@
 
 [[redirects]]
   from = "/kruti-dev-typing-test.html"
-  to = "/hindi-typing-test/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/kruti-dev-typing-test/*"
-  to = "/hindi-typing-test/"
+  to = "/kruti-dev-typing-test/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/mangal-inscript-typing-test.html"
-  to = "/hindi-typing-test/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/mangal-inscript-typing-test/*"
-  to = "/hindi-typing-test/"
+  to = "/mangal-inscript-typing-test/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/mangal-remington-gail-typing-test.html"
-  to = "/hindi-typing-test/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/mangal-remington-gail-typing-test/*"
-  to = "/hindi-typing-test/"
+  to = "/mangal-remington-gail-typing-test/"
   status = 301
   force = true
 
@@ -267,7 +249,7 @@
 
 [[redirects]]
   from = "/blog/cpct-typing-test-guide.html"
-  to = "/blog/hindi-typing-kaise-sikhe-phonetic-qwerty/"
+  to = "/cpct-typing-test/"
   status = 301
   force = true
 
@@ -285,13 +267,13 @@
 
 [[redirects]]
   from = "/blog/kruti-dev-typing-test.html"
-  to = "/hindi-typing-test/"
+  to = "/kruti-dev-typing-test/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/mangal-font-typing-test.html"
-  to = "/hindi-typing-test/"
+  to = "/mangal-remington-gail-typing-test/"
   status = 301
   force = true
 
@@ -353,4 +335,22 @@
   for = "/sitemap.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/ai-context.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
     Cache-Control = "public, max-age=3600"

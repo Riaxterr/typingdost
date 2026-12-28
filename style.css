@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap');
+/* Google Fonts loaded asynchronously per-page via HTML <link media="print" onload="this.media='all'"> & fontSystem.js */
 
 :root {
   --td-indic-fonts: 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Sans Arabic', 'Noto Nastaliq Urdu';
@@ -12743,6 +12743,12 @@ body.td-zen-active .faq-section {
   margin: 2.2rem auto;
 }
 
+/* Native Ad CLS Reservation */
+.td-ad-native {
+  min-height: 160px;
+  overflow-anchor: none;
+}
+
 /* Mobile Responsive Optimization */
 @media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
   .td-ad-wrapper {
@@ -12754,7 +12760,10 @@ body.td-zen-active .faq-section {
     min-height: 60px;
   }
   .td-ad-result {
-    min-height: 200px;
+    min-height: 268px;
+  }
+  .td-ad-result .td-ad-placeholder {
+    min-height: 250px;
   }
 }
 
@@ -16204,3 +16213,16 @@ body.game-mode-active .container { margin: auto !important; }
     #typing-section-wrapper:has(#focus-overlay:not(.hidden)),
     #typing-section-wrapper.is-out-of-focus { min-height: 205px !important; }
 }
+
+.td-bluf-box {
+    background: color-mix(in srgb, var(--primary) 7%, rgba(15, 23, 42, 0.72));
+    border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0 1.4rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text, #e2e8f0);
+}
+.td-bluf-box strong { color: var(--primary); }
