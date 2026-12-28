@@ -15806,3 +15806,401 @@ details.seo-faq-item[open] {
         min-width: 105px !important;
     }
 }
+
+/* 11. Mobile & Landscape Header Dropdown Stacking Fix (v15.2)
+   Prevents .header-control-item (z-index: 10005) and header ancestors from trapping
+   fixed dropdown sheets behind body::before (z-index: 9999990) blur overlay,
+   and removes transition:all visibility delay on dropdown items. */
+.theme-menu .theme-item,
+.sound-menu .sound-item,
+#lang-menu .lang-item,
+.practice-menu .practice-item,
+.theme-menu button,
+#lang-menu button,
+.sound-menu button {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.theme-menu:not(.hidden),
+#theme-menu:not(.hidden),
+#lang-menu:not(.hidden),
+.sound-menu:not(.hidden),
+#sound-menu:not(.hidden) {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+}
+
+.theme-menu:not(.hidden) *,
+#theme-menu:not(.hidden) *,
+#lang-menu:not(.hidden) *,
+.sound-menu:not(.hidden) *,
+#sound-menu:not(.hidden) *,
+.practice-menu:not(.hidden) *,
+#test-menu:not(.hidden) *,
+#govt-menu:not(.hidden) *,
+#game-menu:not(.hidden) *,
+#layout-menu:not(.hidden) *,
+#font-menu:not(.hidden) * {
+    visibility: visible !important;
+}
+
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
+    html body.td-mobile-menu-open header,
+    html body.td-mobile-menu-open header.main-header,
+    html body.td-mobile-menu-open .main-header,
+    html body.td-mobile-menu-open nav,
+    html body.td-mobile-menu-open .header-controls,
+    html body.td-mobile-menu-open .header-control-item,
+    html body.td-mobile-menu-open .control-group,
+    html body.td-mobile-menu-open .theme-dropdown,
+    html body.td-mobile-menu-open .sound-dropdown,
+    html body.td-mobile-menu-open #lang-dropdown,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) header,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) header.main-header,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) .header-controls,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) .header-control-item,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) .control-group,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) .theme-dropdown,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) .sound-dropdown,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden), .practice-menu:not(.hidden), #test-menu:not(.hidden), #govt-menu:not(.hidden), #game-menu:not(.hidden), #header-settings-menu:not(.hidden)) #lang-dropdown,
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden)) .header-control-item:has(.theme-menu:not(.hidden)),
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden)) .header-control-item:has(.sound-menu:not(.hidden)),
+    html body:has(.theme-menu:not(.hidden), .sound-menu:not(.hidden), #lang-menu:not(.hidden)) .header-control-item:has(#lang-menu:not(.hidden)) {
+        z-index: auto !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none !important;
+        filter: none !important;
+        isolation: auto !important;
+        contain: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* ==========================================================================
+   12. SITE-WIDE BORDER OVERLAP, PADDING & RESPONSIVE POLISH (v15.3)
+   ========================================================================== */
+
+/* A. PRIMARY FIX: Stop #typing-section-wrapper from sliding 8vh over .controls */
+body.focused-typing #typing-section-wrapper {
+    transform: none !important;
+}
+
+.textbox-focus-cue {
+    border-radius: inherit !important;
+}
+
+/* B. Controls Bar, Timer Options & Action Buttons Clean Spacing & Wrapping */
+.controls {
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+    margin-top: 0.75rem;
+}
+
+.timer-options {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+}
+
+.action-btns {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+#custom-time-input-container:not(.hidden) {
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+.exam-live-metrics {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1120px) {
+    .controls {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .timer-options,
+    .action-btns {
+        justify-content: center;
+    }
+    .controls .cyber-btn {
+        padding: 0.55rem 1.2rem !important;
+        font-size: 0.82rem !important;
+    }
+}
+
+/* C. Unify .lesson-tabs Button Heights (fix 42px vs 32px mismatch) */
+.lesson-tabs .lesson-btn,
+.lesson-tabs .practice-trigger {
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 0.42rem 0.9rem !important;
+    font-size: 0.82rem !important;
+}
+
+#layout-trigger.theme-trigger {
+    min-width: 0 !important;
+}
+
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
+    .textbox-controls-container .textbox-mute-btn,
+    .textbox-controls-container .textbox-style-btn,
+    .textbox-controls-container #textbox-style-btn,
+    .textbox-controls-container #textbox-fx-btn,
+    .textbox-controls-container #layout-trigger {
+        min-height: 30px !important;
+        height: 30px !important;
+        padding: 0.25rem 0.6rem !important;
+        font-size: 0.72rem !important;
+        min-width: 0 !important;
+    }
+
+    /* D. Keep 375px Mobile .stats-board 4-Column HUD in 1 Row */
+    html body .stats-board {
+        flex-wrap: nowrap !important;
+        gap: 0.4rem !important;
+        margin-bottom: 0.65rem !important;
+    }
+    html body .stats-board .stat-box {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        padding: 0.55rem 0.35rem !important;
+    }
+
+    /* E. Restore Compact Mobile .text-display Font Sizes */
+    html body .text-display.style-normal {
+        font-size: 1.05rem !important;
+        line-height: 1.55 !important;
+        height: calc(1.55em * 3) !important;
+    }
+    html body .text-display.style-medium {
+        font-size: 1.2rem !important;
+        line-height: 1.55 !important;
+        height: calc(1.55em * 3) !important;
+    }
+    html body .text-display.style-large {
+        font-size: 1.35rem !important;
+        line-height: 1.5 !important;
+        height: calc(1.5em * 3) !important;
+    }
+    html body .text-display.style-meganitro {
+        font-size: 1.55rem !important;
+        line-height: 1.45 !important;
+        letter-spacing: 1px !important;
+        height: calc(1.45em * 3) !important;
+    }
+}
+
+/* F. Modal & Drawer Parity Across All 31 Arena Pages */
+.modal {
+    z-index: 99999999 !important;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 1.5rem 1.2rem !important;
+        width: 95% !important;
+        border-radius: 16px !important;
+    }
+    .modal-content h2 {
+        font-size: 1.65rem !important;
+        margin-bottom: 0.8rem !important;
+        line-height: 1.2 !important;
+    }
+}
+
+/* G. #result-modal Heatmap, Banners, Stats & Button Spacing */
+.result-stats-col,
+.result-visuals-col {
+    min-width: 0;
+}
+
+.result-heatmap-section {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+.result-keyboard-heatmap {
+    min-width: max-content;
+    margin: 0 auto;
+}
+
+@media (max-width: 1120px) and (min-width: 1024px) {
+    #result-modal .heatmap-key { width: 23px; height: 23px; font-size: 0.56rem; }
+    #result-modal .heatmap-key.heat-mapped { width: 26px; height: 26px; }
+    #result-modal .heatmap-key.heat-space { width: 96px; }
+}
+
+@media (max-width: 600px) {
+    #result-modal .final-stats { flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 1.2rem; }
+    #result-modal .f-stat { font-size: 0.95rem; }
+    #result-modal .f-stat span { font-size: 2rem; }
+    #result-modal .heatmap-key { width: 21px; height: 22px; font-size: 0.54rem; }
+    #result-modal .heatmap-key.heat-mapped { width: 24px; height: 25px; }
+    #result-modal .heatmap-key.heat-space { width: 88px; }
+    #result-modal .result-mascot-layout,
+    #result-modal .result-gear-banner > div,
+    #result-modal .strategic-donate-banner > div { flex-wrap: wrap !important; text-align: center; }
+    #result-modal .result-mascot-bubble { max-width: 100% !important; }
+    #result-modal .modal-btn-group > button,
+    #result-modal .modal-btn-group > a { flex: 1 1 140px; justify-content: center; padding: 0.6rem 0.9rem !important; font-size: 0.82rem !important; }
+    #result-modal .gamification-modal-panel .xp-bar-outer { flex: 1 1 auto !important; width: auto !important; }
+}
+
+@media (max-width: 960px) and (max-height: 540px) {
+    #result-modal .chart-container { height: 150px !important; margin-bottom: 0.9rem !important; }
+}
+
+/* H. #custom-text-modal, #history-modal, #crypto-donate-modal, #typing-gears-modal, #cyber-drawer */
+#custom-text-modal .pdf-upload-container { flex-wrap: wrap !important; gap: 0.5rem !important; }
+#custom-text-modal .pdf-upload-container .cyber-btn { padding: 0.45rem 0.85rem !important; font-size: 0.8rem !important; }
+#custom-text-modal #pdf-file-name { max-width: 100% !important; flex: 1 1 100%; text-align: left; }
+#custom-text-modal .modal-content > div:last-child { flex-wrap: wrap !important; justify-content: flex-end; gap: 0.6rem; }
+
+@media (max-width: 480px) {
+    #custom-text-modal .modal-tabs { flex-wrap: wrap; gap: 0.5rem; }
+    #custom-text-modal .modal-tab { padding: 0.45rem 0.65rem; font-size: 0.85rem; }
+    #custom-text-modal .modal-content > div:last-child > .cyber-btn { flex: 1 1 120px; padding: 0.55rem 0.9rem !important; font-size: 0.82rem !important; }
+    .history-row { flex-wrap: wrap; gap: 0.35rem 0.65rem; padding: 0.55rem 0.7rem; }
+    .history-row .h-mode { flex: 1 1 100%; text-align: left; font-size: 0.74rem; }
+    .history-row .h-date { margin-left: auto; }
+    #typing-gears-modal .modal-heading { padding-right: 2.2rem; font-size: 1.35rem !important; }
+}
+
+@media (max-width: 960px) and (max-height: 540px) {
+    #custom-text-modal .cyber-textarea { height: 95px !important; }
+    .history-list { max-height: 48vh; }
+}
+
+#crypto-donate-modal .crypto-modal-close,
+#typing-gears-modal .crypto-modal-close {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    z-index: 120 !important;
+}
+
+@media (min-width: 640px) and (max-height: 540px) {
+    .crypto-modal-card { max-width: 760px; }
+    .crypto-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+}
+
+.drawer-modifiers { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; }
+.drawer-toggle-label input[type="checkbox"] { flex-shrink: 0; }
+@media (max-width: 600px) {
+    .drawer-glass-content { padding: 0.9rem 1rem; }
+    .drawer-modifiers { grid-template-columns: 1fr; gap: 0.5rem; }
+    .drawer-toggle-label { font-size: 0.8rem; padding: 0.5rem 0.85rem !important; }
+}
+
+/* I. #learning-modal & #keyboard-modal Responsive Keyboard (Zero Clipping) */
+#learning-modal .learning-visualizer {
+    overflow-x: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+}
+
+#learning-modal .learning-keyboard {
+    min-width: 0;
+    width: max-content;
+    margin: 0 auto;
+    transform: none;
+}
+
+@media (max-width: 1024px) {
+    #learning-modal .learning-keyboard .key { width: 34px; height: 34px; font-size: 0.9rem; }
+    #learning-modal .learning-keyboard .learning-spacebar { width: 180px; }
+    #learning-modal .learning-row-top { margin-left: 0.9rem; }
+    #learning-modal .learning-row-home { margin-left: 1.5rem; }
+    #learning-modal .learning-row-bottom { margin-left: 2.1rem; }
+}
+
+@media (max-width: 820px) {
+    #learning-modal .learning-modal-card { overflow-y: auto; }
+    #learning-modal .learning-container { height: auto !important; overflow: visible !important; }
+    #learning-modal .learning-content-pane { overflow-y: visible !important; padding-right: 0; }
+}
+
+@media (max-width: 600px) {
+    #learning-modal .learning-keyboard .key { width: 25px; height: 28px; font-size: 0.72rem; }
+    #learning-modal .learning-keyboard .key-row { gap: 0.25rem; }
+    #learning-modal .learning-keyboard .learning-spacebar { width: 130px; }
+    #learning-modal .learning-row-top { margin-left: 0.5rem; }
+    #learning-modal .learning-row-home { margin-left: 0.9rem; }
+    #learning-modal .learning-row-bottom { margin-left: 1.3rem; }
+    #learning-modal .learning-keyboard { transform: none !important; margin: 0 auto !important; }
+    #learning-modal .learning-hands { transform: scale(0.72) !important; margin: -0.75rem auto -1.25rem auto !important; gap: 2rem; }
+    .posture-guide { flex-direction: column; gap: 0.9rem; padding: 0.9rem; }
+}
+
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
+    #keyboard-modal .keyboard-container { display: flex; justify-content: center; overflow-x: auto !important; padding: 0.85rem 0.5rem !important; }
+    #keyboard-modal .keyboard { min-width: 0 !important; width: max-content; transform: none !important; margin: 0 auto !important; gap: 0.3rem; }
+    #keyboard-modal #row-top { margin-left: 0.75rem; }
+    #keyboard-modal #row-home { margin-left: 1.25rem; }
+    #keyboard-modal #row-bottom { margin-left: 1.75rem; }
+    #keyboard-modal .key { width: 26px; height: 28px; font-size: 0.72rem; }
+    #keyboard-modal .key.spacebar { width: 150px; }
+    #keyboard-modal .hands-container { transform: scale(0.75) !important; margin: 0.75rem auto 0 auto !important; gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+    #keyboard-modal .key { width: 22px; height: 26px; font-size: 0.65rem; }
+    #keyboard-modal .key-row { gap: 0.25rem; }
+    #keyboard-modal .key.spacebar { width: 120px; }
+    #keyboard-modal .hands-container { transform: scale(0.65) !important; margin: 0.25rem auto 0 auto !important; gap: 1.5rem; }
+}
+
+/* J. Arcade Mode, Bubble Shooter, Virtual Keyboard & Focus Overlay */
+body.game-mode-active .td-ad-wrapper { display: none !important; }
+body.game-mode-active { justify-content: flex-start !important; padding: 0.5rem 0; }
+body.game-mode-active .container { margin: auto !important; }
+
+@media (max-width: 768px), (max-width: 960px) and (max-height: 540px) {
+    .start-screen-content { padding-top: 2.6rem !important; max-height: calc(100% - 16px); overflow-y: auto; }
+}
+
+@media (max-height: 540px) {
+    body.game-mode-active #game-canvas { height: clamp(185px, calc(100vh - 155px), 260px) !important; min-height: 185px !important; }
+    body.game-mode-active .game-header-bar { display: none !important; }
+}
+
+.bs-overlay { overflow-y: auto; padding: 0.75rem; }
+@media (max-width: 640px) {
+    .bs-header-bar { justify-content: center; }
+    .bs-stats-row { width: 100%; justify-content: center; }
+}
+@media (max-width: 960px) and (max-height: 540px) {
+    .bs-header-bar { padding: 6px 12px; gap: 8px; }
+    .bs-stat { padding: 3px 10px; min-width: 56px; }
+    .bs-overlay-content { padding: 1rem 1.4rem; max-width: 440px; }
+    .bs-title-emoji { font-size: 2.2rem; margin-bottom: 0.25rem; }
+    .bs-overlay-title { font-size: 1.3rem; margin-bottom: 0.35rem; }
+    .bs-overlay-desc { font-size: 0.8rem; line-height: 1.4; margin-bottom: 0.75rem; }
+    .bs-controls-hint { margin-bottom: 0.85rem; gap: 8px; }
+    .bs-start-btn { padding: 9px 26px; font-size: 0.85rem; }
+}
+
+#mobile-virtual-keyboard .v-key { padding: 4px 2px; min-height: 42px; height: auto; line-height: 1.15; }
+#mobile-virtual-keyboard .v-key[data-key="shift"],
+#mobile-virtual-keyboard .v-key[data-key="backspace"] { flex: 1.5; min-width: 44px; max-width: 68px; font-size: 0.7rem; }
+
+.focus-overlay { border-radius: inherit !important; overflow-y: auto !important; }
+#typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+#typing-section-wrapper.is-out-of-focus { min-height: 320px !important; }
+@media (max-width: 768px) {
+    #typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+    #typing-section-wrapper.is-out-of-focus { min-height: 245px !important; }
+}
+@media (max-width: 960px) and (max-height: 540px) {
+    #typing-section-wrapper:has(#focus-overlay:not(.hidden)),
+    #typing-section-wrapper.is-out-of-focus { min-height: 205px !important; }
+}

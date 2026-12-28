@@ -33,11 +33,11 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1661683734652344" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-1661683734652344">
-    <link rel="stylesheet" href="../blog/blog.css?v=10.1">
+    <link rel="stylesheet" href="../blog/blog.css?v=10.3">
     <style>
         .wallet-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
             gap: 1.4rem;
             margin-top: 2rem;
         }
@@ -89,6 +89,7 @@
         }
         .wallet-addr-text {
             flex: 1;
+            min-width: 0;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             color: var(--text);
@@ -98,6 +99,8 @@
             text-align: left;
         }
         .copy-btn {
+            flex-shrink: 0;
+            white-space: nowrap;
             background: color-mix(in srgb, var(--primary) 16%, transparent);
             border: 1px solid var(--border-hover);
             color: var(--primary);
@@ -140,7 +143,7 @@
                 </button>
                 <div class="theme-menu hidden" id="theme-menu" role="listbox" aria-label="Visual Theme Options"></div>
             </div>
-            <a href="./" class="active" style="text-decoration:none; padding:0.45rem 0.95rem; border-radius:8px; font-weight:700; font-size:0.85rem; background:linear-gradient(135deg, #ff0055, #ff0088); color:#ffffff; box-shadow:0 2px 10px rgba(255,0,85,0.4); transition:all 0.2s;" title="Support TypingDost">☕ Support</a>
+            <a href="./" class="header-support-btn active" title="Support TypingDost">☕ Support</a>
             <a href="../" class="btn-test">Launch Test ⚡</a>
         </div>
     </header>

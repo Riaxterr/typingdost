@@ -38,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../blog/blog.css?v=10.1">
+    <link rel="stylesheet" href="../blog/blog.css?v=10.3">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,18 +94,18 @@
     <style>
         .calc-shell { max-width: 920px; margin: 0 auto; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 20px; padding: clamp(1.2rem, 3vw, 2.2rem); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
         .preset-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
-        .preset-btn { background: color-mix(in srgb, var(--primary) 9%, transparent); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 0.42rem 0.9rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Space Grotesk', sans-serif; }
+        .preset-btn { background: color-mix(in srgb, var(--primary) 9%, transparent); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 0.48rem 0.9rem; line-height: 1.3; text-align: center; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Space Grotesk', sans-serif; }
         .preset-btn:hover, .preset-btn.active { background: color-mix(in srgb, var(--primary) 20%, transparent); border-color: var(--primary); color: var(--text-heading, #fff); box-shadow: 0 0 12px var(--border); }
-        .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+        .calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
         .field-box label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); font-family: 'JetBrains Mono', monospace; margin-bottom: 0.4rem; font-weight: 700; }
         .field-box input { width: 100%; box-sizing: border-box; padding: 0.78rem 0.95rem; border-radius: 10px; border: 1px solid var(--border-hover); background: var(--dropdown-bg, rgba(6, 10, 20, 0.92)); color: var(--text-heading, #fff); font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; }
         .field-box input:focus { outline: none; border-color: #39ff14; box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.2); }
-        .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; margin-bottom: 1.4rem; }
+        .calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 0.9rem; margin-bottom: 1.4rem; }
         .res-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; text-align: center; }
         .res-val { font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; color: var(--primary); }
         .res-lbl { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; margin-top: 0.25rem; letter-spacing: 0.04em; }
-        .exam-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-        .exam-status-chip { padding: 0.65rem 0.85rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); display: flex; justify-content: space-between; align-items: center; }
+        .exam-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; margin-top: 1rem; }
+        .exam-status-chip { padding: 0.65rem 0.85rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; justify-content: space-between; align-items: center; }
         .exam-status-chip.pass { border-color: rgba(46, 204, 113, 0.55); background: rgba(46, 204, 113, 0.1); color: #86efac; }
         .exam-status-chip.miss { border-color: rgba(255, 60, 100, 0.4); background: rgba(255, 60, 100, 0.08); color: #fda4af; }
         .guide-article { max-width: 920px; margin: 2.5rem auto 0; background: rgba(13, 20, 36, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: clamp(1.3rem, 3vw, 2.2rem); color: var(--text); line-height: 1.8; }
@@ -145,7 +145,7 @@
                 </button>
                 <div class="theme-menu hidden" id="theme-menu" role="listbox" aria-label="Visual Theme Options"></div>
             </div>
-            <a href="../support/" style="text-decoration:none; padding:0.45rem 0.95rem; border-radius:8px; font-weight:700; font-size:0.85rem; background:rgba(255,0,85,0.12); color:#ff3c64; border:1px solid rgba(255,0,85,0.35);" title="Support TypingDost">☕ Support</a>
+            <a href="../support/" class="header-support-btn" title="Support TypingDost">☕ Support</a>
             <a href="../" class="btn-test">Launch Test ⚡</a>
         </div>
     </header>
@@ -196,8 +196,8 @@
 
             <div style="margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
                 <a href="../ssc-chsl-typing-test/" class="td-cta-btn">Practice SSC CHSL (10m) &rarr;</a>
-                <a href="../ssc-cgl-typing-test/" class="td-cta-btn" style="background:rgba(0,240,255,0.12); color:#fff; border:1px solid rgba(0,240,255,0.4);">Practice SSC CGL (15m)</a>
-                <a href="../ssc-error-percentage-calculator/" class="td-cta-btn" style="background:rgba(255,255,255,0.06); color:#e2e8f0; border:1px solid rgba(255,255,255,0.16);">Open SSC Error Calculator</a>
+                <a href="../ssc-cgl-typing-test/" class="td-cta-btn secondary">Practice SSC CGL (15m)</a>
+                <a href="../ssc-error-percentage-calculator/" class="td-cta-btn secondary">Open SSC Error Calculator</a>
             </div>
         </section>
 
