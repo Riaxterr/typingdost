@@ -28,9 +28,9 @@ function tdGetActiveLayoutSafe(langOverride) {
     const cfg = (typeof window !== 'undefined' && window.TYPINGDOST_PAGE_CONFIG) ? window.TYPINGDOST_PAGE_CONFIG : null;
     const manualChoice = (typeof window !== 'undefined' && window.__tdManualLayoutLangs) ? window.__tdManualLayoutLangs[lang] : null;
     const stored = (typeof localStorage !== 'undefined') ? localStorage.getItem('typingDostLayout_' + lang) : null;
-    const defaultLay = (lang === 'urdu' ? 'urdu-phonetic' : lang === 'arabic' ? 'arabic-101' : lang === 'tamil' ? 'tamil-99' : lang === 'japanese' ? 'romaji' : 'phonetic');
+    const defaultLay = 'phonetic';
     const chosen = manualChoice || (cfg && cfg.lang && String(cfg.lang).toLowerCase() === lang && cfg.layout) || stored || defaultLay;
-    const allowed = (typeof SUPPORTED_LANGUAGES !== 'undefined' && SUPPORTED_LANGUAGES[lang] && Array.isArray(SUPPORTED_LANGUAGES[lang].layouts)) ? SUPPORTED_LANGUAGES[lang].layouts : ['phonetic', 'inscript', 'remington-gail', 'krutidev', 'urdu-phonetic', 'urdu-standard', 'arabic-101', 'tamil-99', 'romaji', 'jis-kana', 'direct'];
+    const allowed = (typeof SUPPORTED_LANGUAGES !== 'undefined' && SUPPORTED_LANGUAGES[lang] && Array.isArray(SUPPORTED_LANGUAGES[lang].layouts)) ? SUPPORTED_LANGUAGES[lang].layouts : ['phonetic', 'inscript', 'remington-gail', 'krutidev', 'asees', 'bijoy', 'ramdhenu', 'tamil-99', 'remington-te', 'remington-gu', 'nudi', 'remington-ml', 'akruti', 'urdu-phonetic', 'urdu-inscript', 'urdu-standard', 'arabic-101', 'romaji', 'jis-kana', 'direct'];
     return allowed.includes(chosen) ? chosen : defaultLay;
 }
 if (typeof window !== 'undefined') {
@@ -80,7 +80,7 @@ if (typeof window !== 'undefined') {
             }
         }
         if (cfg && cfg.layout && detected) {
-            const safeCfgLay = (['phonetic', 'inscript', 'remington-gail', 'krutidev', 'tamil-99', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana'].includes(cfg.layout)) ? cfg.layout : 'phonetic';
+            const safeCfgLay = (['phonetic', 'inscript', 'remington-gail', 'krutidev', 'asees', 'bijoy', 'ramdhenu', 'tamil-99', 'remington-te', 'remington-gu', 'nudi', 'remington-ml', 'akruti', 'urdu-phonetic', 'urdu-inscript', 'arabic-101', 'romaji', 'jis-kana'].includes(cfg.layout)) ? cfg.layout : 'phonetic';
             try { localStorage.setItem('typingDostLayout_' + detected, safeCfgLay); } catch(e){}
         }
         window.__TD_NATIVE_INDIC_SCRIPT__ = Boolean(
@@ -2712,13 +2712,14 @@ function buildWordQueue() {
     const activeLayout = tdGetActiveLayoutSafe(activeLang);
     const isLatinLang = ['english', 'hinglish', 'spanish', 'french', 'german', 'portuguese'].includes(activeLang);
     const hasIndicPassages = (typeof INDIC_PASSAGES !== 'undefined' && INDIC_PASSAGES[activeLang] && INDIC_PASSAGES[activeLang].length > 0);
-    const useHardwareDeva = Boolean(
-        activeLang === 'hindi' &&
+    const nativeBank = (typeof NATIVE_SCRIPT_PASSAGES !== 'undefined' && NATIVE_SCRIPT_PASSAGES[activeLang] && NATIVE_SCRIPT_PASSAGES[activeLang].length > 0)
+        ? NATIVE_SCRIPT_PASSAGES[activeLang]
+        : ((typeof DEVANAGARI_PASSAGES !== 'undefined' && DEVANAGARI_PASSAGES[activeLang] && DEVANAGARI_PASSAGES[activeLang].length > 0) ? DEVANAGARI_PASSAGES[activeLang] : null);
+    const useHardwareNative = Boolean(
+        !isLatinLang &&
         typeof isHardwareIndicLayout === 'function' &&
         isHardwareIndicLayout(activeLang, activeLayout) &&
-        typeof DEVANAGARI_PASSAGES !== 'undefined' &&
-        DEVANAGARI_PASSAGES[activeLang] &&
-        DEVANAGARI_PASSAGES[activeLang].length > 0 &&
+        nativeBank &&
         !['coder', 'dataentry', 'weakspot', 'custom'].includes(currentLesson)
     );
     const useNativeIndicScript = Boolean(
@@ -2727,14 +2728,14 @@ function buildWordQueue() {
         !['coder', 'dataentry', 'weakspot', 'custom'].includes(currentLesson)
     );
     if (typeof window !== 'undefined') {
-        window.__TD_NATIVE_INDIC_SCRIPT__ = (useHardwareDeva || useNativeIndicScript) && activeLayout !== 'direct';
+        window.__TD_NATIVE_INDIC_SCRIPT__ = (useHardwareNative || useNativeIndicScript) && activeLayout !== 'direct';
     }
 
     let currentBank = lessons[currentLesson];
     const langLessons = multilingualLessons[activeLang] || multilingualLessons.english;
     
-    if (useHardwareDeva) {
-        currentBank = DEVANAGARI_PASSAGES[activeLang];
+    if (useHardwareNative) {
+        currentBank = nativeBank;
     } else if (useNativeIndicScript) {
         currentBank = INDIC_PASSAGES[activeLang];
     } else if (['coder', 'dataentry', 'govtexam', 'homerow', 'toprow', 'bottomrow', 'numbers', 'homerow_toprow', 'homerow_bottomrow', 'toprow_bottomrow', 'allrows'].includes(currentLesson) && lessons[currentLesson]) {
@@ -3299,6 +3300,11 @@ function initTyping(e) {
                         const res = PHONETIC_VOWEL_COMBOS[k];
                         if (res && k.startsWith(remTyped + '|') && remTarget.startsWith(res)) return true;
                     }
+                }
+            } else if (typeof TD_HW_COMBO_PREFIXES !== 'undefined' && TD_HW_COMBO_PREFIXES[remTyped]) {
+                const outs = TD_HW_COMBO_PREFIXES[remTyped];
+                for (let j = 0; j < outs.length; j++) {
+                    if (remTarget.startsWith(outs[j])) return true;
                 }
             }
             return false;
@@ -4316,9 +4322,137 @@ const TAMIL_99_VOWEL_TO_SIGN_MAP = {
     'ஔ': 'ௌ'
 };
 
-// Indic, Arabic & Japanese languages supporting hardware keydown interception
-// Universal Phonetic Mode: Direct English QWERTY typing across all languages
-const INDIC_VIRTUAL_KEYBOARD_LANGS = new Set(['hindi']);
+// All 12 Indian languages supporting official hardware keydown layouts
+const INDIC_VIRTUAL_KEYBOARD_LANGS = new Set([
+    'hindi', 'marathi', 'bengali', 'assamese', 'punjabi', 'gujarati',
+    'odia', 'tamil', 'telugu', 'kannada', 'malayalam', 'urdu'
+]);
+
+// Kannada Nudi (KaGaPa) consonant set & independent vowel -> matra map
+const KANNADA_NUDI_CONSONANTS_SET = new Set([
+    'ಕ','ಖ','ಗ','ಘ','ಙ','ಚ','ಛ','ಜ','ಝ','ಞ','ಟ','ಠ','ಡ','ಢ','ಣ',
+    'ತ','ಥ','ದ','ಧ','ನ','ಪ','ಫ','ಬ','ಭ','ಮ','ಯ','ರ','ಱ','ಲ','ಳ','ವ','ಶ','ಷ','ಸ','ಹ'
+]);
+const KANNADA_NUDI_VOWEL_TO_SIGN_MAP = {
+    'ಅ': '', 'ಆ': 'ಾ', 'ಇ': 'ಿ', 'ಈ': 'ೀ', 'ಉ': 'ು', 'ಊ': 'ೂ',
+    'ಋ': 'ೃ', 'ೠ': 'ೄ', 'ಎ': 'ೆ', 'ಏ': 'ೇ', 'ಐ': 'ೈ', 'ಒ': 'ೊ', 'ಓ': 'ೋ', 'ಔ': 'ೌ'
+};
+
+// Pre-base visual matras for typewriter layouts (supports BOTH visual-first & logical-first typing!)
+const HW_PRE_BASE_MATRAS = {
+    'remington-gail': new Set(['ि']),
+    'krutidev': new Set(['ि']),
+    'remington-gu': new Set(['િ']),
+    'akruti': new Set(['ି']),
+    'asees': new Set(['ਿ']),
+    'bijoy': new Set(['ি', 'ে', 'ৈ']),
+    'ramdhenu': new Set(['ি', 'ে', 'ৈ'])
+};
+
+// Multi-key hardware composition combos for Remington/Kruti Dev/Bijoy/Ramdhenu/Gujarati/Odia
+const HW_REMINGTON_COMBOS = {
+    // Devanagari (Hindi & Marathi)
+    'अ|ा': 'आ', 'आ|े': 'ओ', 'आ|ै': 'औ', 'अ|ो': 'ओ', 'अ|ौ': 'औ', 'अ|ॅ': 'ऑ', 'ए|े': 'ऐ',
+    'ा|े': 'ो', 'ा|ै': 'ौ', 'ा|ॅ': 'ॉ', 'े|े': 'ै', 'ो|े': 'ौ', 'इ|र्': 'ई', 'उ|ू': 'ऊ',
+    // Gujarati
+    'અ|ા': 'આ', 'આ|ે': 'ઓ', 'આ|ૈ': 'ઔ', 'અ|ો': 'ઓ', 'અ|ૌ': 'ઔ', 'અ|ૅ': 'ઑ', 'એ|ે': 'ઐ',
+    'ા|ે': 'ો', 'ા|ૈ': 'ૌ', 'ા|ૅ': 'ૉ', 'ે|ે': 'ૈ', 'ો|ે': 'ૌ', 'ઇ|ર્': 'ઈ', 'ઉ|ૂ': 'ઊ',
+    // Odia
+    'ଅ|ା': 'ଆ', 'ଆ|େ': 'ଓ', 'ଆ|ୈ': 'ଔ', 'ଅ|ୋ': 'ଓ', 'ଅ|ୌ': 'ଔ', 'ଏ|େ': 'ଐ',
+    'ା|େ': 'ୋ', 'ା|ୈ': 'ୌ', 'େ|େ': 'ୈ', 'ୋ|େ': 'ୌ', 'ଇ|ର୍': 'ଈ', 'ଉ|ୂ': 'ଊ'
+};
+
+const HW_BIJOY_COMBOS = {
+    '্|া': 'আ', '্|ি': 'ই', '্|ী': 'ঈ', '্|ু': 'উ', '্|ূ': 'ঊ', '্|ৃ': 'ঋ',
+    '্|ে': 'এ', '্|ৈ': 'ঐ', '্|ৌ': 'ঔ', '্|অ': 'অ',
+    'ে|া': 'ো', 'ো|া': 'ো', 'া|ে': 'ো', 'া|ৈ': 'ৌ',
+    'অ|া': 'আ', 'আ|ে': 'ও', 'ে|ে': 'ৈ'
+};
+
+const HW_ASEES_COMBOS = {
+    'ੲ|ਿ': 'ਇ', 'ੲ|ੀ': 'ਈ', 'ੲ|ੇ': 'ਏ',
+    'ੳ|ੁ': 'ਉ', 'ੳ|ੂ': 'ਊ', 'ੳ|ੋ': 'ਓ',
+    'ਅ|ਾ': 'ਆ', 'ਅ|ੈ': 'ਐ', 'ਅ|ੋ': 'ਓ', 'ਅ|ੌ': 'ਔ',
+    'ਸ|਼': 'ਸ਼', 'ਖ|਼': 'ਖ਼', 'ਗ|਼': 'ਗ਼', 'ਜ|਼': 'ਜ਼', 'ਫ|਼': 'ਫ਼', 'ਲ|਼': 'ਲ਼'
+};
+
+const TD_HW_COMBO_PREFIXES = {
+    'अ': ['आ', 'ओ', 'औ', 'ऑ'], 'आ': ['ओ', 'औ'], 'ा': ['ो', 'ौ', 'ॉ'],
+    'ए': ['ऐ'], 'इ': ['ई'], 'उ': ['ऊ'], 'े': ['ै'],
+    'અ': ['આ', 'ઓ', 'ઔ', 'ઑ'], 'આ': ['ઓ', 'ઔ'], 'ા': ['ો', 'ૌ', 'ૉ'],
+    'ଅ': ['ଆ', 'ଓ', 'ଔ'], 'ା': ['ୋ', 'ୌ'],
+    '্': ['আ', 'ই', 'ঈ', 'উ', 'ঊ', 'ঋ', 'এ', 'ঐ', 'ঔ', 'অ'],
+    'ে': ['ো', 'ৌ', 'ৈ'],
+    'ੲ': ['ਇ', 'ਈ', 'ਏ'], 'ੳ': ['ਉ', 'ਊ', 'ਓ'], 'ਅ': ['ਆ', 'ਐ', 'ਓ', 'ਔ']
+};
+
+const HW_VIRAMA_SET = new Set(['्', '্', '੍', '્', '୍']);
+const HW_CONS_REGEX = /[\u0915-\u0939\u0958-\u095F\u0995-\u09B9\u09DC-\u09DF\u09F0\u09F1\u0A15-\u0A39\u0A59-\u0A5E\u0A95-\u0AB9\u0B15-\u0B39\u0B5C-\u0B5F\u0B71]/;
+const HW_REPH_TOKENS = new Set(['र्', 'ર્', 'ର୍', '\u09B0\u09CD', '\u09F0\u09CD']);
+const HW_REPH_LAYOUTS = new Set(['remington-gail', 'krutidev', 'remington-gu', 'akruti', 'bijoy', 'ramdhenu']);
+
+function isIndicConsonantChar(ch) {
+    return Boolean(ch && HW_CONS_REGEX.test(ch));
+}
+
+function applyHardwareRephInsertion(beforeStr, rephToken) {
+    // Visual Remington / Bijoy / Ramdhenu Reph: user types consonant(+matra/anusvara) then Reph key
+    // Reposition Reph right before the last consonant cluster in the current word
+    const chars = [...beforeStr];
+    if (chars.length === 0) return beforeStr + rephToken;
+    let idx = chars.length - 1;
+    // Skip trailing matras, anusvara, chandrabindu, nukta across Devanagari/Bengali/Assamese/Gujarati/Odia
+    while (idx >= 0 && /[\u0900-\u0903\u093A-\u094F\u0980-\u0983\u09BC-\u09CD\u0A80-\u0A83\u0ABC-\u0ACD\u0B00-\u0B03\u0B3C-\u0B4D]/.test(chars[idx])) {
+        idx--;
+    }
+    if (idx < 0 || !isIndicConsonantChar(chars[idx])) {
+        return beforeStr + rephToken;
+    }
+    // Don't double-insert if Reph is already immediately before this consonant
+    if (idx >= 2 && HW_VIRAMA_SET.has(chars[idx - 1]) && /[\u0930\u09B0\u09F0\u0AB0\u0B30]/.test(chars[idx - 2])) {
+        return beforeStr + rephToken;
+    }
+    chars.splice(idx, 0, ...[...rephToken]);
+    return chars.join('');
+}
+
+function composeHardwareIndicKeystroke(beforeStr, charToInsert, activeLang, activeLayout) {
+    if (!beforeStr || !charToInsert) return null;
+    const chars = [...beforeStr];
+    const lastChar = chars[chars.length - 1] || '';
+
+    // 1. Remington / Kruti Dev / Gujarati / Odia vowel & matra composition
+    if (['remington-gail', 'krutidev', 'remington-gu', 'akruti'].includes(activeLayout)) {
+        const combo = HW_REMINGTON_COMBOS[lastChar + '|' + charToInsert];
+        if (combo) return { replaceCount: 1, result: combo };
+        // Half-consonant (ending in virama) + aa-matra completes the full consonant (e.g. क् + ा -> क)
+        if ((charToInsert === 'ा' || charToInsert === 'ા' || charToInsert === 'ା') && HW_VIRAMA_SET.has(lastChar) && chars.length >= 2 && isIndicConsonantChar(chars[chars.length - 2])) {
+            return { replaceCount: 1, result: '' };
+        }
+    }
+
+    // 2. Bengali Bijoy & Assamese Ramdhenu independent vowels & matra combos
+    if (activeLayout === 'bijoy' || activeLayout === 'ramdhenu') {
+        const bCombo = HW_BIJOY_COMBOS[lastChar + '|' + charToInsert];
+        if (bCombo) return { replaceCount: 1, result: bCombo };
+    }
+
+    // 3. Punjabi Asees independent vowel & nukta combos
+    if (activeLayout === 'asees') {
+        const aCombo = HW_ASEES_COMBOS[lastChar + '|' + charToInsert];
+        if (aCombo) return { replaceCount: 1, result: aCombo };
+    }
+
+    // 4. Visual-order Reph repositioning across Remington, Kruti Dev, Gujarati, Odia, Bijoy & Ramdhenu
+    if (HW_REPH_LAYOUTS.has(activeLayout) && HW_REPH_TOKENS.has(charToInsert) && !/[\s\n.,!?;:'"()\-0-9।]/.test(lastChar)) {
+        const updated = applyHardwareRephInsertion(beforeStr, charToInsert);
+        if (updated !== beforeStr + charToInsert) {
+            return { replaceCount: chars.length, result: updated };
+        }
+    }
+
+    return null;
+}
 
 // State for pre-base matras, Romaji buffer, and hardware key leak suppression
 let pendingPreBaseMatra = null;
@@ -4512,11 +4646,31 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
         }
     }
 
-    // 3. Phonetic Vowel Combination & Context Engine
+    // 3. Official syllabic layout vowel composition (Tamil 99 & Kannada Nudi)
     if (activeLang === 'tamil' && (activeLayout === 'tamil-99' || activeLayout === 'tamil99')) {
         const prevChar = start > 0 ? curVal.charAt(start - 1) : '';
         if (TAMIL_99_CONSONANTS_SET.has(prevChar) && Object.prototype.hasOwnProperty.call(TAMIL_99_VOWEL_TO_SIGN_MAP, charToInsert)) {
             charToInsert = TAMIL_99_VOWEL_TO_SIGN_MAP[charToInsert];
+        }
+    }
+    if (activeLang === 'kannada' && activeLayout === 'nudi') {
+        const prevChar = start > 0 ? curVal.charAt(start - 1) : '';
+        if (KANNADA_NUDI_CONSONANTS_SET.has(prevChar) && Object.prototype.hasOwnProperty.call(KANNADA_NUDI_VOWEL_TO_SIGN_MAP, charToInsert)) {
+            charToInsert = KANNADA_NUDI_VOWEL_TO_SIGN_MAP[charToInsert];
+        }
+    }
+
+    // 4. Authentic pre-base matra holding for visual-order typewriter layouts
+    // (Exceptions: Bijoy/Ramdhenu '্' + vowel -> independent vowel, Asees 'ੲ' + 'ਿ' -> 'ਇ')
+    const preBaseSet = HW_PRE_BASE_MATRAS[activeLayout];
+    if (preBaseSet && preBaseSet.has(charToInsert) && !pendingPreBaseMatra) {
+        const prevChar = start > 0 ? curVal.charAt(start - 1) : '';
+        const isBijoyVowelCombo = (activeLayout === 'bijoy' || activeLayout === 'ramdhenu') && prevChar === '্' && Boolean(HW_BIJOY_COMBOS['্|' + charToInsert]);
+        const isAseesVowelCombo = activeLayout === 'asees' && prevChar === 'ੲ' && charToInsert === 'ਿ';
+        if (!isBijoyVowelCombo && !isAseesVowelCombo) {
+            pendingPreBaseMatra = charToInsert;
+            if (typeof updateKeyboardGuideNextKey === 'function') updateKeyboardGuideNextKey();
+            return true;
         }
     }
 
@@ -4529,21 +4683,28 @@ function processMappedKeyInput(inputEl, activeLang, activeLayout, eCode, isShift
         }
     }
 
-    // 5. Smart Keystroke Composition & Deferred Pre-Base 'ि' Binding
-    const composition = composePhoneticKeystroke(curVal.substring(0, start), charToInsert, activeLayout);
+    // 6. Smart Keystroke Composition & Deferred Pre-Base Matra Binding
+    const beforeStr = curVal.substring(0, start);
+    const composition = (activeLayout === 'phonetic')
+        ? composePhoneticKeystroke(beforeStr, charToInsert, activeLayout)
+        : composeHardwareIndicKeystroke(beforeStr, charToInsert, activeLang, activeLayout);
 
     let resultChunk = composition ? composition.result : charToInsert;
     if (pendingPreBaseMatra && resultChunk) {
-        // Hold 'ि' while typing half consonants (ending in Halant '्'), flush on full consonant completion
-        if (!resultChunk.endsWith('्') && !/[\s\n.,!?;:'"()\-0-9।]/.test(resultChunk)) {
+        // Hold pre-base matra while typing half consonants (ending in Virama/Halant), flush on full consonant completion
+        const lastOutChar = [...resultChunk].pop() || '';
+        if (!HW_VIRAMA_SET.has(lastOutChar) && !/[\s\n.,!?;:'"()\-0-9।]/.test(resultChunk)) {
             resultChunk = resultChunk + pendingPreBaseMatra;
+            pendingPreBaseMatra = null;
+        } else if (/[\s\n.,!?;:'"()\-0-9।]/.test(resultChunk)) {
+            resultChunk = pendingPreBaseMatra + resultChunk;
             pendingPreBaseMatra = null;
         }
     }
 
     if (composition) {
-        const before = [...curVal.substring(0, start)];
-        before.splice(before.length - composition.replaceCount, composition.replaceCount);
+        const before = [...beforeStr];
+        before.splice(Math.max(0, before.length - composition.replaceCount), composition.replaceCount);
         const newBefore = before.join('') + resultChunk;
         inputEl.value = newBefore + curVal.substring(end);
         inputEl.selectionStart = inputEl.selectionEnd = newBefore.length;
@@ -4614,6 +4775,8 @@ function tdHandleHardwareKeydown(e) {
 
     // Prevent accidental empty/double Spacebar press at word start from skipping an entire word across ALL languages
     if ((e.code === 'Space' || e.key === ' ') && (!typingInput.value || typingInput.value.endsWith(' '))) {
+        pendingPreBaseMatra = null;
+        pendingRomajiBuffer = '';
         e.preventDefault();
         return;
     }
@@ -8571,21 +8734,36 @@ function applyPageConfigToUI() {
         if (!wrapEl || !langCfg || !Array.isArray(langCfg.layouts) || langCfg.layouts.length < 2) return;
 
         const hardwareLayouts = langCfg.layouts.filter(l => [
-            'inscript', 'remington-gail', 'krutidev', 'tamil-99', 'urdu-standard', 'urdu-phonetic', 'arabic-101', 'romaji', 'jis-kana', 'phonetic', 'direct'
+            'phonetic', 'inscript', 'remington-gail', 'krutidev', 'asees', 'bijoy', 'ramdhenu',
+            'tamil-99', 'remington-te', 'remington-gu', 'nudi', 'remington-ml', 'akruti',
+            'urdu-phonetic', 'urdu-inscript', 'urdu-standard', 'arabic-101', 'romaji', 'jis-kana', 'direct'
         ].includes(l));
         if (hardwareLayouts.length < 2) return;
 
+        const inscriptLabel = (activeLang === 'hindi' || activeLang === 'marathi')
+            ? 'Mangal InScript'
+            : (activeLang === 'punjabi' ? 'Raavi InScript' : (activeLang === 'gujarati' ? 'Shruti InScript' : 'InScript (Govt)'));
+
         const labels = {
-            'inscript': 'Mangal InScript',
+            'phonetic': 'Easy Phonetic',
+            'inscript': inscriptLabel,
             'remington-gail': 'Remington GAIL',
             'krutidev': 'Kruti Dev 010',
+            'asees': 'Asees',
+            'bijoy': 'Bijoy Classic',
+            'ramdhenu': 'Ramdhenu',
             'tamil-99': 'Tamil 99',
+            'remington-te': 'Anu / Remington',
+            'remington-gu': 'Terafont / Remington',
+            'nudi': 'Nudi (KaGaPa)',
+            'remington-ml': 'ML-TT / Remington',
+            'akruti': 'Akruti',
             'urdu-standard': 'Urdu CRULP',
-            'urdu-phonetic': 'Urdu Phonetic',
+            'urdu-phonetic': 'Urdu Phonetic (CRULP)',
+            'urdu-inscript': 'Urdu InScript (Govt)',
             'arabic-101': 'Arabic 101',
             'romaji': 'Romaji (Hiragana)',
             'jis-kana': 'JIS Kana',
-            'phonetic': 'Easy Phonetic',
             'direct': 'OS Keyboard'
         };
         // Phonetic default
@@ -12879,10 +13057,6 @@ if (cursorCanvas && cursorCtx) {
             return { code: 'Key' + lower.toUpperCase(), shift: isUpper };
         }
 
-        if (UNIVERSAL_KEYCODES_MAP[targetChar]) {
-            return UNIVERSAL_KEYCODES_MAP[targetChar];
-        }
-
         if (lang === 'tamil' && (layout === 'tamil-99' || layout === 'tamil99')) {
             const tamil99SignBase = {
                 'ா': 'ஆ', 'ி': 'இ', 'ீ': 'ஈ', 'ு': 'உ', 'ூ': 'ஊ',
@@ -12895,6 +13069,24 @@ if (cursorCanvas && cursorCtx) {
                 if (nm) for (const [kCode, ch] of Object.entries(nm)) if (ch === lookupChar) return { code: kCode, shift: false };
                 if (sm) for (const [kCode, ch] of Object.entries(sm)) if (ch === lookupChar) return { code: kCode, shift: true };
             }
+        }
+
+        if (lang === 'kannada' && layout === 'nudi') {
+            const nudiSignBase = {
+                'ಾ': 'ಆ', 'ಿ': 'ಇ', 'ೀ': 'ಈ', 'ು': 'ಉ', 'ೂ': 'ಊ',
+                'ೃ': 'ಋ', 'ೄ': 'ೠ', 'ೆ': 'ಎ', 'ೇ': 'ಏ', 'ೈ': 'ಐ', 'ೊ': 'ಒ', 'ೋ': 'ಓ', 'ೌ': 'ಔ'
+            };
+            const lookupChar = nudiSignBase[targetChar] || targetChar;
+            if (typeof getLanguageKeymap === 'function') {
+                const nm = getLanguageKeymap(lang, 'nudi', false);
+                const sm = getLanguageKeymap(lang, 'nudi', true);
+                if (nm) for (const [kCode, ch] of Object.entries(nm)) if (ch === lookupChar) return { code: kCode, shift: false };
+                if (sm) for (const [kCode, ch] of Object.entries(sm)) if (ch === lookupChar) return { code: kCode, shift: true };
+            }
+        }
+
+        if (UNIVERSAL_KEYCODES_MAP[targetChar]) {
+            return UNIVERSAL_KEYCODES_MAP[targetChar];
         }
 
         // Japanese Romaji & JIS Kana Dakuten resolution

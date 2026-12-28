@@ -1,6 +1,6 @@
 # TypingDost — Free Online Typing Test, Exam Simulator & Multilingual Platform
 
-> TypingDost (https://typingdost.com/) is a 100% free, zero-login online typing speed test, Indian government exam simulator, and touch typing practice platform created by Rizwan Khan. Across **109 active pages (107 indexable URLs)**, it delivers real-time WPM, Net Accuracy, KDPH telemetry, 92 visual themes, 73 acoustic/mechanical switch sound profiles, 20+ Indian & global typing languages, genuine Kruti Dev 010 & Mangal Remington GAIL/InScript keyboard layouts, 21 government exam simulators, interactive typing games, standalone keyboard/converter tools, and instant verifiable PDF certificates (`TD-[HASH]`).
+> TypingDost (https://typingdost.com/) is a 100% free, zero-login online typing speed test, Indian government exam simulator, and touch typing practice platform created by Rizwan Khan. Across **115 active pages (113 indexable URLs)**, it delivers real-time WPM, Net Accuracy, KDPH telemetry, 92 visual themes, 73 acoustic/mechanical switch sound profiles, 20+ Indian & global typing languages, 15 live zero-install official Indic keyboard layouts across 12 Indian languages (Kruti Dev 010, Mangal Remington GAIL/InScript, Raavi, Asees, Bijoy Classic, Ramdhenu, Tamil 99, Anu/Remington, Shruti, Terafont, Nudi/KaGaPa, ML-TT, Akruti, CRULP Urdu & Urdu InScript), 21 government exam simulators, interactive typing games, standalone keyboard/converter tools, and instant verifiable PDF certificates (`TD-[HASH]`).
 
 For deep technical documentation, scoring formulas, and exam tables, see [Full Knowledge Base](https://typingdost.com/llms-full.txt) and [Machine-Readable Context](https://typingdost.com/ai-context.json).
 
@@ -13,7 +13,7 @@ For deep technical documentation, scoring formulas, and exam tables, see [Full K
 - **92 Curated Themes & 73 Acoustic Sound Profiles:** Obsidian Glassmorphism, Matrix Neon, Cyberpunk 2077, Dracula, Nord, Zen Focus auto-dimming, Cherry MX Blue/Red/Brown, Holy Panda Thock, IBM Model M, ASMR ambient, and toggleable Desi Meme SFX.
 - **Developer Code, Kids, 10-Key & 6 Typing Games:** Python, JavaScript, C++, HTML/CSS, SQL syntax tests, Typing for Kids, 10-Key Numpad, Keyboard ASMR, and 6 standalone game arenas (Falling Words, Speed Rally, Time Bomb, Laser Defense, Matrix Decryptor, Desi Meme Survival).
 
-## Complete Canonical Directory (107 Indexable Pages)
+## Complete Canonical Directory (113 Indexable Pages)
 
 ### Core Duration, Word-Count & Skill Arenas
 - [Homepage — Free Typing Test Online](https://typingdost.com/)
@@ -84,6 +84,15 @@ For deep technical documentation, scoring formulas, and exam tables, see [Full K
 - [Portuguese Typing Test (Português)](https://typingdost.com/portuguese-typing-test/)
 - [Arabic Typing Test (العربية RTL)](https://typingdost.com/arabic-typing-test/)
 - [Japanese Typing Test (日本語)](https://typingdost.com/japanese-typing-test/)
+
+
+### Dedicated Regional Official Layout Arenas (Wave 1A)
+- [Akruti Odia Typing Test Online](https://typingdost.com/akruti-odia-typing-test/)
+- [KaGaPa (KGP) Kannada Keyboard Typing](https://typingdost.com/kagapa-kannada-typing-test/)
+- [Nudi Kannada Typing Test Online](https://typingdost.com/nudi-kannada-typing-test/)
+- [Odia InScript Typing Test Online](https://typingdost.com/odia-inscript-typing-test/)
+- [Shruti Gujarati Typing Test Online](https://typingdost.com/shruti-gujarati-typing-test/)
+- [Tamil 99 Typing Test Online](https://typingdost.com/tamil-99-typing-test/)
 
 ### Developer Coding & Typing Games Arenas
 - [Coding Typing Test (General Syntax)](https://typingdost.com/coding-typing-test/)

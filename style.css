@@ -13013,6 +13013,25 @@ body.is-typing .td-ad-wrapper {
   border-color: var(--primary);
 }
 
+/* Native Indic script clarity & Urdu Nastaliq RTL comfort */
+html[data-lang="urdu"][data-layout="urdu-phonetic"] #text-display,
+html[data-lang="urdu"][data-layout="urdu-inscript"] #text-display {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  line-height: 2.25;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  direction: rtl;
+  text-align: right;
+}
+
+#text-display.td-indic-text {
+  line-height: 1.85;
+}
+
+#live-keyboard-guide .key.mapped-key {
+  font-weight: 700;
+  color: #e2f9ff;
+}
+
 /* Indic keycap sub-label overlay on Live Keyboard Guide */
 #live-keyboard-guide .key {
   position: relative;
