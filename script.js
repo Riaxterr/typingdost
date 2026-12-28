@@ -3331,25 +3331,29 @@ function initTyping(e) {
                 const typedClusters = tdSegmentUnits(typedTokens[wordIdx], activeLang, currentLesson);
                 for (let j = 0; j < wSpanCount; j++) {
                     const span = chars[wStart + j];
-                    const targetUnit = span.textContent.normalize('NFC');
-                    const typedUnit = (typedClusters[j] || '').normalize('NFC');
+                    const rawT = span.textContent;
+                    const rawIn = typedClusters[j] || '';
+                    const targetUnit = (rawT.charCodeAt(0) < 128 && rawT.length === 1) ? rawT : rawT.normalize('NFC');
+                    const typedUnit = (rawIn.charCodeAt(0) < 128 && rawIn.length === 1) ? rawIn : rawIn.normalize('NFC');
                     if (typedUnit === targetUnit) {
                         if (isBlindMode) {
-                            span.className = '';
+                            if (span.className !== '') span.className = '';
                         } else if (!span.classList.contains('letter-pop') && !span.classList.contains('letter-fade')) {
-                            span.className = 'correct';
+                            if (span.className !== 'correct') span.className = 'correct';
                         } else {
                             span.classList.remove('active');
                         }
                         streak++;
                     } else {
-                        span.className = isBlindMode ? '' : 'wrong';
+                        const wantCls = isBlindMode ? '' : 'wrong';
+                        if (span.className !== wantCls) span.className = wantCls;
                         currentMistakes++;
                         streak = 0;
                     }
                 }
                 if (spaceSpan) {
-                    spaceSpan.className = isBlindMode ? 'word-space' : 'word-space correct';
+                    const wantSp = isBlindMode ? 'word-space' : 'word-space correct';
+                    if (spaceSpan.className !== wantSp) spaceSpan.className = wantSp;
                     wordsCounted++;
                     streak++;
                 }
@@ -3541,9 +3545,13 @@ function initTyping(e) {
             else if (wpm >= 30) targetSpeedClass = 'speed-pro';
             else if (wpm > 0) targetSpeedClass = 'speed-rookie';
 
-            if (!auraWrapper.classList.contains(targetSpeedClass)) {
+            if (targetSpeedClass) {
+                if (!auraWrapper.classList.contains(targetSpeedClass)) {
+                    auraWrapper.classList.remove('speed-rookie', 'speed-pro', 'speed-master', 'speed-god');
+                    auraWrapper.classList.add(targetSpeedClass);
+                }
+            } else {
                 auraWrapper.classList.remove('speed-rookie', 'speed-pro', 'speed-master', 'speed-god');
-                if (targetSpeedClass) auraWrapper.classList.add(targetSpeedClass);
             }
         }
         
@@ -3552,10 +3560,18 @@ function initTyping(e) {
         const misStr = String(currentTotalMistakes);
         if (mistakesEl && mistakesEl.innerText !== misStr) mistakesEl.innerText = misStr;
 
-        // Live Exam KDPH & Error Percentage Bar (on SSC / RRB / BSF / High Court pages)
-        const kdphLiveEl = document.getElementById('exam-kdph-live');
-        const keystrokesLiveEl = document.getElementById('exam-keystrokes-live');
-        const errRateLiveEl = document.getElementById('exam-error-rate-live');
+        // Live Exam KDPH & Error Percentage Bar (cached element refs for zero-lag keystrokes)
+        if (!window.__tdExamLiveCache || window.__tdExamLiveCache.init !== true) {
+            window.__tdExamLiveCache = {
+                init: true,
+                kdph: document.getElementById('exam-kdph-live'),
+                keys: document.getElementById('exam-keystrokes-live'),
+                err: document.getElementById('exam-error-rate-live')
+            };
+        }
+        const kdphLiveEl = window.__tdExamLiveCache.kdph;
+        const keystrokesLiveEl = window.__tdExamLiveCache.keys;
+        const errRateLiveEl = window.__tdExamLiveCache.err;
         if (kdphLiveEl || keystrokesLiveEl || errRateLiveEl) {
             const projectedKdph = Math.round(((currentTotalChars / Math.max(elapsedLive, 1)) * 3600));
             const errPct = currentTotalChars > 0 ? ((currentTotalMistakes / currentTotalChars) * 100).toFixed(2) + '%' : '0.00%';
@@ -4731,6 +4747,26 @@ if (typingInput) typingInput.addEventListener('beforeinput', (e) => {
         tdNotifyNoBackspaceBlocked();
         return;
     }
+    // Mobile/IME Anti-Word-Skip Guard for accidental early Space
+    if (e.data === ' ' && e.inputType === 'insertText') {
+        const val = typingInput.value || '';
+        if (!val || val.endsWith(' ')) {
+            e.preventDefault();
+            return;
+        }
+        const tokens = val.split(' ');
+        const wIdx = tokens.length - 1;
+        const targetWord = (typeof wordQueue !== 'undefined' && Array.isArray(wordQueue) && wordQueue[wIdx]) ? wordQueue[wIdx] : '';
+        if (targetWord && typeof tdSegmentUnits === 'function') {
+            const langForSeg = tdGetActiveLangSafe();
+            const targetLen = tdSegmentUnits(targetWord, langForSeg, currentLesson).length;
+            const typedLen = tdSegmentUnits(tokens[wIdx] || '', langForSeg, currentLesson).length;
+            if (targetLen >= 3 && typedLen < Math.max(1, targetLen - 2)) {
+                e.preventDefault();
+                return;
+            }
+        }
+    }
     if (tdHardwareHandledKey && (Date.now() - tdHardwareHandledKey.at) < 150) {
         const activeLang = tdGetActiveLangSafe();
         const activeLayout = tdGetActiveLayoutSafe(activeLang);
@@ -4773,12 +4809,30 @@ function tdHandleHardwareKeydown(e) {
         return;
     }
 
-    // Prevent accidental empty/double Spacebar press at word start from skipping an entire word across ALL languages
-    if ((e.code === 'Space' || e.key === ' ') && (!typingInput.value || typingInput.value.endsWith(' '))) {
-        pendingPreBaseMatra = null;
-        pendingRomajiBuffer = '';
-        e.preventDefault();
-        return;
+    // Anti-Word-Skip Guard: block accidental empty/double Space AND early mid-word Space
+    // (stops one accidental Spacebar tap from skipping an entire word & marking it red!)
+    if ((e.code === 'Space' || e.key === ' ')) {
+        const val = typingInput.value || '';
+        if (!val || val.endsWith(' ')) {
+            pendingPreBaseMatra = null;
+            pendingRomajiBuffer = '';
+            e.preventDefault();
+            return;
+        }
+        const tokens = val.split(' ');
+        const wIdx = tokens.length - 1;
+        const activeWordTyped = tokens[wIdx] || '';
+        const targetWord = (typeof wordQueue !== 'undefined' && Array.isArray(wordQueue) && wordQueue[wIdx]) ? wordQueue[wIdx] : '';
+        if (targetWord && typeof tdSegmentUnits === 'function') {
+            const langForSeg = tdGetActiveLangSafe();
+            const targetLen = tdSegmentUnits(targetWord, langForSeg, currentLesson).length;
+            const typedLen = tdSegmentUnits(activeWordTyped, langForSeg, currentLesson).length;
+            // Block accidental early Space if 3+ chars remain unfinished in current word
+            if (targetLen >= 3 && typedLen < Math.max(1, targetLen - 2)) {
+                e.preventDefault();
+                return;
+            }
+        }
     }
 
     const activeLang = tdGetActiveLangSafe();
@@ -4803,6 +4857,15 @@ function tdHandleHardwareKeydown(e) {
     }
 }
 if (typingInput) typingInput.addEventListener('keydown', tdHandleHardwareKeydown);
+
+// Pre-warm WebAudio context on first focus/click so Keystroke #1 never lags!
+if (typingInput) {
+    typingInput.addEventListener('focus', () => {
+        if (typeof initAudio === 'function') {
+            try { initAudio(); } catch (_) {}
+        }
+    }, { once: true, passive: true });
+}
 
 if (typingInput) typingInput.addEventListener('keyup', (e) => {
     if (tdHardwareHandledKey && tdHardwareHandledKey.code === e.code) {
@@ -8830,6 +8893,26 @@ window.onTypingLayoutChange = function(layoutId, lang) {
 
 applyPageConfigToUI();
 loadNewText();
+
+// One-click converter -> Custom Text Typing Arena bridge (100% client-side)
+(function tdLoadPendingConverterText() {
+    try {
+        const pending = localStorage.getItem('typingDostPendingCustomText');
+        if (pending && pending.trim()) {
+            const pText = pending.trim();
+            localStorage.removeItem('typingDostPendingCustomText');
+            const pLang = localStorage.getItem('typingDostPendingCustomLang');
+            if (pLang) localStorage.removeItem('typingDostPendingCustomLang');
+            if (typeof lessons !== 'undefined') lessons.customtext = [pText];
+            customUserText = pText;
+            currentLesson = 'customtext';
+            const customInp = document.getElementById('custom-text-input');
+            if (customInp) customInp.value = pText;
+            if (typeof loadNewText === 'function') loadNewText();
+            if (typeof showToast === 'function') showToast('Converted text loaded — ready to practice!');
+        }
+    } catch (_) {}
+})();
 
 // Page-specific preset hooks: sound profile, custom modal, auto-game, survival & ?challenge=
 (function applyExtendedPagePresets() {

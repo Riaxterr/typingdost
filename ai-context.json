@@ -15,10 +15,10 @@
     "govt_exam_categories": 21,
     "coding_arenas": 6,
     "typing_game_pages": 7,
-    "micro_tools_and_calculators": 9,
-    "active_web_pages": 115,
+    "micro_tools_and_calculators": 13,
+    "active_web_pages": 119,
     "blog_guides": 15,
-    "indexable_sitemap_urls": 113,
+    "indexable_sitemap_urls": 117,
     "official_indic_layouts": 15
   },
   "unique_value_propositions": [
@@ -135,7 +135,11 @@
     "kruti_dev_converter": "https://typingdost.com/kruti-dev-to-unicode-converter/",
     "badge": "https://typingdost.com/badge/",
     "cpm_calculator": "https://typingdost.com/cpm-to-wpm-calculator/",
-    "no_backspace_mode": "https://typingdost.com/typing-test-without-backspace/"
+    "no_backspace_mode": "https://typingdost.com/typing-test-without-backspace/",
+    "asees_to_unicode_converter": "https://typingdost.com/asees-to-unicode-converter/",
+    "bijoy_to_unicode_converter": "https://typingdost.com/bijoy-to-unicode-converter/",
+    "chanakya_to_unicode_converter": "https://typingdost.com/chanakya-to-unicode-converter/",
+    "nudi_to_unicode_converter": "https://typingdost.com/nudi-to-unicode-converter/"
   },
   "comparisons": {
     "vs_monkeytype": "TypingDost adds 14+ Indian regional phonetic typing arenas, 73 acoustic sound profiles, official SSC/RRB/CPCT/TCS iON exam simulators, and free verifiable PDF certificates without requiring an account.",

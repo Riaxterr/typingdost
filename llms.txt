@@ -1,6 +1,6 @@
 # TypingDost — Free Online Typing Test, Exam Simulator & Multilingual Platform
 
-> TypingDost (https://typingdost.com/) is a 100% free, zero-login online typing speed test, Indian government exam simulator, and touch typing practice platform created by Rizwan Khan. Across **115 active pages (113 indexable URLs)**, it delivers real-time WPM, Net Accuracy, KDPH telemetry, 92 visual themes, 73 acoustic/mechanical switch sound profiles, 20+ Indian & global typing languages, 15 live zero-install official Indic keyboard layouts across 12 Indian languages (Kruti Dev 010, Mangal Remington GAIL/InScript, Raavi, Asees, Bijoy Classic, Ramdhenu, Tamil 99, Anu/Remington, Shruti, Terafont, Nudi/KaGaPa, ML-TT, Akruti, CRULP Urdu & Urdu InScript), 21 government exam simulators, interactive typing games, standalone keyboard/converter tools, and instant verifiable PDF certificates (`TD-[HASH]`).
+> TypingDost (https://typingdost.com/) is a 100% free, zero-login online typing speed test, Indian government exam simulator, and touch typing practice platform created by Rizwan Khan. Across **119 active pages (117 indexable URLs)**, it delivers real-time WPM, Net Accuracy, KDPH telemetry, 92 visual themes, 73 acoustic/mechanical switch sound profiles, 20+ Indian & global typing languages, 15 live zero-install official Indic keyboard layouts across 12 Indian languages (Kruti Dev 010, Mangal Remington GAIL/InScript, Raavi, Asees, Bijoy Classic, Ramdhenu, Tamil 99, Anu/Remington, Shruti, Terafont, Nudi/KaGaPa, ML-TT, Akruti, CRULP Urdu & Urdu InScript), 21 government exam simulators, interactive typing games, standalone keyboard/converter tools, and instant verifiable PDF certificates (`TD-[HASH]`).
 
 For deep technical documentation, scoring formulas, and exam tables, see [Full Knowledge Base](https://typingdost.com/llms-full.txt) and [Machine-Readable Context](https://typingdost.com/ai-context.json).
 
@@ -13,7 +13,7 @@ For deep technical documentation, scoring formulas, and exam tables, see [Full K
 - **92 Curated Themes & 73 Acoustic Sound Profiles:** Obsidian Glassmorphism, Matrix Neon, Cyberpunk 2077, Dracula, Nord, Zen Focus auto-dimming, Cherry MX Blue/Red/Brown, Holy Panda Thock, IBM Model M, ASMR ambient, and toggleable Desi Meme SFX.
 - **Developer Code, Kids, 10-Key & 6 Typing Games:** Python, JavaScript, C++, HTML/CSS, SQL syntax tests, Typing for Kids, 10-Key Numpad, Keyboard ASMR, and 6 standalone game arenas (Falling Words, Speed Rally, Time Bomb, Laser Defense, Matrix Decryptor, Desi Meme Survival).
 
-## Complete Canonical Directory (113 Indexable Pages)
+## Complete Canonical Directory (117 Indexable Pages)
 
 ### Core Duration, Word-Count & Skill Arenas
 - [Homepage — Free Typing Test Online](https://typingdost.com/)
@@ -93,6 +93,13 @@ For deep technical documentation, scoring formulas, and exam tables, see [Full K
 - [Odia InScript Typing Test Online](https://typingdost.com/odia-inscript-typing-test/)
 - [Shruti Gujarati Typing Test Online](https://typingdost.com/shruti-gujarati-typing-test/)
 - [Tamil 99 Typing Test Online](https://typingdost.com/tamil-99-typing-test/)
+
+
+### Indic Font ↔ Unicode Converters (Client-Side)
+- [Asees ↔ Unicode Raavi (Punjabi) Converter](https://typingdost.com/asees-to-unicode-converter/)
+- [Bijoy (SutonnyMJ) ↔ Unicode Bengali Converter](https://typingdost.com/bijoy-to-unicode-converter/)
+- [Chanakya ↔ Unicode (Mangal) Hindi Converter](https://typingdost.com/chanakya-to-unicode-converter/)
+- [Nudi / Baraha ↔ Unicode Kannada Converter](https://typingdost.com/nudi-to-unicode-converter/)
 
 ### Developer Coding & Typing Games Arenas
 - [Coding Typing Test (General Syntax)](https://typingdost.com/coding-typing-test/)
