@@ -1601,3 +1601,54 @@ details.seo-faq-item[open] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile Table Readability Fix (Clean horizontal swipe, zero mid-word break) */
+@media (max-width: 768px) {
+  .td-table-wrap,
+  .article-shell div[style*="overflow-x"],
+  .guide-article div[style*="overflow-x"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    word-break: normal !important;
+    scrollbar-width: thin;
+  }
+
+  .td-table-wrap table,
+  .td-benchmark-table,
+  .article-shell table,
+  .guide-article table {
+    width: 100% !important;
+    min-width: 580px !important;
+    table-layout: auto !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+
+  .td-table-wrap th,
+  .td-benchmark-table th,
+  .article-shell th,
+  .guide-article th {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    padding: 0.68rem 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .td-table-wrap td,
+  .td-benchmark-table td,
+  .article-shell td,
+  .guide-article td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    min-width: 100px !important;
+    padding: 0.65rem 0.85rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+  }
+}

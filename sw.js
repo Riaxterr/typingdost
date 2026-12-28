@@ -1,7 +1,7 @@
-const CACHE_NAME = "typingdost-v70";
+const CACHE_NAME = "typingdost-v71";
 const ASSETS_TO_CACHE = [
   "/",
-  "/style.min.css?v=15.0",
+  "/style.min.css?v=15.1",
   "/script.min.js?v=14.1",
   "/languageConfig.min.js?v=13.8",
   "/fontSystem.min.js?v=13.8",

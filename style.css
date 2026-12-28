@@ -15748,3 +15748,61 @@ details.seo-faq-item[open] {
         scroll-behavior: auto !important;
     }
 }
+
+/* 10. Mobile Table Readability Fix (Prevents mid-word wrapping inside 5-col comparison tables) */
+@media (max-width: 768px) {
+    .td-table-wrap,
+    #seo-about-section div[style*="overflow-x"],
+    .seo-guide-section div[style*="overflow-x"],
+    .landing-guide-section div[style*="overflow-x"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        scrollbar-width: thin;
+        border-radius: 10px;
+    }
+
+    .td-table-wrap table,
+    #seo-about-section table,
+    .seo-guide-section table,
+    .landing-guide-section table,
+    .td-benchmark-table {
+        width: 100% !important;
+        min-width: 640px !important;
+        table-layout: auto !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+    }
+
+    .td-table-wrap th,
+    #seo-about-section th,
+    .seo-guide-section th,
+    .landing-guide-section th,
+    .td-benchmark-table th {
+        white-space: nowrap !important;
+        word-break: normal !important;
+        padding: 0.7rem 0.9rem !important;
+        font-size: 0.82rem !important;
+        line-height: 1.35 !important;
+    }
+
+    .td-table-wrap td,
+    #seo-about-section td,
+    .seo-guide-section td,
+    .landing-guide-section td,
+    .td-benchmark-table td {
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+        padding: 0.68rem 0.9rem !important;
+        font-size: 0.82rem !important;
+        line-height: 1.45 !important;
+        min-width: 105px !important;
+    }
+}
